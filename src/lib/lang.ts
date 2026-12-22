@@ -12,8 +12,11 @@ export function pick<T>(pair: { en: T; ja: T }, lang: Lang): T {
   return lang === 'ja' ? pair.ja : pair.en;
 }
 
-// Locale-aware internal link.
+// Locale-aware internal link. BASE_URL carries the deploy subpath (GitHub Pages),
+// so links stay correct on any host without per-host code.
+const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+
 export function url(lang: Lang, path: string): string {
-  if (lang === 'ja') return path === '/' ? '/jp/' : `/jp${path}`;
-  return path;
+  const local = lang === 'ja' ? (path === '/' ? '/jp/' : `/jp${path}`) : path;
+  return BASE + local;
 }

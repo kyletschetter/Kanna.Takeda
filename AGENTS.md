@@ -40,8 +40,20 @@ Breadcrumb, WorkCard, ProductCard, SpecTable, Accordion, EmptyState), pages `/` 
 Phase 0 still open (see PLAN.md section 9): domain decision, Shopify store,
 asset checklist to Kanna.
 
-Phase 2 next: real pages (home, work, market, commission, unit, notes) on the
-system built in Phase 1, plus Astro i18n routes `/jp/*`.
+Phase 2 DONE (2026-12-23): all pages in EN and JP (52 static pages: home, work index,
+series pages, work details, market index, product pages, bag with client-side cart,
+commission guide + FormSubmit form, unit, notes, contact, privacy, 404). JP lives in
+`src/pages/jp/*` as thin wrapper pages that render the shared page components with
+`lang="ja"` (Astro's built-in i18n did not emit a JP tree on this version — keep the
+wrapper pattern when adding pages). Content is sample data in `src/content/data.ts`;
+Kanna replaces it with her real work (PLAN.md section 7).
+
+Free-stack decisions: hosting Vercel free (subdomain at launch, custom domain later);
+commerce Ecwid free (10 products, real cart+checkout) with Payhip as fallback; forms via
+FormSubmit (free email forwarding); bag state in localStorage only.
+
+Phase 3 next: connect commerce + domain, replace sample content with Kanna's assets,
+then Phase 5 QA (Lighthouse budgets, real-browser check of the 8px screenshot band).
 
 Watch item: an ~8px black band appears at the viewport top in headless screenshots
 taken at maximum scroll (dev and prod); DOM inspection finds no black element there.

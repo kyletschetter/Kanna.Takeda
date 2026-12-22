@@ -5,4 +5,10 @@ import { defineConfig } from 'astro/config';
 // (src/pages/jp/*) that render the same page components with lang="ja".
 // Astro's built-in i18n routing did not emit a JP tree on this version, so the
 // mirror tree is explicit and guaranteed. See src/lib/lang.ts.
-export default defineConfig({});
+//
+// base: GitHub Pages serves this site from a /Kanna.Takeda/ subpath, so the
+// deploy workflow sets AstroBase=/Kanna.Takeda/. Local dev and other hosts
+// leave it unset and serve from "/".
+export default defineConfig({
+  base: process.env.AstroBase || '/',
+});
