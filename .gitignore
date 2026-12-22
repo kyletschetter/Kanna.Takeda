@@ -16,3 +16,9 @@ Thumbs.db
 
 # local caches
 .cache/
+
+# editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json

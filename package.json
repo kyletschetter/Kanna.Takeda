@@ -1,0 +1,21 @@
+{
+  "name": "faithful-galaxy",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/noto-sans-jp": "^5.3.2",
+    "astro": "^7.5.2"
+  }
+}
