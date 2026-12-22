@@ -16,6 +16,11 @@ export function pick<T>(pair: { en: T; ja: T }, lang: Lang): T {
 // so links stay correct on any host without per-host code.
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 
+// Prefix a public/ asset path with the deploy base.
+export function asset(path: string): string {
+  return BASE + '/' + path.replace(/^\//, '');
+}
+
 export function url(lang: Lang, path: string): string {
   const local = lang === 'ja' ? (path === '/' ? '/jp/' : `/jp${path}`) : path;
   return BASE + local;

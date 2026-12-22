@@ -1,11 +1,18 @@
 ---
-// Market product card: 1:1 pastel field, name, dual price (JPY primary, USD secondary).
-const { href, name, priceJpy, priceUsd, tint = "butter", alt } = Astro.props;
+// Market product card: 1:1 media (real image when provided, pastel field otherwise),
+// name, dual price (JPY primary, USD secondary).
+import { asset } from "../lib/lang";
+
+const { href, name, priceJpy, priceUsd, tint = "butter", alt, image } = Astro.props;
 ---
 
 <a class="product-card" href={href}>
-  <div class={`product-card-media tint-${tint}`} role="img" aria-label={alt ?? name}>
-    <span class="glyph" aria-hidden="true">KT</span>
+  <div class={`product-card-media ${image ? "" : `tint-${tint}`}`}>
+    {image ? (
+      <img src={asset(image)} alt={alt} loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover" />
+    ) : (
+      <span class="glyph" aria-hidden="true">KT</span>
+    )}
   </div>
   <div class="product-card-body">
     <span class="product-card-name">{name}</span>

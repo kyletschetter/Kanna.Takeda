@@ -58,8 +58,16 @@ Commerce: Ecwid free (10 products, real cart+checkout) with Payhip as fallback â
 still to be created. Forms: FormSubmit (free email forwarding); the first submission sends
 Kanna a one-time confirmation link. Bag state lives in localStorage only.
 
-Phase 3 next: connect commerce + domain, replace sample content with Kanna's assets,
-then Phase 5 QA (Lighthouse budgets, real-browser check of the 8px screenshot band).
+Real Instagram material is wired in: 8 posts copied to public/images/works/ and referenced
+from data.ts (valentine-unicorn, graduation-exhibition, christmas-chocolate-box,
+box-garden-jacket, jins-weekly, blue-bottle-journal, eton-mess, komogomo-exhibition).
+Titles/clients come from her real captions. Items without a photo keep honest tint
+placeholders. Image pipeline design (flat-iron recipe, free toolchain) is in IMAGE.md;
+the batch script is the first Phase 3 code task once raw shots exist.
+
+Phase 3 next: photo session + flat-iron script, commerce account (Ecwid free), replace
+remaining placeholders, then Phase 5 QA (Lighthouse budgets, real-browser check of the
+8px screenshot band).
 
 Watch item: an ~8px black band appears at the viewport top in headless screenshots
 taken at maximum scroll (dev and prod); DOM inspection finds no black element there.

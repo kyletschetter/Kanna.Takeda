@@ -2,7 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
 import { WORK, SERIES } from "../../../content/data";
-import { langFromUrl, pick, url } from "../../../lib/lang";
+import { langFromUrl, pick, url, asset } from "../../../lib/lang";
 
 export function getStaticPaths() {
   return WORK.map((w) => ({ params: { series: w.series, slug: w.slug } }));
@@ -60,12 +60,16 @@ const L =
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px" class="detail-grid">
         <div style="display:grid;gap:16px">
           <div
-            class={`tint-${work.tint}`}
-            style="aspect-ratio:4/5;display:grid;place-items:center;border:var(--hairline)"
+            class={work.image ? "" : `tint-${work.tint}`}
+            style="aspect-ratio:4/5;display:grid;place-items:center;border:var(--hairline);overflow:hidden"
             role="img"
             aria-label={pick(work.alt, lang)}
           >
-            <span aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+            {work.image ? (
+              <img src={asset(work.image)} alt={pick(work.alt, lang)} loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover" />
+            ) : (
+              <span aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+            )}
           </div>
           <div
             class={`tint-${work.tint}`}

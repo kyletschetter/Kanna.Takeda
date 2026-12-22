@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import ChapterCard from "../../components/ChapterCard.astro";
 import { WORK, SERIES } from "../../content/data";
-import { langFromUrl, pick, url } from "../../lib/lang";
+import { langFromUrl, pick, url, asset } from "../../lib/lang";
 
 export function getStaticPaths() {
   return SERIES.map((s) => ({ params: { series: s.slug } }));
@@ -57,12 +57,16 @@ const L =
       <div class="container">
         <article style="position:relative;border:var(--hairline)">
           <div
-            class={`tint-${w.tint}`}
-            style="aspect-ratio:16/9;display:grid;place-items:center"
+            class={w.image ? "" : `tint-${w.tint}`}
+            style="aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden"
             role="img"
             aria-label={pick(w.alt, lang)}
           >
-            <span class="glyph" aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+            {w.image ? (
+              <img src={asset(w.image)} alt={pick(w.alt, lang)} loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover" />
+            ) : (
+              <span class="glyph" aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+            )}
           </div>
           <div style="position:absolute;bottom:16px;left:16px">
             <ChapterCard

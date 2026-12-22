@@ -4,7 +4,7 @@ import ChapterCard from "../components/ChapterCard.astro";
 import WorkCard from "../components/WorkCard.astro";
 import ProductCard from "../components/ProductCard.astro";
 import { WORK, SERIES, PRODUCTS, NOTES } from "../content/data";
-import { langFromUrl, pick, url } from "../lib/lang";
+import { langFromUrl, pick, url, asset } from "../lib/lang";
 
 const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
 
@@ -68,8 +68,12 @@ const latest = WORK.slice(0, 3);
       <h1 class="display" style="margin-top:16px">{L.head}</h1>
       <div class="hero-panels" style="margin-top:32px">
         {heroWorks.map((w, i) => (
-          <div class={`hero-panel tint-${w.tint}`}>
-            <span class="glyph" aria-hidden="true">KT</span>
+          <div class={`hero-panel ${w.image ? "" : `tint-${w.tint}`}`}>
+            {w.image ? (
+              <img src={asset(w.image)} alt={pick(w.alt, lang)} loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover" />
+            ) : (
+              <span class="glyph" aria-hidden="true">KT</span>
+            )}
             {i === 1 && (
               <div class="hero-card">
                 <ChapterCard
@@ -93,7 +97,7 @@ const latest = WORK.slice(0, 3);
   <section class="section" style="padding-top:0">
     <div class="container">
       <h2 class="h2">{L.seriesHead}</h2>
-      <div class="grid-3" style="margin-top:24px">
+      <div class="grid-4" style="margin-top:24px">
         {SERIES.map((s) => {
           const count = WORK.filter((w) => w.series === s.slug).length;
           return (
@@ -125,6 +129,7 @@ const latest = WORK.slice(0, 3);
             year={w.year}
             tint={w.tint}
             alt={pick(w.alt, lang)}
+            image={w.image}
           />
         ))}
       </div>

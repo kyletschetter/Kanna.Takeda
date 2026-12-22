@@ -1,6 +1,8 @@
-// Sample content for the launch build. Kanna replaces these with her real work,
-// products and notes (PLAN.md section 7 asset checklist). Keep the shape stable:
-// every visible string has an `en` and a `ja` field.
+// Site content. Real Instagram material is wired in (see reference/instagram for
+// provenance); placeholder entries are kept where no real image exists yet.
+// Kanna replaces samples with her own exports (PLAN.md section 7). Every visible
+// string has an `en` and a `ja` field. Images live in public/images/ and are
+// referenced relative to the public root; components prefix the deploy base.
 
 export type Tint = 'lilac' | 'butter' | 'sky' | 'petal';
 
@@ -21,6 +23,7 @@ export interface Work {
   story: { en: string[]; ja: string[] };
   tint: Tint;
   alt: { en: string; ja: string };
+  image?: string; // path under public/
 }
 
 export interface Product {
@@ -34,6 +37,7 @@ export interface Product {
   materials: { en: string; ja: string };
   shipping: { en: string; ja: string };
   alt: { en: string; ja: string };
+  image?: string; // path under public/
   // Filled when the free commerce account (Ecwid) is connected; empty = buy button
   // falls back to the commission/contact path.
   commerceId: string;
@@ -69,24 +73,33 @@ export const SERIES: Series[] = [
     tint: 'butter',
   },
   {
+    slug: 'editorial',
+    title: { en: 'Editorial', ja: 'エディトリアル' },
+    blurb: {
+      en: 'Columns, journals and magazines. Pictures that keep a page company.',
+      ja: 'コラム、ジャーナル、雑誌。ページに同行する絵。',
+    },
+    tint: 'sky',
+  },
+  {
     slug: 'small-things',
     title: { en: 'Small things', ja: '小さいもの' },
     blurb: {
       en: 'Prints, stickers and zines. The market lives here.',
       ja: 'プリント、ステッカー、ジン。マーケットはここ。',
     },
-    tint: 'sky',
+    tint: 'lilac',
   },
 ];
 
 export const WORK: Work[] = [
   {
-    slug: 'unicorn-valentine',
+    slug: 'valentine-unicorn',
     series: 'characters',
-    title: { en: 'Unicorn Valentine', ja: 'ユニコーン・バレンタイン' },
+    title: { en: 'Valentine unicorn', ja: 'バレンタイン・ユニコーン' },
     year: '2026',
     role: { en: 'Illustration and packaging', ja: 'イラスト、パッケージ' },
-    client: { en: 'Confectionery client, Tokyo', ja: '東京のスイーツブランド' },
+    client: { en: 'Valentine 2026 release', ja: '2026年バレンタイン商品' },
     story: {
       en: [
         'A Valentine chocolate box needed to feel like a small gift, not a campaign. The character came first: a horned unicorn holding a heart, drawn in one ink line.',
@@ -102,11 +115,36 @@ export const WORK: Work[] = [
       en: 'Illustration of a unicorn holding a heart on a pale blue box, red backdrop',
       ja: '淡い青の箱の上、赤い背景でハートを持つユニコーンのイラスト',
     },
+    image: 'images/works/valentine-unicorn.jpg',
   },
   {
-    slug: 'chocolate-box-set',
+    slug: 'graduation-exhibition',
+    series: 'characters',
+    title: { en: 'Graduation exhibition', ja: '卒業作品展' },
+    year: '2023',
+    role: { en: 'Graduation work', ja: '卒業作品' },
+    client: { en: 'University graduation exhibition, 1/28–2/2', ja: '大学卒業作品展、1/28〜2/2' },
+    story: {
+      en: [
+        'The last work of university, shown at the graduation exhibition over the New Year.',
+        'It started the habit that still runs: every piece begins as one line and ends as one line.',
+      ],
+      ja: [
+        '大学の最後の作品を、正月の卒業作品展で発表した。',
+        'すべての作品は一線から始めるという、今も続く習慣の始まり。',
+      ],
+    },
+    tint: 'lilac',
+    alt: {
+      en: 'Graduation exhibition poster with hand-drawn characters',
+      ja: '手描きのキャラクターが描かれた卒業作品展のポスター',
+    },
+    image: 'images/works/graduation-exhibition.jpg',
+  },
+  {
+    slug: 'christmas-chocolate-box',
     series: 'packaging',
-    title: { en: 'Chocolate box set', ja: 'チョコレート箱のセット' },
+    title: { en: 'Christmas chocolate box', ja: 'クリスマス・チョコレート箱' },
     year: '2026',
     role: { en: 'Packaging design', ja: 'パッケージデザイン' },
     client: { en: 'Confectionery client, Tokyo', ja: '東京のスイーツブランド' },
@@ -122,32 +160,106 @@ export const WORK: Work[] = [
     },
     tint: 'butter',
     alt: {
-      en: 'Three pastel chocolate boxes with characters, shot on a red field',
-      ja: '赤い背景に、キャラクター入りのパステル色のチョコレート箱三つ',
+      en: 'Pastel chocolate boxes with characters and a wax seal on a red field',
+      ja: '赤い背景に、キャラクター入りのパステル色のチョコレート箱と封蝋',
     },
+    image: 'images/works/christmas-chocolate-box.jpg',
   },
   {
-    slug: 'sun-and-rain-pair',
-    series: 'characters',
-    title: { en: 'Sun and rain pair', ja: '太陽と雨のペア' },
-    year: '2023',
-    role: { en: 'Illustration', ja: 'イラスト' },
-    client: { en: 'Personal work', ja: '個人作品' },
+    slug: 'box-garden-jacket',
+    series: 'packaging',
+    title: { en: 'Box Garden jacket', ja: '「箱庭」ジャケット' },
+    year: '2022',
+    role: { en: 'Jacket design', ja: 'ジャケットデザイン' },
+    client: { en: 'Goke, 1st album "Box Garden"', ja: '语部 1st アルバム「箱庭」' },
     story: {
       en: [
-        'Two portraits facing away from each other: one under a hand-drawn sun, one under hand-drawn rain.',
-        'It started as a sticker and became a two-panel print; the market still sells both.',
+        'A band album about small enclosed worlds needed a jacket that looks closed from outside and open from inside.',
+        'The cover is a drawn garden; the track list lives inside it like planting rows.',
       ],
       ja: [
-        '互いに背を向ける二つの肖像。一方は手描きの太陽の下、もう一方は手描きの雨の下。',
-        'ステッカーから始まり、2枚組のプリントになった。マーケットは今も両方を売っている。',
+        '小さな閉じた世界についてのバンド・アルバムには、外から見て閉じ、中から見て開くジャケットが必要だった。',
+        '表紙は描かれた庭。曲目はそこに畝のように植わっている。',
       ],
     },
     tint: 'sky',
     alt: {
-      en: 'Two line-art portraits, one under a sun and one under rain',
-      ja: '太陽の下と雨の下の、線画の二つの肖像',
+      en: 'Album jacket with a drawn garden and small figures',
+      ja: '描かれた庭と小さな人形が描かれたアルバム・ジャケット',
     },
+    image: 'images/works/box-garden-jacket.jpg',
+  },
+  {
+    slug: 'jins-weekly',
+    series: 'editorial',
+    title: { en: 'JINS Weekly column', ja: 'JINS WEEKLY コラム' },
+    year: '2023',
+    role: { en: 'Column illustration', ja: 'コラム・イラスト' },
+    client: { en: 'JINS WEEKLY', ja: 'JINS WEEKLY' },
+    story: {
+      en: [
+        'A weekly column about the season of rain and sweat needed one picture that feels like weather inside a person.',
+        'A hand-drawn sun and a hand-drawn rain face each other across the page; the column sits between them.',
+      ],
+      ja: [
+        '雨と汗の季節のコラムには、人の内部の天気のようないつもの絵が必要だった。',
+        '手描きの太陽と手描きの雨がページで向かい合い、コラムはその間に座る。',
+      ],
+    },
+    tint: 'sky',
+    alt: {
+      en: 'Colorful illustration of a woman under a hand-drawn sun and rain',
+      ja: '手描きの太陽と雨の下のある人物のカラフルなイラスト',
+    },
+    image: 'images/works/jins-weekly.jpg',
+  },
+  {
+    slug: 'blue-bottle-journal',
+    series: 'editorial',
+    title: { en: 'Blue Bottle journal', ja: 'ブルーボトル・ジャーナル' },
+    year: '2023',
+    role: { en: 'Journal illustration', ja: 'ジャーナル・イラスト' },
+    client: { en: 'Blue Bottle Coffee Journal "small talk" ISSUE 2', ja: 'ブルーボトルコーヒー・ジャーナル「small talk」ISSUE 2' },
+    story: {
+      en: [
+        'Coffee journal issue two is about small talk, so the illustration keeps the cup ordinary and the conversation warm.',
+        'Printed on the journal stock; nothing in the picture competes with the coffee.',
+      ],
+      ja: [
+        '二号は世間話のジャーナル。だから絵はカップをありのままにし、会話をあたたかく保つ。',
+        'ジャーナルの紙に印刷。絵の中でコーヒーと競るものはない。',
+      ],
+    },
+    tint: 'butter',
+    alt: {
+      en: 'Illustration with a coffee cup and small figures, warm colors',
+      ja: 'コーヒーカップと小さな人形が描かれた、暖色のイラスト',
+    },
+    image: 'images/works/blue-bottle-journal.jpg',
+  },
+  {
+    slug: 'eton-mess',
+    series: 'editorial',
+    title: { en: 'Eton Mess', ja: 'イートン・メス' },
+    year: '2026',
+    role: { en: 'Type and illustration', ja: 'タイポグラフィ、イラスト' },
+    client: { en: 'Personal work', ja: '個人作品' },
+    story: {
+      en: [
+        'A traditional English dessert, drawn as typography: "Embrace the unexpected" is the recipe.',
+        'The words break apart like the dessert does; that is the whole joke and the whole respect.',
+      ],
+      ja: [
+        '伝統的なイギリスのデザート タイポグラフィとして描く。「Embrace the unexpected」がレシピ。',
+        '言葉はデザートのように砕ける。それが全部の笑いで、全部の敬意。',
+      ],
+    },
+    tint: 'petal',
+    alt: {
+      en: 'Typographic illustration with broken lettering and small illustrations',
+      ja: '壊れた文字と小さなイラストのタイポグラフィ・イラスト',
+    },
+    image: 'images/works/eton-mess.jpg',
   },
   {
     slug: 'bird-sticker-sheet',
@@ -170,29 +282,6 @@ export const WORK: Work[] = [
     alt: {
       en: 'Sheet of six small bird stickers in pastel colors',
       ja: 'パステル色の小さな鳥ステッカーが六枚並んだシート',
-    },
-  },
-  {
-    slug: 'festival-poster',
-    series: 'packaging',
-    title: { en: 'Festival poster', ja: 'フェス・ポスター' },
-    year: '2024',
-    role: { en: 'Poster and wayfinding', ja: 'ポスター、案内' },
-    client: { en: 'Neighborhood festival, Tokyo', ja: '東京の地域フェス' },
-    story: {
-      en: [
-        'One character holding the whole festival: schedule, map and rules folded into a single drawing.',
-        'Printed in two colors on recycled stock; the leftovers were given to the stalls as napkins.',
-      ],
-      ja: [
-        '一つのキャラクターがフェス全体を持つ：時刻表、地図、規則を一つの絵に折り込む。',
-        '再生紙に二色印刷。余りは飲食ブースの ナプキン として渡された。',
-      ],
-    },
-    tint: 'butter',
-    alt: {
-      en: 'Two-color festival poster with a single character holding a map',
-      ja: '地図を持つ一つのキャラクターが描かれた二色のフェス・ポスター',
     },
   },
   {
@@ -235,6 +324,7 @@ export const PRODUCTS: Product[] = [
     materials: { en: 'Matte 200gsm recycled paper', ja: 'マット 200gsm 再生紙' },
     shipping: { en: 'Ships from Tokyo, tracked', ja: '東京から発送、追跡付き' },
     alt: { en: 'Unicorn character print on cream paper', ja: 'クリーム紙のユニコーン・キャラクター・プリント' },
+    image: 'images/works/valentine-unicorn.jpg',
     commerceId: '',
   },
   {
@@ -283,6 +373,7 @@ export const PRODUCTS: Product[] = [
     materials: { en: 'Matte 200gsm recycled paper', ja: 'マット 200gsm 再生紙' },
     shipping: { en: 'Ships from Tokyo, tracked', ja: '東京から発送、追跡付き' },
     alt: { en: 'Sun portrait print on cream paper', ja: 'クリーム紙の太陽肖像プリント' },
+    image: 'images/works/jins-weekly.jpg',
     commerceId: '',
   },
 ];
