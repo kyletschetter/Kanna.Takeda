@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { langFromUrl, url } from "../lib/lang";
+
+const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
+
+const L =
+  lang === "ja"
+    ? {
+        home: "ホーム",
+        privacy: "プライバシー",
+        head: "プライバシー",
+        p1: "このサイトは最小限のデータだけを集めます。コミッションフォームで送った名前、メール、内容は依頼への返答のために使います。",
+        p2: "バックの内容はあなたのブラウザの中にだけ残ります。サーバーには送信されません。",
+        p3: "解析は cookie なしの集計を使い、個人を特定しません。",
+        p4: "削除や質問は m.kannatakeda@gmail.com へどうぞ。",
+      }
+    : {
+        home: "Home",
+        privacy: "Privacy",
+        head: "Privacy",
+        p1: "This site collects the smallest amount of data it can. The name, email, and message you send through the commission form are used only to answer your request.",
+        p2: "Your bag lives in your own browser. It is never sent to a server.",
+        p3: "Analytics use cookie-free counts and do not identify you.",
+        p4: "For removal or questions, write to m.kannatakeda@gmail.com.",
+      };
+---
+
+<Base lang={lang} title={lang === "ja" ? "プライバシー — Kanna Takeda" : "Privacy — Kanna Takeda"}>
+  <section class="section">
+    <div class="container" style="max-width:640px">
+      <Breadcrumb items={[{ href: url(lang, "/"), label: L.home }, { label: L.privacy }]} />
+      <h1 class="display" style="margin-top:24px">{L.head}</h1>
+      <p style="margin-top:24px">{L.p1}</p>
+      <p style="margin-top:16px">{L.p2}</p>
+      <p style="margin-top:16px">{L.p3}</p>
+      <p style="margin-top:16px">{L.p4}</p>
+    </div>
+  </section>
+</Base>

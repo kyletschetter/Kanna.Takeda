@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { NOTES } from "../../content/data";
+import { langFromUrl, pick, url } from "../../lib/lang";
+
+export function getStaticPaths() {
+  return NOTES.map((n) => ({ params: { slug: n.slug } }));
+}
+
+const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
+const slug = Astro.params.slug;
+const note = NOTES.find((n) => n.slug === slug);
+if (!note) return Astro.redirect("/404");
+
+const L =
+  lang === "ja"
+    ? { home: "ホーム", notes: "ノート", back: "ノートへ戻る" }
+    : { home: "Home", notes: "Notes", back: "Back to notes" };
+---
+
+<Base lang={lang} title={`${pick(note.title, lang)} — Kanna Takeda`}>
+  <article class="section">
+    <div class="container" style="max-width:720px">
+      <Breadcrumb
+        items={[
+          { href: url(lang, "/"), label: L.home },
+          { href: url(lang, "/notes"), label: L.notes },
+          { label: pick(note.title, lang) },
+        ]}
+      />
+      <p class="micro mute" style="margin-top:24px">
+        {pick(note.category, lang)} · {note.date}
+      </p>
+      <h1 class="h2" style="margin-top:16px">{pick(note.title, lang)}</h1>
+      {pick(note.body, lang).map((p) => (
+        <p style="margin-top:16px">{p}</p>
+      ))}
+      <a class="btn btn-outline" style="margin-top:32px" href={url(lang, "/notes")}>{L.back}</a>
+    </div>
+  </article>
+</Base>

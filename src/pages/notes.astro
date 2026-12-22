@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { NOTES } from "../content/data";
+import { langFromUrl, pick, url } from "../lib/lang";
+
+const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
+
+const L =
+  lang === "ja"
+    ? { home: "ホーム", notes: "ノート", head: "スタジオノート", pieces: "本" }
+    : { home: "Home", notes: "Notes", head: "Notes from the studio", pieces: "notes" };
+---
+
+<Base lang={lang} title={lang === "ja" ? "ノート — Kanna Takeda" : "Notes — Kanna Takeda"}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ href: url(lang, "/"), label: L.home }, { label: L.notes }]} />
+      <h1 class="display" style="margin-top:24px">{L.head}</h1>
+      <p class="micro mute" style="margin-top:16px">
+        {NOTES.length} {L.pieces}
+      </p>
+      <div class="grid-3" style="margin-top:32px">
+        {NOTES.map((n) => (
+          <a class="note-card" href={url(lang, `/notes/${n.slug}`)}>
+            <div class={`note-card-media tint-${n.tint}`}></div>
+            <div class="note-card-body">
+              <span class="micro mute">
+                {pick(n.category, lang)} · {n.date}
+              </span>
+              <span class="note-card-title">{pick(n.title, lang)}</span>
+              <span class="mute" style="font-size:14px">{pick(n.excerpt, lang)}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

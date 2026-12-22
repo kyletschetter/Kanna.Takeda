@@ -1,0 +1,116 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import { WORK, SERIES } from "../../../content/data";
+import { langFromUrl, pick, url } from "../../../lib/lang";
+
+export function getStaticPaths() {
+  return WORK.map((w) => ({ params: { series: w.series, slug: w.slug } }));
+}
+
+const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
+const seriesSlug = Astro.params.series;
+const slug = Astro.params.slug;
+const work = WORK.find((w) => w.slug === slug && w.series === seriesSlug);
+if (!work) return Astro.redirect("/404");
+
+const series = SERIES.find((s) => s.slug === work.series);
+const idx = WORK.findIndex((w) => w.slug === slug);
+const next = WORK[idx + 1];
+
+const L =
+  lang === "ja"
+    ? {
+        home: "ホーム",
+        work: "作品",
+        series: "シリーズ",
+        metaSeries: "シリーズ",
+        metaYear: "年",
+        metaRole: "役割",
+        metaClient: "クライアント",
+        commission: "コミッション",
+        commissionLine: "描いてほしいものはありますか？コミッションを開始。",
+        nextPiece: "次の作品へ",
+      }
+    : {
+        home: "Home",
+        work: "Work",
+        series: "Series",
+        metaSeries: "Series",
+        metaYear: "Year",
+        metaRole: "Role",
+        metaClient: "Client",
+        commission: "Commission",
+        commissionLine: "Want something drawn? Start a commission.",
+        nextPiece: "Next piece",
+      };
+---
+
+<Base lang={lang} title={`${pick(work.title, lang)} — Kanna Takeda`}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { href: url(lang, "/"), label: L.home },
+          { href: url(lang, "/work"), label: L.work },
+          { href: url(lang, `/work/${work.series}`), label: series ? pick(series.title, lang) : L.series },
+          { label: pick(work.title, lang) },
+        ]}
+      />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px" class="detail-grid">
+        <div style="display:grid;gap:16px">
+          <div
+            class={`tint-${work.tint}`}
+            style="aspect-ratio:4/5;display:grid;place-items:center;border:var(--hairline)"
+            role="img"
+            aria-label={pick(work.alt, lang)}
+          >
+            <span aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+          </div>
+          <div
+            class={`tint-${work.tint}`}
+            style="aspect-ratio:4/5;display:grid;place-items:center;border:var(--hairline);opacity:0.7"
+            role="img"
+            aria-label={`${pick(work.title, lang)} — detail`}
+          >
+            <span aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+          </div>
+        </div>
+        <div>
+          <h1 class="h2">{pick(work.title, lang)}</h1>
+          <table class="spec-table" style="margin-top:24px">
+            <tbody>
+              <tr><th>{L.metaSeries}</th><td>{series ? pick(series.title, lang) : work.series}</td></tr>
+              <tr><th>{L.metaYear}</th><td>{work.year}</td></tr>
+              <tr><th>{L.metaRole}</th><td>{pick(work.role, lang)}</td></tr>
+              <tr><th>{L.metaClient}</th><td>{pick(work.client, lang)}</td></tr>
+            </tbody>
+          </table>
+          {pick(work.story, lang).map((p) => (
+            <p style="margin-top:16px">{p}</p>
+          ))}
+          {next && (
+            <a class="btn btn-outline" style="margin-top:24px" href={url(lang, `/work/${next.series}/${next.slug}`)}>
+              {L.nextPiece} →
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="container" style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center">
+      <p style="margin:0;font-size:18px">{L.commissionLine}</p>
+      <a class="btn btn-solid" href={url(lang, "/commission")}>{L.commission}</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  @media (max-width: 820px) {
+    .detail-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>

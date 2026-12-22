@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import WorkCard from "../components/WorkCard.astro";
+import { WORK, SERIES } from "../content/data";
+import { langFromUrl, pick, url } from "../lib/lang";
+
+const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
+
+const L =
+  lang === "ja"
+    ? { head: "描かれた記録", home: "ホーム", work: "作品", series: "シリーズ" }
+    : { head: "The drawn record", home: "Home", work: "Work", series: "Series" };
+
+const seriesTitle = (slug: string) => {
+  const s = SERIES.find((x) => x.slug === slug);
+  return s ? pick(s.title, lang) : slug;
+};
+---
+
+<Base lang={lang} title={lang === "ja" ? "作品 — Kanna Takeda" : "Work — Kanna Takeda"}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { href: url(lang, "/"), label: L.home },
+          { label: L.work },
+        ]}
+      />
+      <h1 class="display" style="margin-top:24px">{L.head}</h1>
+      <p class="micro mute" style="margin-top:16px">
+        {WORK.length} {lang === "ja" ? "点" : "pieces"}
+      </p>
+      <div class="grid-3" style="margin-top:32px">
+        {WORK.map((w) => (
+          <WorkCard
+            href={url(lang, `/work/${w.series}/${w.slug}`)}
+            title={pick(w.title, lang)}
+            series={seriesTitle(w.series)}
+            year={w.year}
+            tint={w.tint}
+            alt={pick(w.alt, lang)}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

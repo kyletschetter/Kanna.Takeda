@@ -133,7 +133,7 @@ const jaHref = isJa ? path : `/jp${path === "/" ? "" : path}`;
           <a href={jaHref} aria-current={isJa ? "true" : undefined}>JP</a>
         </span>
         <a class="bag-link micro" href={`${prefix}/bag`}>
-          {L.bag} <span class="bag-count">0</span>
+          {L.bag} <span class="bag-count" id="bag-count">0</span>
         </a>
       </div>
     </header>

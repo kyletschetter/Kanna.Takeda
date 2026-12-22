@@ -1,0 +1,102 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { langFromUrl, url } from "../lib/lang";
+
+const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
+
+const L =
+  lang === "ja"
+    ? {
+        home: "ホーム",
+        unit: "ユニット",
+        head: "Kanna Takeda",
+        bio: [
+          "東京で活動するイラストレーター、グラフィックデザイナー。キャラクター、パッケージ、小さな印刷物を描く。",
+          "線は一本から始める。色は最後に、やさしさを先に置く。",
+        ],
+        clientsHead: "主なクライアントと発表",
+        clients: [
+          "スイーツブランド（パッケージ、2026–）",
+          "地域フェス（ポスター、案内、2024）",
+          "自主出版ジン（2025–）",
+        ],
+        availability: "コミッション受付中 — 2027年春まで枠あり。",
+        unitHead: "umi_to_syrup（海とシロップ）",
+        unitLine: "Kanna と友人によるデザインユニット。ポスターとジンを出している。",
+        unitLink: "ユニットのインスタ",
+        press: "プレスキットを請求",
+      }
+    : {
+        home: "Home",
+        unit: "Unit",
+        head: "Kanna Takeda",
+        bio: [
+          "Kanna Takeda is a Tokyo-based illustrator and graphic designer. She draws characters, packages, and small printed things.",
+          "Every piece starts as one line. Color comes last; kindness comes first.",
+        ],
+        clientsHead: "Selected clients and shows",
+        clients: [
+          "Confectionery brand (packaging, 2026–)",
+          "Neighborhood festival (poster, wayfinding, 2024)",
+          "Self-published zine (2025–)",
+        ],
+        availability: "Commissions open — slots available into spring 2027.",
+        unitHead: "umi_to_syrup (umi to syrup)",
+        unitLine: "A design unit Kanna runs with friends. Posters and zines.",
+        unitLink: "The unit on Instagram",
+        press: "Request the press kit",
+      };
+---
+
+<Base lang={lang} title={lang === "ja" ? "ユニット — Kanna Takeda" : "Unit — Kanna Takeda"}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ href: url(lang, "/"), label: L.home }, { label: L.unit }]} />
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:32px;margin-top:32px" class="detail-grid">
+        <div
+          class="tint-lilac"
+          style="aspect-ratio:4/5;display:grid;place-items:center;border:var(--hairline)"
+          role="img"
+          aria-label={lang === "ja" ? "Kanna Takeda の肖像（差し替え予定）" : "Portrait of Kanna Takeda (placeholder)"}
+        >
+          <span aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+        </div>
+        <div>
+          <h1 class="display" style="font-size:3rem">{L.head}</h1>
+          {L.bio.map((p) => (
+            <p style="margin-top:16px">{p}</p>
+          ))}
+          <h2 class="h3" style="margin-top:32px">{L.clientsHead}</h2>
+          <ul style="margin-top:16px;padding-left:20px">
+            {L.clients.map((c) => (
+              <li>{c}</li>
+            ))}
+          </ul>
+          <p style="margin-top:24px">
+            <strong>{L.availability}</strong>
+          </p>
+          <a class="btn btn-outline" href="mailto:m.kannatakeda@gmail.com?subject=Press%20kit">{L.press}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="container" style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center">
+      <div>
+        <p class="micro">{L.unitHead}</p>
+        <p style="margin:8px 0 0;font-size:18px">{L.unitLine}</p>
+      </div>
+      <a class="btn btn-outline" href="https://www.instagram.com/umi_to_syrup/" rel="me">{L.unitLink}</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  @media (max-width: 820px) {
+    .detail-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>

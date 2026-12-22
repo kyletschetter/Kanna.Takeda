@@ -1,0 +1,87 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import ChapterCard from "../../components/ChapterCard.astro";
+import { WORK, SERIES } from "../../content/data";
+import { langFromUrl, pick, url } from "../../lib/lang";
+
+export function getStaticPaths() {
+  return SERIES.map((s) => ({ params: { series: s.slug } }));
+}
+
+const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
+const seriesSlug = Astro.params.series;
+const series = SERIES.find((s) => s.slug === seriesSlug);
+if (!series) return Astro.redirect("/404");
+
+const chapters = WORK.filter((w) => w.series === seriesSlug);
+const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+
+const L =
+  lang === "ja"
+    ? {
+        home: "ホーム",
+        work: "作品",
+        chapter: (n: string) => `第 ${n} 章`,
+        open: "この作品の開き方",
+        prev: "前の章へ",
+        next: "次の章へ",
+      }
+    : {
+        home: "Home",
+        work: "Work",
+        chapter: (n: string) => `Chapter ${n}`,
+        open: "Open this piece",
+        prev: "Previous chapter",
+        next: "Next chapter",
+      };
+---
+
+<Base lang={lang} title={`${pick(series.title, lang)} — Kanna Takeda`}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { href: url(lang, "/"), label: L.home },
+          { href: url(lang, "/work"), label: L.work },
+          { label: pick(series.title, lang) },
+        ]}
+      />
+      <h1 class="display" style="margin-top:24px">{pick(series.title, lang)}</h1>
+      <p class="lede" style="margin-top:16px">{pick(series.blurb, lang)}</p>
+    </div>
+  </section>
+
+  {chapters.map((w, i) => (
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <article style="position:relative;border:var(--hairline)">
+          <div
+            class={`tint-${w.tint}`}
+            style="aspect-ratio:16/9;display:grid;place-items:center"
+            role="img"
+            aria-label={pick(w.alt, lang)}
+          >
+            <span class="glyph" aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+          </div>
+          <div style="position:absolute;bottom:16px;left:16px">
+            <ChapterCard
+              kicker={`${L.chapter(roman[i] ?? String(i + 1))} — ${pick(series.title, lang)}`}
+              meta={`${w.year} — ${pick(w.client, lang)}`}
+              credits={`${pick(w.role, lang)} · K. Takeda`}
+            />
+          </div>
+        </article>
+        <h2 class="h2" style="margin-top:16px;font-size:2rem">{pick(w.title, lang)}</h2>
+        <a class="micro" href={url(lang, `/work/${w.series}/${w.slug}`)}>{L.open} →</a>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" style="padding-top:0">
+    <div class="container" style="display:flex;gap:24px;flex-wrap:wrap">
+      <a class="btn btn-outline" href={url(lang, "/work")}>{L.prev}</a>
+      <a class="btn btn-outline" href={url(lang, "/work")}>{L.next}</a>
+    </div>
+  </section>
+</Base>

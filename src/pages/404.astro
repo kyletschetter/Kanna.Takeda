@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { langFromUrl, url } from "../lib/lang";
+
+const lang = langFromUrl(Astro.url.pathname);
+
+const L =
+  lang === "ja"
+    ? { head: "この線はまだ描かれていない", line: "お探しのページはありません。作品のほうへどうぞ。", cta: "作品へ戻る", home: "ホーム" }
+    : { head: "This line isn't drawn yet", line: "The page you are looking for isn't here. The work is.", cta: "Back to the work", home: "Home" };
+---
+
+<Base lang={lang} title={lang === "ja" ? "404 — Kanna Takeda" : "404 — Kanna Takeda"}>
+  <section class="section">
+    <div class="container" style="display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;padding:96px 0">
+      <div class="tint-petal" style="width:160px;height:160px;display:grid;place-items:center;border:var(--hairline)">
+        <span aria-hidden="true" style="font-family:var(--font-display);font-size:2rem;opacity:0.3">KT</span>
+      </div>
+      <h1 class="display" style="font-size:3rem">{L.head}</h1>
+      <p class="mute">{L.line}</p>
+      <a class="btn btn-solid" href={url(lang, "/work")}>{L.cta}</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,137 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import SpecTable from "../components/SpecTable.astro";
+import Accordion from "../components/Accordion.astro";
+import { COMMISSION_TIERS, COMMISSION_STEPS } from "../content/data";
+import { langFromUrl, pick, url } from "../lib/lang";
+
+const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
+
+const L =
+  lang === "ja"
+    ? {
+        home: "ホーム",
+        commission: "コミッション",
+        head: "コミッションの進め方",
+        stepsHead: "4つのステップ",
+        tiersHead: "ティアの内容",
+        formHead: "依頼フォーム",
+        name: "名前",
+        email: "メール",
+        budget: "予算",
+        deadline: "締め切り",
+        message: "描いてほしいもの",
+        send: "送信する",
+        orEmail: "または m.kannatakeda@gmail.com へ直接どうぞ。",
+        faqHead: "よくある質問",
+        faqs: [
+          {
+            q: "海外でも頼める？",
+            a: "はい。ファイルはオンラインで受け渡し、印刷物は追跡付きで国際発送します。",
+          },
+          {
+            q: "急ぎでも対応できる？",
+            a: "可能です。ラッシュ料はティア価格の +30% です。先に相談してください。",
+          },
+          {
+            q: "権利はどのように？",
+            a: "合意した使途では無期限に使えます。再販や商標は別途相談。",
+          },
+        ],
+      }
+    : {
+        home: "Home",
+        commission: "Commission",
+        head: "How a commission works",
+        stepsHead: "Four steps",
+        tiersHead: "What each tier includes",
+        formHead: "Commission form",
+        name: "Name",
+        email: "Email",
+        budget: "Budget",
+        deadline: "Deadline",
+        message: "What to draw",
+        send: "Send it",
+        orEmail: "Or email m.kannatakeda@gmail.com directly.",
+        faqHead: "Questions people actually ask",
+        faqs: [
+          {
+            q: "Can you work outside Japan?",
+            a: "Yes. Files travel online and prints ship tracked, worldwide.",
+          },
+          {
+            q: "Can you rush a job?",
+            a: "Sometimes. Rush adds 30% to the tier price; ask first.",
+          },
+          {
+            q: "Who owns the result?",
+            a: "You may use it anywhere we agreed, forever. Resale and trademark are separate conversations.",
+          },
+        ],
+      };
+
+const steps = COMMISSION_STEPS[lang];
+---
+
+<Base lang={lang} title={lang === "ja" ? "コミッション — Kanna Takeda" : "Commission — Kanna Takeda"}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ href: url(lang, "/"), label: L.home }, { label: L.commission }]} />
+      <h1 class="display" style="margin-top:24px">{L.head}</h1>
+
+      <ol class="steps" style="margin-top:32px">
+        {steps.map(([title, body]) => (
+          <li>
+            <strong>{title}</strong>
+            {body}
+          </li>
+        ))}
+      </ol>
+
+      <h2 class="h2" style="margin-top:48px">{L.tiersHead}</h2>
+      <div style="margin-top:24px;max-width:840px">
+        <SpecTable
+          headers={COMMISSION_TIERS.headers[lang]}
+          rows={COMMISSION_TIERS.rows.map((r) => r.cells[lang])}
+        />
+      </div>
+
+      <h2 class="h2" style="margin-top:48px">{L.formHead}</h2>
+      <form
+        action="https://formsubmit.co/m.kannatakeda@gmail.com"
+        method="post"
+        style="margin-top:24px;max-width:640px;display:grid;gap:16px"
+      >
+        <input type="hidden" name="_subject" value={lang === "ja" ? "コミッション依頼（サイト）" : "Commission request (website)"} />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        <label class="micro" for="cf-name">{L.name}</label>
+        <input id="cf-name" name="name" required style="border:var(--hairline);background:var(--paper);padding:12px" />
+        <label class="micro" for="cf-email">{L.email}</label>
+        <input id="cf-email" name="email" type="email" required style="border:var(--hairline);background:var(--paper);padding:12px" />
+        <label class="micro" for="cf-budget">{L.budget}</label>
+        <select id="cf-budget" name="budget" style="border:var(--hairline);background:var(--paper);padding:12px">
+          <option>¥60,000</option>
+          <option>¥120,000</option>
+          <option>¥180,000</option>
+          <option>{lang === "ja" ? "その他" : "Other"}</option>
+        </select>
+        <label class="micro" for="cf-deadline">{L.deadline}</label>
+        <input id="cf-deadline" name="deadline" type="date" style="border:var(--hairline);background:var(--paper);padding:12px" />
+        <label class="micro" for="cf-message">{L.message}</label>
+        <textarea id="cf-message" name="message" rows="6" required style="border:var(--hairline);background:var(--paper);padding:12px"></textarea>
+        <div>
+          <button class="btn btn-solid" type="submit">{L.send}</button>
+        </div>
+        <p class="mute" style="font-size:14px">{L.orEmail}</p>
+      </form>
+
+      <h2 class="h2" style="margin-top:48px">{L.faqHead}</h2>
+      <div style="margin-top:24px;max-width:720px">
+        <Accordion items={L.faqs} />
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { langFromUrl, url } from "../lib/lang";
+
+const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
+
+const L =
+  lang === "ja"
+    ? {
+        home: "ホーム",
+        contact: "お問い合わせ",
+        head: "お問い合わせ",
+        line: "コミッション、作品の注文、プレスも歓迎です。3 営業日以内に返します。",
+        email: "メールする",
+        insta: "インスタグラム",
+        place: "東京、日本",
+      }
+    : {
+        home: "Home",
+        contact: "Contact",
+        head: "Contact",
+        line: "Commissions, order questions, and press are all welcome. Replies within 3 business days.",
+        email: "Write by email",
+        insta: "Instagram",
+        place: "Tokyo, Japan",
+      };
+---
+
+<Base lang={lang} title={lang === "ja" ? "お問い合わせ — Kanna Takeda" : "Contact — Kanna Takeda"}>
+  <section class="section">
+    <div class="container" style="max-width:640px">
+      <Breadcrumb items={[{ href: url(lang, "/"), label: L.home }, { label: L.contact }]} />
+      <h1 class="display" style="margin-top:24px">{L.head}</h1>
+      <p class="lede" style="margin-top:24px">{L.line}</p>
+      <div style="display:flex;gap:16px;margin-top:24px;flex-wrap:wrap">
+        <a class="btn btn-solid" href="mailto:m.kannatakeda@gmail.com">{L.email}</a>
+        <a class="btn btn-outline" href="https://www.instagram.com/kanna.takeda/" rel="me">{L.insta}</a>
+      </div>
+      <p class="micro mute" style="margin-top:24px">{L.place}</p>
+    </div>
+  </section>
+</Base>

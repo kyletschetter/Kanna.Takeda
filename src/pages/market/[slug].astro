@@ -1,0 +1,145 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Accordion from "../../components/Accordion.astro";
+import { PRODUCTS } from "../../content/data";
+import { langFromUrl, pick, url } from "../../lib/lang";
+
+export function getStaticPaths() {
+  return PRODUCTS.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
+const slug = Astro.params.slug;
+const product = PRODUCTS.find((p) => p.slug === slug);
+if (!product) return Astro.redirect("/404");
+
+const L =
+  lang === "ja"
+    ? {
+        home: "ホーム",
+        market: "マーケット",
+        add: "バッグに入れる",
+        studio: "スタジオで見る",
+        detailsHead: "詳細",
+        materials: "材料",
+        shipping: "発送",
+        returns: "返品",
+        returnsBody: "印刷物は未額装・未使用なら14以内に返品できます。",
+        size: "サイズ",
+      }
+    : {
+        home: "Home",
+        market: "Market",
+        add: "Add to bag",
+        studio: "See it in the studio",
+        detailsHead: "Details",
+        materials: "Materials",
+        shipping: "Shipping",
+        returns: "Returns",
+        returnsBody: "Prints can be returned within 14 days if unframed and unmarked.",
+        size: "Size",
+      };
+---
+
+<Base lang={lang} title={`${pick(product.name, lang)} — Kanna Takeda`}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { href: url(lang, "/"), label: L.home },
+          { href: url(lang, "/market"), label: L.market },
+          { label: pick(product.name, lang) },
+        ]}
+      />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px" class="detail-grid">
+        <div style="display:grid;gap:16px">
+          <div
+            class={`tint-${product.tint}`}
+            style="aspect-ratio:1/1;display:grid;place-items:center;border:var(--hairline)"
+            role="img"
+            aria-label={pick(product.alt, lang)}
+          >
+            <span aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+          </div>
+          <div
+            class={`tint-${product.tint}`}
+            style="aspect-ratio:1/1;display:grid;place-items:center;border:var(--hairline);opacity:0.7"
+            role="img"
+            aria-label={`${pick(product.name, lang)} — detail`}
+          >
+            <span aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+          </div>
+        </div>
+        <div>
+          <h1 class="h2">{pick(product.name, lang)}</h1>
+          <p style="margin:16px 0 0;font-size:20px;font-variant-numeric:tabular-nums">
+            ¥{product.jpy} / ${product.usd}
+          </p>
+          <p style="margin:16px 0 0">{pick(product.description, lang)}</p>
+
+          <fieldset class="chip-row" style="margin-top:24px">
+            <legend class="micro mute" style="margin-bottom:8px">{L.size}</legend>
+            {pick(product.sizes, lang).map((s, i) => (
+              <label>
+                <input type="radio" name="size" value={s} checked={i === 0} />
+                <span class="chip">{s}</span>
+              </label>
+            ))}
+          </fieldset>
+
+          <div style="display:flex;gap:16px;margin-top:24px;flex-wrap:wrap">
+            <button class="btn btn-solid" type="button" id="add-btn" data-slug={product.slug}>
+              {L.add}
+            </button>
+            <a class="btn btn-outline" href={url(lang, "/work")}>{L.studio}</a>
+          </div>
+
+          <div style="margin-top:32px">
+            <p class="micro" style="margin-bottom:8px">{L.detailsHead}</p>
+            <Accordion
+              items={[
+                { q: L.materials, a: pick(product.materials, lang) },
+                { q: L.shipping, a: pick(product.shipping, lang) },
+                { q: L.returns, a: L.returnsBody },
+              ]}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const key = "kt-bag";
+  const read = () => {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "[]");
+    } catch {
+      return [];
+    }
+  };
+  const paint = () => {
+    const el = document.getElementById("bag-count");
+    if (el) el.textContent = String(read().reduce((a, b) => a + b.qty, 0));
+  };
+  paint();
+  document.getElementById("add-btn")?.addEventListener("click", () => {
+    const slug = (document.getElementById("add-btn") as HTMLElement).dataset.slug;
+    const bag = read();
+    const row = bag.find((r) => r.slug === slug);
+    if (row) row.qty += 1;
+    else bag.push({ slug, qty: 1 });
+    localStorage.setItem(key, JSON.stringify(bag));
+    paint();
+  });
+</script>
+
+<style>
+  @media (max-width: 820px) {
+    .detail-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>

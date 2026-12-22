@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { PRODUCTS } from "../content/data";
+import { langFromUrl, pick, url } from "../lib/lang";
+
+const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
+
+const L =
+  lang === "ja"
+    ? { head: "マーケット", home: "ホーム", market: "マーケット", sort: "並び：新しい順", shipping: "東京から発送、追跡付き。すべて手作業で梱包。" }
+    : { head: "The market", home: "Home", market: "Market", sort: "Sort: newest", shipping: "Ships from Tokyo, tracked. Every order packed by hand." };
+---
+
+<Base lang={lang} title={lang === "ja" ? "マーケット — Kanna Takeda" : "Market — Kanna Takeda"}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ href: url(lang, "/"), label: L.home }, { label: L.market }]} />
+      <h1 class="display" style="margin-top:24px">{L.head}</h1>
+      <p class="micro mute" style="margin-top:16px">
+        {PRODUCTS.length} {lang === "ja" ? "点" : "pieces"} · {L.sort}
+      </p>
+      <div class="grid-4" style="margin-top:32px">
+        {PRODUCTS.map((p) => (
+          <ProductCard
+            href={url(lang, `/market/${p.slug}`)}
+            name={pick(p.name, lang)}
+            priceJpy={p.jpy}
+            priceUsd={p.usd}
+            tint={p.tint}
+            alt={pick(p.alt, lang)}
+          />
+        ))}
+      </div>
+      <p class="mute" style="margin-top:24px;font-size:14px">{L.shipping}</p>
+    </div>
+  </section>
+</Base>
