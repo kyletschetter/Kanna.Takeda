@@ -13,7 +13,8 @@ it is the source of truth for scope, design tokens, page specs, and milestones.
 
 ## Facts you need
 
-- GitHub: repo `Kanna.Takeda` (private), default branch `main`. Auth via `gh` CLI.
+- GitHub: repo `Kanna.Takeda` (public since 2026-12-23 for free GitHub Pages), default
+  branch `main`. Auth via `gh` CLI.
 - Git identity is global on this machine: `kyletschetter <kyletschetter@yahoo.com>`.
 - Reference research lives in `reference/` (template screens + sampled Instagram posts).
   Use it for art direction; site imagery will come from Kanna's original exports, not Instagram.
@@ -48,9 +49,14 @@ commission guide + FormSubmit form, unit, notes, contact, privacy, 404). JP live
 wrapper pattern when adding pages). Content is sample data in `src/content/data.ts`;
 Kanna replaces it with her real work (PLAN.md section 7).
 
-Free-stack decisions: hosting Vercel free (subdomain at launch, custom domain later);
-commerce Ecwid free (10 products, real cart+checkout) with Payhip as fallback; forms via
-FormSubmit (free email forwarding); bag state in localStorage only.
+Free-stack decisions (all $0): hosting on GitHub Pages (repo made public 2026-12-23 —
+Pages free tier requires it) at https://kyletschetter.github.io/Kanna.Takeda/, deployed by
+`.github/workflows/deploy.yml` on every push to main; the workflow sets `AstroBase=/Kanna.Takeda/`
+and `src/lib/lang.ts` prefixes all internal links with `import.meta.env.BASE_URL`, so the
+same code serves any host. Custom domain later is free at the DNS level (buy the name only).
+Commerce: Ecwid free (10 products, real cart+checkout) with Payhip as fallback — account
+still to be created. Forms: FormSubmit (free email forwarding); the first submission sends
+Kanna a one-time confirmation link. Bag state lives in localStorage only.
 
 Phase 3 next: connect commerce + domain, replace sample content with Kanna's assets,
 then Phase 5 QA (Lighthouse budgets, real-browser check of the 8px screenshot band).
