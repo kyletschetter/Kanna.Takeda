@@ -31,5 +31,18 @@ it is the source of truth for scope, design tokens, page specs, and milestones.
 
 ## Current phase
 
-Phase 0 (see PLAN.md section 9): domain decision, Shopify store, asset checklist to Kanna.
-Phase 1 (design tokens + styleguide) is the first code work. Nothing site-related is built yet.
+Phase 1 DONE (2026-12-23): Astro scaffold at repo root, `src/styles/tokens.css` +
+`base.css` (Kanna palette, fonts, chrome + component styles), `src/layouts/Base.astro`
+(utility bar, nav with EN/JP toggle, footer), components (Marquee, ChapterCard,
+Breadcrumb, WorkCard, ProductCard, SpecTable, Accordion, EmptyState), pages `/` and
+`/styleguide`. Build passes; dev server `npm run dev` on :4321.
+
+Phase 0 still open (see PLAN.md section 9): domain decision, Shopify store,
+asset checklist to Kanna.
+
+Phase 2 next: real pages (home, work, market, commission, unit, notes) on the
+system built in Phase 1, plus Astro i18n routes `/jp/*`.
+
+Watch item: an ~8px black band appears at the viewport top in headless screenshots
+taken at maximum scroll (dev and prod); DOM inspection finds no black element there.
+Re-check on real browsers during Phase 5 QA; likely a capture artifact.

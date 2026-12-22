@@ -1,0 +1,177 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import ChapterCard from "../components/ChapterCard.astro";
+import WorkCard from "../components/WorkCard.astro";
+import ProductCard from "../components/ProductCard.astro";
+import SpecTable from "../components/SpecTable.astro";
+import Accordion from "../components/Accordion.astro";
+import EmptyState from "../components/EmptyState.astro";
+
+const swatches = [
+  { name: "paper", var: "--paper", hex: "#FAF6EF" },
+  { name: "ink", var: "--ink", hex: "#191614" },
+  { name: "seal", var: "--seal", hex: "#E03A2A" },
+  { name: "lilac", var: "--lilac", hex: "#C9D4F0" },
+  { name: "butter", var: "--butter", hex: "#F5E39A" },
+  { name: "sky", var: "--sky", hex: "#B9D3EE" },
+  { name: "petal", var: "--petal", hex: "#F4CBD8" },
+  { name: "mute", var: "--mute", hex: "#6E675F" },
+];
+
+const contrasts = [
+  { pair: "ink on paper", ratio: "16.7:1", verdict: "AAA" },
+  { pair: "ink on lilac", ratio: "12.1:1", verdict: "AAA" },
+  { pair: "ink on butter", ratio: "14.0:1", verdict: "AAA" },
+  { pair: "ink on sky", ratio: "11.7:1", verdict: "AAA" },
+  { pair: "ink on petal", ratio: "12.3:1", verdict: "AAA" },
+  { pair: "mute on paper", ratio: "5.2:1", verdict: "AA body" },
+  { pair: "seal on paper", ratio: "4.1:1", verdict: "AA large / UI only" },
+];
+---
+
+<Base title="Styleguide — Kanna Takeda" description="Design system reference for the Kanna Takeda website.">
+  <div class="container section">
+    <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Styleguide" }]} />
+    <h1 class="display" style="margin-top:24px">Styleguide</h1>
+    <p class="lede mute" style="margin-top:16px">
+      Every component and token in the system, English first, Japanese second.
+      This page is the reference; PLAN.md sections 3 and 6 are the source of truth.
+    </p>
+
+    <section class="section" style="padding-left:0;padding-right:0">
+      <h2 class="h2">Color</h2>
+      <div class="grid-4" style="margin-top:24px">
+        {swatches.map((s) => (
+          <div style="border:1px solid var(--ink)">
+            <div class={`tint-${s.name}`} style="height:96px"></div>
+            <div style="padding:12px">
+              <p class="micro">{s.name}</p>
+              <p class="mute" style="font-size:12px">{s.hex} · {s.var}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="micro mute" style="margin-top:16px">
+        Ink text on every pastel. One accent (seal) per view. Seal is for flags, hover and the
+        commission CTA — never for large text on paper.
+      </p>
+    </section>
+
+    <section class="section" style="padding-left:0;padding-right:0">
+      <h2 class="h2">Type</h2>
+      <p class="display" style="margin-top:24px">Small worlds, drawn by hand</p>
+      <p class="h2" style="margin-top:16px">The drawn record — 24 pieces</p>
+      <p class="accent" style="margin-top:16px; font-size:1.5rem">Chapter I — characters</p>
+      <p style="margin-top:16px; max-width:46ch">
+        Body text runs at 17px on warm paper. Kanna Takeda is a Tokyo illustrator and graphic
+        designer. She draws characters, packages, and small printed things that people keep.
+      </p>
+      <p class="micro mute" style="margin-top:16px">Micro label — 11px, uppercase, tracked</p>
+      <hr class="hairline-soft" style="border:0;border-top:var(--hairline-soft);margin:32px 0" />
+      <p class="h2" style="font-family:var(--font-jp)">小さく、ていねいに、手描き。</p>
+      <p style="margin-top:16px; font-family:var(--font-jp); max-width:46ch">
+        本文は 17px。Kanna Takeda は東京で活動するイラストレーター、グラフィックデザイナーです。
+        キャラクターやパッケージ、小さな印刷物を描いています。
+      </p>
+      <p class="micro mute" style="margin-top:16px; font-family:var(--font-jp)">
+        日本語は Noto Sans JP。表示書体も日本語ルートでは Noto Sans JP に切り替わります。
+      </p>
+    </section>
+
+    <section class="section" style="padding-left:0;padding-right:0">
+      <h2 class="h2">Buttons</h2>
+      <div style="display:flex;gap:16px;margin-top:24px;flex-wrap:wrap">
+        <a class="btn btn-solid" href="/market">Shop the market</a>
+        <a class="btn btn-outline" href="/work">See the work</a>
+        <button class="btn btn-solid" type="button">Add to bag</button>
+      </div>
+    </section>
+
+    <section class="section" style="padding-left:0;padding-right:0">
+      <h2 class="h2">Marquee</h2>
+      <p class="mute" style="margin-top:16px">Pauses on hover; stops under reduced motion.</p>
+    </section>
+
+    <section class="section" style="padding-left:0;padding-right:0">
+      <h2 class="h2">Chapter card</h2>
+      <div style="margin-top:24px">
+        <ChapterCard
+          kicker="Chapter I — characters"
+          meta="drawn in Tokyo, 2026"
+          credits="Illustration by K. Takeda"
+        />
+      </div>
+    </section>
+
+    <section class="section" style="padding-left:0;padding-right:0">
+      <h2 class="h2">Work cards</h2>
+      <div class="grid-3" style="margin-top:24px">
+        <WorkCard href="/work" title="Unicorn Valentine" series="Characters" year="2026" tint="petal" />
+        <WorkCard href="/work" title="Chocolate box set" series="Packaging" year="2026" tint="butter" />
+        <WorkCard href="/work" title="Sun and rain pair" series="Characters" year="2023" tint="sky" />
+      </div>
+    </section>
+
+    <section class="section" style="padding-left:0;padding-right:0">
+      <h2 class="h2">Product cards</h2>
+      <div class="grid-4" style="margin-top:24px">
+        <ProductCard href="/market" name="Unicorn print — A4" priceJpy="2,400" priceUsd="16" tint="petal" />
+        <ProductCard href="/market" name="Sticker sheet — birds" priceJpy="1,200" priceUsd="8" tint="sky" />
+        <ProductCard href="/market" name="Studio zine no. 1" priceJpy="2,000" priceUsd="13" tint="butter" />
+        <ProductCard href="/market" name="Sun print — A4" priceJpy="2,400" priceUsd="16" tint="lilac" />
+      </div>
+    </section>
+
+    <section class="section" style="padding-left:0;padding-right:0">
+      <h2 class="h2">Spec table — commission tiers</h2>
+      <div style="margin-top:24px;max-width:840px">
+        <SpecTable
+          headers={["What you get", "Illustration", "Packaging", "Identity"]}
+          rows={[
+            ["Deliverables", "1 finished illustration", "Box + wrapper art", "Logo + 2 applications"],
+            ["Revision rounds", "2", "2", "3"],
+            ["Files", "PNG + PDF", "Dieline + PDF", "SVG + PNG + guide"],
+            ["Timeline", "2–3 weeks", "3–4 weeks", "4–6 weeks"],
+            ["From", "¥60,000", "¥120,000", "¥180,000"],
+          ]}
+        />
+      </div>
+    </section>
+
+    <section class="section" style="padding-left:0;padding-right:0">
+      <h2 class="h2">Accordion</h2>
+      <div style="margin-top:24px;max-width:720px">
+        <Accordion
+          items={[
+            { q: "How do I start a commission?", a: "Send the form on the commission page, or email m.kannatakeda@gmail.com with what you want drawn." },
+            { q: "Do you ship outside Japan?", a: "Yes. Orders ship from Tokyo with tracked international post." },
+            { q: "Can I return a print?", a: "Prints can be returned within 14 days if unframed and unmarked." },
+          ]}
+        />
+      </div>
+    </section>
+
+    <section class="section" style="padding-left:0;padding-right:0">
+      <h2 class="h2">Empty state</h2>
+      <div style="margin-top:24px;border:var(--hairline)">
+        <EmptyState
+          title="Shopping bag empty"
+          line="Nothing drawn for you yet."
+          ctaHref="/market"
+          ctaLabel="Shop the market"
+        />
+      </div>
+    </section>
+
+    <section class="section" style="padding-left:0;padding-right:0">
+      <h2 class="h2">Contrast checks</h2>
+      <div style="margin-top:24px;max-width:560px">
+        <SpecTable
+          headers={["Pair", "Ratio", "Verdict"]}
+          rows={contrasts.map((c) => [c.pair, c.ratio, c.verdict])}
+        />
+      </div>
+    </section>
+  </div>
+</Base>

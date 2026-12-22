@@ -1,0 +1,10 @@
+---
+// Black credit card overlay from the NOXRANE lookbook: chapter, place/date, credits.
+const { kicker, meta, credits } = Astro.props;
+---
+
+<div class="chapter-card">
+  <p class="accent chapter-kicker">{kicker}</p>
+  <p class="chapter-meta">{meta}</p>
+  <p class="micro chapter-credits">{credits}</p>
+</div>

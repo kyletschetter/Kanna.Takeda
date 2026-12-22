@@ -1,0 +1,54 @@
+/* Kanna Takeda design tokens.
+   Source of truth: PLAN.md sections 3.3 (color) and 3.4 (typography).
+   Change values here, nowhere else. */
+
+:root {
+  /* --- Color (from Kanna's own posts; see PLAN.md 3.3) --- */
+  --paper: #faf6ef;   /* warm cream page background */
+  --ink: #191614;     /* warm near-black: text, hairlines, solid buttons */
+  --seal: #e03a2a;    /* the single accent: flags, hover, marquee accents */
+  --lilac: #c9d4f0;   /* chapter tint 1 */
+  --butter: #f5e39a;  /* chapter tint 2 */
+  --sky: #b9d3ee;     /* chapter tint 3 */
+  --petal: #f4cbd8;   /* chapter tint 4 */
+  --mute: #6e675f;    /* secondary text (5.2:1 on paper — AA body) */
+
+  /* --- Type --- */
+  --font-display: "Anton", "Archivo Black", Impact, sans-serif;      /* giant caps headlines */
+  --font-accent: "Instrument Serif", Georgia, "Times New Roman", serif; /* italic editorial accents */
+  --font-body: "Public Sans Variable", "Public Sans", system-ui, sans-serif;
+  --font-jp: "Noto Sans JP", "Public Sans", sans-serif;
+
+  --fs-display: clamp(3.5rem, 10vw, 8rem);
+  --fs-h2: clamp(2rem, 5vw, 4rem);
+  --fs-h3: 1.5rem;
+  --fs-body: 1.0625rem;  /* 17px */
+  --fs-small: 0.875rem;  /* 14px */
+  --fs-micro: 0.6875rem; /* 11px uppercase labels */
+  --tracking-micro: 0.08em;
+
+  /* --- Space (8px scale) --- */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s6: 48px;
+  --s8: 64px;
+  --s12: 96px;
+
+  /* --- Lines --- */
+  --hairline: 1px solid var(--ink);
+  --hairline-soft: 1px solid rgb(25 22 20 / 0.25);
+
+  /* --- Motion --- */
+  --dur: 200ms;
+  --marquee-speed: 32s;
+}
+
+/* Japanese routes swap the body face; display stays Latin (headline copy is authored in JA too,
+   so Noto Sans JP carries it at display weight). */
+html[lang="ja"] {
+  --font-body: var(--font-jp);
+  --font-display: "Noto Sans JP", var(--font-display);
+  --font-accent: var(--font-jp);
+}

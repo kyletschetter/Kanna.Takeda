@@ -1,0 +1,20 @@
+---
+// Work entry card: pastel field (placeholder until real art is exported),
+// series tag, title, year. Mirrors the NOXRANE shop card structure.
+const { href, title, series, year, tint = "lilac", alt } = Astro.props;
+---
+
+<a class="work-card" href={href}>
+  <div
+    class={`work-card-media tint-${tint}`}
+    role="img"
+    aria-label={alt ?? `${title} — ${series}`}
+  >
+    <span class="glyph" aria-hidden="true">KT</span>
+  </div>
+  <div class="work-card-body">
+    <span class="micro mute">{series}</span>
+    <span class="work-card-title">{title}</span>
+    <span class="micro mute">{year}</span>
+  </div>
+</a>

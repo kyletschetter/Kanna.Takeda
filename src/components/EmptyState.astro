@@ -1,0 +1,10 @@
+---
+// Empty-state block (bag, search results): caps headline, one line, single CTA.
+const { title, line, ctaHref, ctaLabel } = Astro.props;
+---
+
+<div class="empty-state">
+  <p class="h2">{title}</p>
+  <p class="mute">{line}</p>
+  <a class="btn btn-solid" href={ctaHref}>{ctaLabel}</a>
+</div>

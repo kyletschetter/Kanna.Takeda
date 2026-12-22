@@ -1,0 +1,14 @@
+---
+// Accessible disclosure list built on <details>/<summary> — no JS needed.
+// items: [{ q: string, a: string }]
+const { items } = Astro.props;
+---
+
+<div class="acc-list">
+  {items.map((item) => (
+    <details class="acc-item">
+      <summary>{item.q}</summary>
+      <div class="acc-body">{item.a}</div>
+    </details>
+  ))}
+</div>
