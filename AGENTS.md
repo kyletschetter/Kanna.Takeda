@@ -65,6 +65,12 @@ Titles/clients come from her real captions. Items without a photo keep honest ti
 placeholders. Image pipeline design (flat-iron recipe, free toolchain) is in IMAGE.md;
 the batch script is the first Phase 3 code task once raw shots exist.
 
+Image Studio DONE (2026-12-23), then productized as its own repo `Kawa` (private,
+github.com/kyletschetter/Kawa): production app in Workspace/Kawa — engine registry
+(local Chroma uncensored default + optional Nano Banana cloud), CLI + JSON API so other
+projects and Claude can drive it, PWA workbench on :8730 with taskbar-pinnable icon.
+The tools/studio app in this repo remains as the prototype it came from.
+
 Image Studio DONE (2026-12-23): `tools/studio/server.mjs` serves http://localhost:8710 with
 three modes — photo flat-iron (sharp pipeline, no GPU), reference+prompt and prompt-only
 (local ComfyUI + Chroma1-HD Q8 GGUF, uncensored Apache 2.0) — plus send-to-site into
