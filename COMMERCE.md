@@ -54,6 +54,17 @@ kept; confirm the record-keeping form with the tax office before the first expor
    backend's cart embed at checkout.
 5. Push to main; Pages deploys; nothing uploads to a third party except at checkout.
 
+## Implemented (2026-12-24, commits 3115ea2 + 24bfbe7)
+
+- `COMMERCE` and `SHIPPING` live in `src/content/data.ts`; the bag quotes the shipping
+  rule at both sides of the ¥8,000 threshold (verified live: ¥4,800 shows flat rates,
+  ¥9,600 shows free shipping) and hands off by mailto while `storeUrl` is empty, with an
+  honest "store not connected" note.
+- Product pages show a buy button only once a `commerceId` exists; hidden until then.
+- `raw/` intake folder with README; `prebuild` irons it, empty folder no-ops.
+Remaining: the backend account itself, then `storeUrl` + `commerceId` fill in and the
+checkout switches from mailto to the backend cart with no code change.
+
 ## Open decisions (Kyle)
 
 - Which backend: Payhip free (recommended), Ecwid Starter, or Ko-fi.
