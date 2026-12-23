@@ -24,6 +24,11 @@ it is the source of truth for scope, design tokens, page specs, and milestones.
 ## Conventions
 
 - US English in all code, comments, and copy.
+- Front-end work follows the standing design kit at `..\design-kit` (README there):
+  copy tokens/components/motion into this repo's styles and fill the token values with
+  the paper/ink/seal palette; never fork the kit per project.
+- Nami (波) is a separate product in `..\Nami` (private repo): image studio, dark
+  workbench identity. Do not style it to match this site; this site does not link to it.
 - Small commits, one change each, message says what and why.
 - No secrets in the repo; `.env*` ignored.
 - Before a big change, keep it revertible (commit first, then edit).
@@ -65,8 +70,8 @@ Titles/clients come from her real captions. Items without a photo keep honest ti
 placeholders. Image pipeline design (flat-iron recipe, free toolchain) is in IMAGE.md;
 the batch script is the first Phase 3 code task once raw shots exist.
 
-Image Studio DONE (2026-12-23), then productized as its own repo `Kawa` (private,
-github.com/kyletschetter/Kawa): production app in Workspace/Kawa — engine registry
+Image Studio DONE (2026-12-23), then productized as its own repo `Nami` (private,
+github.com/kyletschetter/Nami): production app in Workspace/Nami — engine registry
 (local Chroma uncensored default + optional Nano Banana cloud), CLI + JSON API so other
 projects and Claude can drive it, PWA workbench on :8730 with taskbar-pinnable icon.
 The tools/studio app in this repo remains as the prototype it came from.
