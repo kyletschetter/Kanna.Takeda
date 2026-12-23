@@ -24,6 +24,8 @@ const L =
         shippingDom: `配送料 ¥${SHIPPING.domesticJpy}（国内） / ¥${SHIPPING.internationalJpy}（海外）`,
         notConnected:
           "ストア未接続：注文はメールで承ります。接続後はカートでそのまま決済できます。",
+        clearMsg: "バッグを空にしました",
+        undo: "戻す",
       }
     : {
         home: "Home",
@@ -40,6 +42,8 @@ const L =
         shippingDom: `Shipping ¥${SHIPPING.domesticJpy} Japan / ¥${SHIPPING.internationalJpy} worldwide`,
         notConnected:
           "Store not connected yet: orders go by email until then, then your bag checks out in the cart.",
+        clearMsg: "Bag cleared",
+        undo: "Undo",
       };
 
 // Catalog slice handed to the client script so it can render cart rows.
@@ -145,8 +149,13 @@ const commerce = { storeUrl: COMMERCE.storeUrl, backend: COMMERCE.backend };
         })
       );
       root.querySelector("#bag-clear")?.addEventListener("click", () => {
+        const prev = read();
         write([]);
         render();
+        window.ktToast?.(data.L.clearMsg, data.L.undo, () => {
+          write(prev);
+          render();
+        });
       });
     };
 

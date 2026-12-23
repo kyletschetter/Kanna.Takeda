@@ -28,6 +28,7 @@ const L =
         returnsBody: "印刷物は未額装・未使用なら14以内に返品できます。",
         size: "サイズ",
         buy: "ストアで買う",
+        added: "バッグに追加しました",
       }
     : {
         home: "Home",
@@ -41,6 +42,7 @@ const L =
         returnsBody: "Prints can be returned within 14 days if unframed and unmarked.",
         size: "Size",
         buy: "Buy in the store",
+        added: "Added to your bag",
       };
 
 // Buy button appears only once the backend has a product id; until then the bag
@@ -102,7 +104,7 @@ const buyHref =
           </fieldset>
 
           <div style="display:flex;gap:16px;margin-top:24px;flex-wrap:wrap">
-            <button class="btn btn-solid" type="button" id="add-btn" data-slug={product.slug}>
+            <button class="btn btn-solid" type="button" id="add-btn" data-slug={product.slug} data-toast={L.added}>
               {L.add}
             </button>
             <a class="btn btn-outline" href={url(lang, "/work")}>{L.studio}</a>
@@ -147,6 +149,7 @@ const buyHref =
     else bag.push({ slug, qty: 1 });
     localStorage.setItem(key, JSON.stringify(bag));
     paint();
+    window.ktToast?.(document.getElementById("add-btn").dataset.toast);
   });
 </script>
 

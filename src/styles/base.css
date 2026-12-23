@@ -714,3 +714,204 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Motion layer: printed-matter grammar, derived for this project ---
+   Seal press on controls, paper lift on cards, clip-wipe reveal on scroll,
+   ink underline drawn on links, one orchestrated boot. Reduced motion: all off. */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
+  --dur-reveal: 640ms;
+  --dur-boot: 560ms;
+  --dur-micro: 160ms;
+}
+
+@keyframes kt-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes kt-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kt-bar-in {
+  from { transform: translateY(-100%); }
+  to { transform: none; }
+}
+@keyframes kt-toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kt-pulse {
+  50% { transform: scale(1.35); }
+}
+@keyframes kt-acc-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Boot: bar slides, hero heading wipes, panels rise in stagger. Once per visit. */
+.utility-bar {
+  animation: kt-bar-in var(--dur-boot) var(--ease-out) both;
+}
+.wipe-in {
+  animation: kt-wipe var(--dur-boot) var(--ease-out) both;
+}
+.rise-in {
+  animation: kt-rise var(--dur-boot) var(--ease-out) both;
+}
+.hero-panels .hero-panel {
+  animation: kt-rise var(--dur-boot) var(--ease-out) both;
+}
+.hero-panels .hero-panel:nth-child(2) { animation-delay: 90ms; }
+.hero-panels .hero-panel:nth-child(3) { animation-delay: 180ms; }
+
+/* Scroll reveal: script adds .reveal only when JS runs, so no-JS never hides content. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+}
+
+/* Seal press on controls: lift on hover, press on active. */
+.btn {
+  transition:
+    background var(--dur-micro),
+    color var(--dur-micro),
+    border-color var(--dur-micro),
+    transform var(--dur-micro) var(--ease-press),
+    box-shadow var(--dur-micro);
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgb(25 22 20 / 0.14);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+/* Ink underline drawn on hover and focus. */
+.nav-left a,
+.nav-right a,
+.footer-cols a,
+.crumbs a,
+.utility-bar a {
+  position: relative;
+}
+.nav-left a::after,
+.nav-right a::after,
+.footer-cols a::after,
+.crumbs a::after,
+.utility-bar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  background: var(--seal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+.nav-left a:hover::after,
+.nav-left a:focus-visible::after,
+.nav-right a:hover::after,
+.nav-right a:focus-visible::after,
+.footer-cols a:hover::after,
+.footer-cols a:focus-visible::after,
+.crumbs a:hover::after,
+.crumbs a:focus-visible::after,
+.utility-bar a:hover::after,
+.utility-bar a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Paper lift on cards; media settles under the lift. */
+.work-card,
+.product-card,
+.note-card {
+  transition:
+    transform var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-micro);
+}
+.work-card:hover,
+.product-card:hover,
+.note-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgb(25 22 20 / 0.12);
+}
+.product-card-media,
+.note-card-media {
+  transition: transform var(--dur-reveal) var(--ease-out);
+}
+.product-card:hover .product-card-media,
+.note-card:hover .note-card-media {
+  transform: scale(1.03);
+}
+
+/* Accordion opens with a settle. */
+.acc-item[open] .acc-body {
+  animation: kt-acc-in 220ms var(--ease-out) both;
+}
+
+/* Bag badge pulse on count change. */
+.bag-count.pulse {
+  animation: kt-pulse 320ms var(--ease-press);
+}
+
+/* Toast: paper card with a seal dot. */
+.kt-toast {
+  position: fixed;
+  right: var(--s3);
+  bottom: var(--s3);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--hairline);
+  padding: 12px 16px;
+  font-size: var(--fs-small);
+  box-shadow: 0 10px 24px rgb(25 22 20 / 0.16);
+  animation: kt-toast-in 220ms var(--ease-out) both;
+}
+.kt-toast::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--seal);
+  flex-shrink: 0;
+}
+.kt-toast button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  color: var(--seal);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

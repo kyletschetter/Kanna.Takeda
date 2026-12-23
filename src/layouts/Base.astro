@@ -194,5 +194,68 @@ const jaHref = url("ja", localePath);
         </div>
       </div>
     </footer>
+
+    <script>
+      // Motion layer: orchestrated boot, scroll reveals, toast, badge pulse.
+      // JS-off keeps everything visible: hidden states are added by script.
+      (function () {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const heading = document.querySelector("main .display");
+        if (heading && !reduce) heading.classList.add("wipe-in");
+        const lede = document.querySelector("main .lede");
+        if (lede && !reduce) lede.classList.add("rise-in");
+        if (!reduce) {
+          const targets = document.querySelectorAll(
+            ".section, .work-card, .product-card, .note-card, .chapter-card"
+          );
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const e of entries) {
+                if (e.isIntersecting) {
+                  e.target.classList.add("in");
+                  io.unobserve(e.target);
+                }
+              }
+            },
+            { rootMargin: "0px 0px -6% 0px" }
+          );
+          for (const el of targets) {
+            el.classList.add("reveal");
+            io.observe(el);
+          }
+        }
+        window.ktToast = (message, actionLabel, action) => {
+          document.querySelectorAll(".kt-toast").forEach((t) => t.remove());
+          const el = document.createElement("div");
+          el.className = "kt-toast";
+          el.setAttribute("role", "status");
+          el.appendChild(document.createTextNode(message));
+          if (actionLabel && action) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = actionLabel;
+            b.addEventListener("click", () => {
+              action();
+              el.remove();
+            });
+            el.appendChild(b);
+          }
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 4200);
+        };
+        const count = document.getElementById("bag-count");
+        if (count && !reduce) {
+          let prev = count.textContent;
+          new MutationObserver(() => {
+            if (count.textContent !== prev) {
+              prev = count.textContent;
+              count.classList.remove("pulse");
+              void count.offsetWidth;
+              count.classList.add("pulse");
+            }
+          }).observe(count, { childList: true, characterData: true, subtree: true });
+        }
+      })();
+    </script>
   </body>
 </html>
