@@ -21,4 +21,5 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
-!.vscode/launch.json
+!.vscode/launch.jsonlh-*.json
+lh-stderr.txt
