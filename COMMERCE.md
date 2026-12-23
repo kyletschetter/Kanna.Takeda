@@ -65,7 +65,10 @@ kept; confirm the record-keeping form with the tax office before the first expor
 Remaining: the backend account itself, then `storeUrl` + `commerceId` fill in and the
 checkout switches from mailto to the backend cart with no code change.
 
-## Open decisions (Kyle)
+## Decided (Kyle, 2026-12-24)
 
-- Which backend: Payhip free (recommended), Ecwid Starter, or Ko-fi.
-- State of the existing Ecwid account: completed on a plan, or pending at the wall.
+- Backend: **Payhip free**. No monthly cost anywhere; Ecwid account closed out without a
+  plan ("I don't want to pay for anything right now").
+- Remaining: Kyle creates the Payhip account himself; then fill `COMMERCE.storeUrl` and
+  each product's `commerceId` (Payhip product ids) and the checkout switches from the
+  mailto handoff to the Payhip cart with no code change.

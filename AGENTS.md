@@ -60,9 +60,9 @@ Pages free tier requires it) at https://kyletschetter.github.io/Kanna.Takeda/, d
 and `src/lib/lang.ts` prefixes all internal links with `import.meta.env.BASE_URL`, so the
 same code serves any host. Custom domain later is free at the DNS level (buy the name only).
 Commerce: Ecwid has no free plan (Starter $5/mo billed annually; plan wall right after
-signup — verified 2026-12-24). The free-road plan, shipping matrix and break-even math
-live in `COMMERCE.md`; backend choice and the state of Kyle's existing Ecwid account are
-open. Forms: FormSubmit (free email forwarding); the first submission sends Kanna a
+signup — verified 2026-12-24; Ecwid closed out without a plan). Backend decided: **Payhip
+free** (Kyle, 2026-12-24); the free-road plan, shipping matrix and break-even math live in
+`COMMERCE.md`. His Payhip account is the open item. Forms: FormSubmit (free email forwarding); the first submission sends Kanna a
 one-time confirmation link. Bag state lives in localStorage only.
 
 Real Instagram material is wired in: 8 posts copied to public/images/works/ and referenced
@@ -92,9 +92,19 @@ section 8 passes. Reports parse with `node tools/parse-lh.mjs FILE` (handles the
 UTF-16+BOM capture PowerShell redirects produce). Shop interaction pass DONE
 2026-12-24: add to bag updates the header count and `kt-bag`, the bag page shows the
 row with quantity and remove controls, subtotal, checkout and clear; keyboard Tab
-lands on the skip link with a 2px seal-colored focus ring. Remaining QA: form
-delivery check once the commerce account and a real FormSubmit confirmation exist,
-and a pass over work/detail pages.
+lands on the skip link with a 2px seal-colored focus ring.
+
+Motion layer DONE 2026-12-24 (commit 99eecc1): a printed-matter grammar derived for this
+project — seal press on controls (lift, press), paper lift on cards with the media
+settling under it, clip-wipe boot on the hero heading, staggered panel rise, ink
+underline drawn on nav/footer/crumb links, scroll reveals added by script so no-JS never
+hides content, toasts with undo on bag clear, badge pulse on count change. Reduced
+motion turns every animation and transition off and skips reveals entirely (verified in
+both modes on the live site). New motion belongs in base.css's motion layer; use
+`window.ktToast` for action feedback.
+
+Remaining QA: form delivery check once the commerce account and a real FormSubmit
+confirmation exist, and a pass over work/detail pages.
 
 Phase 3 next: photo session with the flat-iron recipe (`tools/flat-iron.mjs`, wired into
 `prebuild`), commerce backend per `COMMERCE.md`, replace remaining placeholders.
