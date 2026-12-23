@@ -65,9 +65,16 @@ Titles/clients come from her real captions. Items without a photo keep honest ti
 placeholders. Image pipeline design (flat-iron recipe, free toolchain) is in IMAGE.md;
 the batch script is the first Phase 3 code task once raw shots exist.
 
-Phase 3 next: photo session + flat-iron script, commerce account (Ecwid free), replace
-remaining placeholders, then Phase 5 QA (Lighthouse budgets, real-browser check of the
-8px screenshot band).
+Image Studio DONE (2026-12-23): `tools/studio/server.mjs` serves http://localhost:8710 with
+three modes — photo flat-iron (sharp pipeline, no GPU), reference+prompt and prompt-only
+(local ComfyUI + Chroma1-HD Q8 GGUF, uncensored Apache 2.0) — plus send-to-site into
+public/images. Engine start: `C:\Users\kylet\ComfyUI\.venv\Scripts\python.exe
+C:\Users\kylet\ComfyUI\main.py --port 8188 --listen 127.0.0.1`; studio start:
+`node server.mjs` inside tools/studio.
+
+Phase 3 next: photo session with the flat-iron recipe, commerce account (Ecwid free),
+replace remaining placeholders, then Phase 5 QA (Lighthouse budgets, real-browser check
+of the 8px screenshot band).
 
 Watch item: an ~8px black band appears at the viewport top in headless screenshots
 taken at maximum scroll (dev and prod); DOM inspection finds no black element there.

@@ -47,17 +47,37 @@ leaders are the FLUX family, Qwen-Image, Z-Image and SDXL as tabled above. If Ky
 a specific product by that name, it can be added later — the architecture below is
 engine-agnostic.
 
-## Chosen stack (all $0, all local, commercial-safe for Kanna's shop)
+## Chosen stack — uncensored-first (Kyle's rule, 2026-12-23)
+
+Where an uncensored/abliterated open-weight model exists, it replaces the aligned
+default. All $0, all local, all commercial-safe for Kanna's shop.
 
 | Mode | Engine | Why |
 |---|---|---|
+| Prompt only | **Chroma1-HD** (lodestones), Q8_0 GGUF on this 16 GB card | 8.9B rebuild of FLUX.1-schnell: Apache 2.0, **no safety alignment**, real CFG and negative prompts, native ComfyUI support with a shipped workflow JSON |
+| Reference + prompt | **Chroma1-HD** via ComfyUI img2img / inpaint (denoise strength or mask) | Keeps one uncensored Apache model for both generative modes; masked edits preserve the reference structure |
+| Reference + prompt, instruction-style fallback | Qwen-Image-Edit 20B (Apache 2.0) | Only if mask/denoise editing proves too limiting; Qwen alignment is mild, not a wall |
+| Speed variant | Chroma1-Flash (CFG baked in) | When throughput matters and negatives are not needed |
 | Photo flat-iron | rembg + sharp/ImageMagick script (IMAGE.md) | Deterministic uniformity beats a generative model for product/work photography |
-| Reference + prompt | Qwen-Image-Edit 20B (GGUF Q4, ~12-13 GB) in ComfyUI | Apache 2.0, best instruction editing, fits 16 GB |
-| Prompt only | FLUX.2 [klein] 4B (Apache 2.0) in ComfyUI | 4 steps, fast iteration, commercial-safe |
-| Style/LoRA extras (later) | SDXL + community LoRAs | Only if a specific style is ever needed |
 
-FLUX 3 Image [klein] is the watch item: one checkpoint for generate + edit under a
-revenue-capped license; revisit when the site's revenue picture is clear.
+Uncensored honesty (from the model card): Chroma ships with no safety filter, so the
+user is the safety layer; the repo carries HF's Not-For-All-Audiences flag. License
+stays Apache 2.0 end to end, so commercial use on Kanna's site is clean.
+
+Chroma settings that work (model card + shipped workflow): 26–40 steps, CFG 3.0–4.0,
+euler with beta scheduler; default negative prompt
+"low quality, ugly, unfinished, out of focus, deformed, disfigure, blurry, smudged,
+restricted palette, flat colors". Text encoder is T5-XXL only (FP8 on this card,
+loaded sequentially so 9.74 GB GGUF + 4.89 GB encoder never co-reside in VRAM).
+GGUF loading needs the city96/ComfyUI-GGUF custom node.
+
+Sources: [Chroma local guide](https://localaimaster.com/blog/chroma-local-guide),
+[lodestones/Chroma1-HD](https://huggingface.co/lodestones/Chroma1-HD),
+[silveroxides/Chroma1-HD-GGUF](https://huggingface.co/silveroxides/Chroma1-HD-GGUF),
+[ComfyUI Chroma example](https://comfyanonymous.github.io/ComfyUI_examples/chroma/).
+
+FLUX 3 Image [klein] remains the watch item (generate + edit in one checkpoint,
+revenue-capped license); Chroma covers both modes today under a cleaner license.
 
 ## Architecture
 
@@ -73,6 +93,13 @@ revenue-capped license; revisit when the site's revenue picture is clear.
 
 ## Status
 
-- ComfyUI clone + CUDA torch install: running in background (2026-12-23).
-- Model downloads (FLUX.2 klein, Qwen-Image-Edit GGUF): start after the engine verifies.
-- Studio app: next code task once the engine answers `/prompt` end-to-end.
+- Engine: ComfyUI 0.49 + torch 2.11 cu128 on the RTX 4080 SUPER; boots and generates.
+- Models: Chroma1-HD Q8_0 GGUF (9.07 GB), T5-XXL fp8 (4.56 GB), Chroma VAE — all local.
+- Studio app: `tools/studio/server.mjs` on http://localhost:8710, three modes tested
+  end-to-end on 2026-12-23 (flat-iron on a real photo; reference+prompt img2img; prompt-only
+  txt2img) plus send-to-site writing into `public/images/`.
+- Start commands: engine `C:\Users\kylet\ComfyUI\.venv\Scripts\python.exe
+  C:\Users\kylet\ComfyUI\main.py --port 8188 --listen 127.0.0.1`; studio
+  `node server.mjs` from the tools/studio folder.
+- Watch item: ComfyUI warns cu128 is below its preferred cu130 for optimized CUDA ops;
+  generation still works — revisit the torch build if throughput ever matters.
