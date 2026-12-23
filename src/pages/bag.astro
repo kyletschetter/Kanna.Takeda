@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import EmptyState from "../components/EmptyState.astro";
-import { PRODUCTS } from "../content/data";
+import { PRODUCTS, COMMERCE, SHIPPING } from "../content/data";
 import { langFromUrl, pick, url } from "../lib/lang";
 
 const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
@@ -20,6 +20,10 @@ const L =
         remove: "外す",
         subtotal: "小計",
         emailSubject: "バッグの注文",
+        shippingFree: "送料無料（ worldwide ）",
+        shippingDom: `配送料 ¥${SHIPPING.domesticJpy}（国内） / ¥${SHIPPING.internationalJpy}（海外）`,
+        notConnected:
+          "ストア未接続：注文はメールで承ります。接続後はカートでそのまま決済できます。",
       }
     : {
         home: "Home",
@@ -32,6 +36,10 @@ const L =
         remove: "Remove",
         subtotal: "Subtotal",
         emailSubject: "Bag order",
+        shippingFree: "Free shipping",
+        shippingDom: `Shipping ¥${SHIPPING.domesticJpy} Japan / ¥${SHIPPING.internationalJpy} worldwide`,
+        notConnected:
+          "Store not connected yet: orders go by email until then, then your bag checks out in the cart.",
       };
 
 // Catalog slice handed to the client script so it can render cart rows.
@@ -40,6 +48,7 @@ const catalog = PRODUCTS.map((p) => ({
   name: pick(p.name, lang),
   jpy: p.jpy,
 }));
+const commerce = { storeUrl: COMMERCE.storeUrl, backend: COMMERCE.backend };
 ---
 
 <Base lang={lang} title={lang === "ja" ? "バッグ — Kanna Takeda" : "Bag — Kanna Takeda"}>
@@ -57,7 +66,7 @@ const catalog = PRODUCTS.map((p) => ({
     </div>
   </section>
 
-  <script id="bag-data" type="application/json" set:html={JSON.stringify({ catalog, L })}></script>
+  <script id="bag-data" type="application/json" set:html={JSON.stringify({ catalog, L, commerce, shipping: SHIPPING })}></script>
   <script>
     const data = JSON.parse(document.getElementById("bag-data").textContent);
     const key = "kt-bag";
@@ -108,11 +117,19 @@ const catalog = PRODUCTS.map((p) => ({
           return p ? `${p.name} × ${row.qty} (${money(p.jpy)})` : "";
         })
         .join("\n");
-      const mailto = `mailto:m.kannatakeda@gmail.com?subject=${encodeURIComponent(data.L.emailSubject)}&body=${encodeURIComponent(summary + `\n\n${data.L.subtotal}: ${money(total.toLocaleString())}`)}`;
+      const shippingLabel =
+        total >= data.shipping.freeOverJpy ? data.L.shippingFree : data.L.shippingDom;
+      const mailto = `mailto:m.kannatakeda@gmail.com?subject=${encodeURIComponent(data.L.emailSubject)}&body=${encodeURIComponent(summary + `\n\n${data.L.subtotal}: ${money(total.toLocaleString())}\n${shippingLabel}`)}`;
+      const checkoutHref = data.commerce.storeUrl || mailto;
+      const note = data.commerce.storeUrl
+        ? ""
+        : `<p class="micro mute" style="margin-top:12px">${data.L.notConnected}</p>`;
       root.innerHTML = `${rows}
         <p style="margin-top:16px;font-size:18px"><strong>${data.L.subtotal}</strong> ${money(total.toLocaleString())}</p>
+        <p class="micro" style="margin-top:4px">${shippingLabel}</p>
+        ${note}
         <div style="display:flex;gap:16px;margin-top:16px;flex-wrap:wrap">
-          <a class="btn btn-solid" href="${mailto}">${data.L.checkout}</a>
+          <a class="btn btn-solid" href="${checkoutHref}">${data.L.checkout}</a>
           <button type="button" class="btn btn-outline" id="bag-clear">${data.L.clear}</button>
         </div>`;
       root.querySelectorAll("[data-inc]").forEach((b) =>

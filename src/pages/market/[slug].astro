@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import Accordion from "../../components/Accordion.astro";
-import { PRODUCTS } from "../../content/data";
+import { PRODUCTS, COMMERCE } from "../../content/data";
 import { langFromUrl, pick, url, asset } from "../../lib/lang";
 
 export function getStaticPaths() {
@@ -27,6 +27,7 @@ const L =
         returns: "返品",
         returnsBody: "印刷物は未額装・未使用なら14以内に返品できます。",
         size: "サイズ",
+        buy: "ストアで買う",
       }
     : {
         home: "Home",
@@ -39,7 +40,15 @@ const L =
         returns: "Returns",
         returnsBody: "Prints can be returned within 14 days if unframed and unmarked.",
         size: "Size",
+        buy: "Buy in the store",
       };
+
+// Buy button appears only once the backend has a product id; until then the bag
+// hands off by email (COMMERCE.md).
+const buyHref =
+  product.commerceId && COMMERCE.backend === "payhip"
+    ? `https://payhip.com/b/${product.commerceId}`
+    : null;
 ---
 
 <Base lang={lang} title={`${pick(product.name, lang)} — Kanna Takeda`}>
@@ -97,6 +106,7 @@ const L =
               {L.add}
             </button>
             <a class="btn btn-outline" href={url(lang, "/work")}>{L.studio}</a>
+            {buyHref && <a class="btn btn-solid" href={buyHref}>{L.buy}</a>}
           </div>
 
           <div style="margin-top:32px">

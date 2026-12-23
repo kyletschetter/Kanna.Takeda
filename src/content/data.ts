@@ -38,10 +38,26 @@ export interface Product {
   shipping: { en: string; ja: string };
   alt: { en: string; ja: string };
   image?: string; // path under public/
-  // Filled when the free commerce account (Ecwid) is connected; empty = buy button
-  // falls back to the commission/contact path.
+  // Filled when the free commerce backend (see COMMERCE.md) is connected; empty hides
+  // the buy button and the bag hands off by email until then.
   commerceId: string;
 }
+
+// Free-road commerce backend (COMMERCE.md). storeUrl stays empty until the account
+// exists; every consumer degrades honestly while it is.
+export interface Commerce {
+  backend: "payhip" | "ecwid" | "kofi" | "none";
+  storeUrl: string;
+}
+export const COMMERCE: Commerce = { backend: "payhip", storeUrl: "" };
+
+// Shipping rules quoted at checkout (COMMERCE.md): free worldwide over the threshold,
+// otherwise flat rates. Never per-item guessing.
+export const SHIPPING = {
+  freeOverJpy: 8000,
+  domesticJpy: 360,
+  internationalJpy: 1200,
+};
 
 export interface Note {
   slug: string;
