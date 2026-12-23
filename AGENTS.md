@@ -83,9 +83,15 @@ public/images. Engine start: `C:\Users\kylet\ComfyUI\.venv\Scripts\python.exe
 C:\Users\kylet\ComfyUI\main.py --port 8188 --listen 127.0.0.1`; studio start:
 `node server.mjs` inside tools/studio.
 
-Phase 3 next: photo session with the flat-iron recipe, commerce account (Ecwid free),
-replace remaining placeholders, then Phase 5 QA (Lighthouse budgets, real-browser check
-of the 8px screenshot band).
+Phase 5 QA (performance portion) DONE 2026-12-24: Lighthouse desktop perf 0.93 (LCP
+1237ms, CLS 0.0074, TBT 0ms, TTFB 238ms) and mobile perf 1.0 (LCP 1407ms, CLS 0,
+TBT 0ms); shipped JS 0KB gzipped, all site images 511KB — every budget in PLAN.md
+section 8 passes. Reports parse with `node tools/parse-lh.mjs FILE` (handles the
+UTF-16+BOM capture PowerShell redirects produce). Remaining QA: real-browser
+interaction pass (keyboard path, focus rings, forms) once commerce and real photos land.
+
+Phase 3 next: photo session with the flat-iron recipe (`tools/flat-iron.mjs`), commerce
+account (Ecwid free), replace remaining placeholders.
 
 Watch item (closed 2026-12-24): the ~8px black band at the viewport top in headless
 screenshots at maximum scroll was re-checked on the live desktop capture — the top edge
