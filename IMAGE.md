@@ -43,4 +43,6 @@ paper originals); a free local pipeline makes them uniform before they enter the
 ## Status
 
 - Pipeline design: done (this file).
-- Batch script: not written yet — first code task of Phase 3 once raw shots exist.
+- Batch script: DONE (2026-12-24) as `tools/flat-iron.mjs` — `--in DIR --out DIR --field
+  COLOR [--ratio 4:5|1:1] [--widths 800,1600] [--card x,y,w,h] [--cut]`. Tested on 11 real
+  images (33 files: jpg+webp+avif per width); `--cut` shells out to `rembg` when installed.

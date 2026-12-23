@@ -59,6 +59,7 @@ async function cardGains(file) {
 }
 
 async function run(file) {
+  await mkdir(OUT, { recursive: true });
   const slug = path.basename(file, path.extname(file)).toLowerCase();
   let img = sharp(file).autoOrient();
   const gains = await cardGains(file);

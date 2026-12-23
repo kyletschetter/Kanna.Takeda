@@ -87,6 +87,11 @@ Phase 3 next: photo session with the flat-iron recipe, commerce account (Ecwid f
 replace remaining placeholders, then Phase 5 QA (Lighthouse budgets, real-browser check
 of the 8px screenshot band).
 
-Watch item: an ~8px black band appears at the viewport top in headless screenshots
-taken at maximum scroll (dev and prod); DOM inspection finds no black element there.
-Re-check on real browsers during Phase 5 QA; likely a capture artifact.
+Watch item (closed 2026-12-24): the ~8px black band at the viewport top in headless
+screenshots at maximum scroll was re-checked on the live desktop capture — the top edge
+shows the note-card media and the DOM confirms a tint card there; no black band. Treat
+as a capture artifact; glance once more during any real-browser pass.
+
+Chrome links (utility bar, nav, footer, wordmark, language toggle) go through `url()`
+in `src/lib/lang.ts` so the deploy base survives; fixed 2026-12-24 (commit a554b4b).
+Keep new chrome links on `link()` in `Base.astro`.
