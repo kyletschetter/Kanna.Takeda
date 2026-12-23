@@ -87,8 +87,12 @@ Phase 5 QA (performance portion) DONE 2026-12-24: Lighthouse desktop perf 0.93 (
 1237ms, CLS 0.0074, TBT 0ms, TTFB 238ms) and mobile perf 1.0 (LCP 1407ms, CLS 0,
 TBT 0ms); shipped JS 0KB gzipped, all site images 511KB — every budget in PLAN.md
 section 8 passes. Reports parse with `node tools/parse-lh.mjs FILE` (handles the
-UTF-16+BOM capture PowerShell redirects produce). Remaining QA: real-browser
-interaction pass (keyboard path, focus rings, forms) once commerce and real photos land.
+UTF-16+BOM capture PowerShell redirects produce). Shop interaction pass DONE
+2026-12-24: add to bag updates the header count and `kt-bag`, the bag page shows the
+row with quantity and remove controls, subtotal, checkout and clear; keyboard Tab
+lands on the skip link with a 2px seal-colored focus ring. Remaining QA: form
+delivery check once the commerce account and a real FormSubmit confirmation exist,
+and a pass over work/detail pages.
 
 Phase 3 next: photo session with the flat-iron recipe (`tools/flat-iron.mjs`), commerce
 account (Ecwid free), replace remaining placeholders.
