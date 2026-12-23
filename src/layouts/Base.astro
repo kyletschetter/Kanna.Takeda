@@ -2,6 +2,7 @@
 import "../styles/tokens.css";
 import "../styles/base.css";
 import Marquee from "../components/Marquee.astro";
+import { url } from "../lib/lang";
 
 const props = Astro.props;
 const isJa = props.lang === "ja";
@@ -87,9 +88,14 @@ const L = isJa
 const prefix = isJa ? "/jp" : "";
 
 // Language toggle keeps the visitor on the same page in the other language.
-const path = Astro.url.pathname;
-const enHref = isJa ? path.replace(/^\/jp/, "") || "/" : path;
-const jaHref = isJa ? path : `/jp${path === "/" ? "" : path}`;
+// Chrome links go through url() so the deploy base (GitHub Pages subpath) is kept.
+const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+const localePath = Astro.url.pathname.startsWith(base)
+  ? Astro.url.pathname.slice(base.length) || "/"
+  : Astro.url.pathname;
+const link = (p: string) => url(isJa ? "ja" : "en", p);
+const enHref = url("en", localePath);
+const jaHref = url("ja", localePath);
 ---
 
 <!doctype html>
@@ -108,31 +114,31 @@ const jaHref = isJa ? path : `/jp${path === "/" ? "" : path}`;
 
     <div class="utility-bar">
       <div class="utility-left micro">
-        <a href={`${prefix}/commission`}>{L.commissionsOpen}</a>
+        <a href={link("/commission")}>{L.commissionsOpen}</a>
         <a href="https://www.instagram.com/kanna.takeda/" rel="me">Instagram</a>
       </div>
       <Marquee items={L.marquee} />
       <div class="utility-right micro">
-        <a href={`${prefix}/notes`}>{L.studioNotes}</a>
+        <a href={link("/notes")}>{L.studioNotes}</a>
       </div>
     </div>
 
     <header class="site-nav">
       <nav class="nav-left" aria-label="Primary">
-        <a href={`${prefix}/work`}>{L.work}</a>
-        <a href={`${prefix}/market`}>{L.market}</a>
-        <a href={`${prefix}/unit`}>{L.unit}</a>
-        <a href={`${prefix}/notes`}>{L.notes}</a>
-        <a href={`${prefix}/commission`}>{L.commission}</a>
+        <a href={link("/work")}>{L.work}</a>
+        <a href={link("/market")}>{L.market}</a>
+        <a href={link("/unit")}>{L.unit}</a>
+        <a href={link("/notes")}>{L.notes}</a>
+        <a href={link("/commission")}>{L.commission}</a>
       </nav>
-      <a class="wordmark" href={prefix || "/"}>Kanna Takeda</a>
+      <a class="wordmark" href={link("/")}>Kanna Takeda</a>
       <div class="nav-right">
         <span class="lang-toggle micro" aria-label="Language">
           <a href={enHref} aria-current={isJa ? undefined : "true"}>EN</a>
           <span aria-hidden="true">|</span>
           <a href={jaHref} aria-current={isJa ? "true" : undefined}>JP</a>
         </span>
-        <a class="bag-link micro" href={`${prefix}/bag`}>
+        <a class="bag-link micro" href={link("/bag")}>
           {L.bag} <span class="bag-count" id="bag-count">0</span>
         </a>
       </div>
@@ -148,32 +154,32 @@ const jaHref = isJa ? path : `/jp${path === "/" ? "" : path}`;
           <div>
             <p class="micro" style="margin-bottom:8px">{L.footer.studioHead}</p>
             <ul>
-              <li><a href={`${prefix}/unit`}>{L.footer.unit}</a></li>
-              <li><a href={`${prefix}/unit`}>{L.footer.about}</a></li>
-              <li><a href={`${prefix}/unit`}>{L.footer.press}</a></li>
+              <li><a href={link("/unit")}>{L.footer.unit}</a></li>
+              <li><a href={link("/unit")}>{L.footer.about}</a></li>
+              <li><a href={link("/unit")}>{L.footer.press}</a></li>
             </ul>
           </div>
           <div>
             <p class="micro" style="margin-bottom:8px">{L.footer.shopHead}</p>
             <ul>
-              <li><a href={`${prefix}/market`}>{L.footer.market}</a></li>
-              <li><a href={`${prefix}/market`}>{L.footer.shipping}</a></li>
-              <li><a href={`${prefix}/market`}>{L.footer.returns}</a></li>
+              <li><a href={link("/market")}>{L.footer.market}</a></li>
+              <li><a href={link("/market")}>{L.footer.shipping}</a></li>
+              <li><a href={link("/market")}>{L.footer.returns}</a></li>
             </ul>
           </div>
           <div>
             <p class="micro" style="margin-bottom:8px">{L.footer.helpHead}</p>
             <ul>
-              <li><a href={`${prefix}/commission`}>{L.footer.commission}</a></li>
-              <li><a href={`${prefix}/contact`}>{L.footer.contact}</a></li>
-              <li><a href={`${prefix}/commission`}>{L.footer.faq}</a></li>
+              <li><a href={link("/commission")}>{L.footer.commission}</a></li>
+              <li><a href={link("/contact")}>{L.footer.contact}</a></li>
+              <li><a href={link("/commission")}>{L.footer.faq}</a></li>
             </ul>
           </div>
           <div>
             <p class="micro" style="margin-bottom:8px">{L.footer.legalHead}</p>
             <ul>
-              <li><a href={`${prefix}/privacy`}>{L.footer.privacy}</a></li>
-              <li><a href={`${prefix}/privacy`}>{L.footer.terms}</a></li>
+              <li><a href={link("/privacy")}>{L.footer.privacy}</a></li>
+              <li><a href={link("/privacy")}>{L.footer.terms}</a></li>
             </ul>
           </div>
         </div>
