@@ -123,8 +123,9 @@ if (!existsSync(IN)) {
 }
 const files = (await readdir(IN)).filter((f) => /\.(jpe?g|png)$/i.test(f));
 if (!files.length) {
-  console.log(`no images in ${IN}`);
-  process.exit(1);
+  // Build-safe: an empty folder is a no-op, not a failure.
+  console.log(`no images in ${IN}; nothing to iron, continuing`);
+  process.exit(0);
 }
 for (const f of files) await run(path.join(IN, f));
 console.log(`done: ${files.length} images -> ${OUT}`);
