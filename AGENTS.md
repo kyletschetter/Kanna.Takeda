@@ -59,9 +59,11 @@ Pages free tier requires it) at https://kyletschetter.github.io/Kanna.Takeda/, d
 `.github/workflows/deploy.yml` on every push to main; the workflow sets `AstroBase=/Kanna.Takeda/`
 and `src/lib/lang.ts` prefixes all internal links with `import.meta.env.BASE_URL`, so the
 same code serves any host. Custom domain later is free at the DNS level (buy the name only).
-Commerce: Ecwid free (10 products, real cart+checkout) with Payhip as fallback — account
-still to be created. Forms: FormSubmit (free email forwarding); the first submission sends
-Kanna a one-time confirmation link. Bag state lives in localStorage only.
+Commerce: Ecwid has no free plan (Starter $5/mo billed annually; plan wall right after
+signup — verified 2026-12-24). The free-road plan, shipping matrix and break-even math
+live in `COMMERCE.md`; backend choice and the state of Kyle's existing Ecwid account are
+open. Forms: FormSubmit (free email forwarding); the first submission sends Kanna a
+one-time confirmation link. Bag state lives in localStorage only.
 
 Real Instagram material is wired in: 8 posts copied to public/images/works/ and referenced
 from data.ts (valentine-unicorn, graduation-exhibition, christmas-chocolate-box,
@@ -94,8 +96,8 @@ lands on the skip link with a 2px seal-colored focus ring. Remaining QA: form
 delivery check once the commerce account and a real FormSubmit confirmation exist,
 and a pass over work/detail pages.
 
-Phase 3 next: photo session with the flat-iron recipe (`tools/flat-iron.mjs`), commerce
-account (Ecwid free), replace remaining placeholders.
+Phase 3 next: photo session with the flat-iron recipe (`tools/flat-iron.mjs`, wired into
+`prebuild`), commerce backend per `COMMERCE.md`, replace remaining placeholders.
 
 Watch item (closed 2026-12-24): the ~8px black band at the viewport top in headless
 screenshots at maximum scroll was re-checked on the live desktop capture — the top edge

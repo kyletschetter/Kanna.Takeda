@@ -10,6 +10,7 @@
 
 import sharp from "sharp";
 import { readdir, mkdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
@@ -115,6 +116,11 @@ async function run(file) {
   }
 }
 
+// Build-safe: a missing input folder (no raw shots yet) is a no-op, not a failure.
+if (!existsSync(IN)) {
+  console.log(`no input directory ${IN}; nothing to iron, continuing`);
+  process.exit(0);
+}
 const files = (await readdir(IN)).filter((f) => /\.(jpe?g|png)$/i.test(f));
 if (!files.length) {
   console.log(`no images in ${IN}`);

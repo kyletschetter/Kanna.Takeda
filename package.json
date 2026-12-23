@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "prebuild": "node tools/flat-iron.mjs --in raw --out public/images/works --field #FAF6EF --ratio 4:5 --widths 800,1600",
+    "iron": "node tools/flat-iron.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
