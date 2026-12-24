@@ -149,3 +149,29 @@ modal fade/pop, row hover lift + stagger. Verified: smoke 7/7, Lighthouse deskto
 perf 1.0 (LCP 507ms), 11 routes console-clean, mobile 390px scrollWidth ≤ 390 on
 every page, JP/EN round trip live, picker fills the field, beforeunload dirty guard
 fires. Lighthouse capture: `lh-home2.json` (untracked).
+
+Failure audit (2026-12-24, commit 6cadc6e) — every failure mode seen that day, its
+verdict:
+- **sharp was undeclared** — `flat-iron.mjs` imports it; it resolved only as Astro's
+  optional transitive dep, so CI's `npm ci` got lucky. Now a devDependency; run
+  51573928272 green with it declared.
+- **npm audit 5 vulns (2 high: css-select, domutils; 3 moderate: astro/svgo,
+  css-what)** — all build-time toolchain (astro → svgo → css-select → css-what/
+  domutils); ReDoS advisories against CSS at build time, nothing ships to the
+  browser (0KB shipped JS). `npm audit fix --force` breaks Astro's tree.
+  **Accepted, do not force-fix.** Revisit only if a fix lands upstream in astro.
+- **Cancelled Actions run (51569429158)** — the workflow's own
+  `concurrency: cancel-in-progress`: a newer push landed mid-run. By design, not
+  a failure.
+- **Full-page screenshots show blank cards below the fold** — capture artifact:
+  scroll reveals hold opacity 0 until the IntersectionObserver fires, and stitched
+  captures don't scroll. Real browsers scroll; DOM check confirms the cards exist
+  and reveal. Treat like the black-band watch item.
+- **wrangler compatibility-date warning** — silenced by `wrangler.toml`.
+- **`.dev.vars` GITHUB_TOKEN is a borrowed `gh auth token`** — expires (hours, not
+  days); when the admin shows "Bad credentials", refresh it per `..\Admin.md`.
+- **PowerShell `Invoke-WebRequest` drops the Cookie header** in one test path —
+  the session flow is correct (node fetch proves it); use node/wrangler for API
+  tests, not IWR.
+- **`git push main:dev` non-fast-forward** — remote dev held a one-off smoke-test
+  commit; fetch then `--force-with-lease`. dev is a disposable preview branch.
