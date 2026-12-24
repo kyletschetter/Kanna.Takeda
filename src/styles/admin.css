@@ -127,11 +127,43 @@
 }
 .adm-listhead .adm-btn { margin-left: auto; }
 
+.adm-legend {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--mute);
+  margin: -10px 0 10px;
+}
+
 .adm-list { list-style: none; margin: 0; padding: 0; }
 .adm-row {
   display: flex;
   align-items: center;
   border-bottom: var(--hairline-soft);
+  transition: background var(--dur) ease, box-shadow var(--dur) ease;
+  animation: kt-rise 260ms ease both;
+}
+.adm-row:nth-child(2) { animation-delay: 30ms; }
+.adm-row:nth-child(3) { animation-delay: 60ms; }
+.adm-row:nth-child(4) { animation-delay: 90ms; }
+.adm-row:nth-child(5) { animation-delay: 120ms; }
+.adm-row:nth-child(6) { animation-delay: 150ms; }
+.adm-row:nth-child(7) { animation-delay: 180ms; }
+.adm-row:nth-child(8) { animation-delay: 210ms; }
+.adm-row:hover {
+  background: #fffdf8;
+  box-shadow: inset 3px 0 0 var(--seal);
+}
+
+.adm-badge {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--seal);
+  border: 1px solid rgb(224 58 42 / 0.45);
+  padding: 2px 7px;
+  margin-right: 8px;
+  white-space: nowrap;
 }
 .adm-row-title {
   flex: 1;
@@ -237,7 +269,18 @@
 
 /* ---------- form ---------- */
 
-.adm-form { display: grid; gap: var(--s3); }
+/* Two-column grid: short fields sit side by side, wide fields span both. */
+.adm-form {
+  display: grid;
+  gap: var(--s3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.adm-field-pair,
+.adm-field-image,
+.adm-field-tint { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  .adm-form { grid-template-columns: 1fr; }
+}
 .adm-field-pair .adm-pairgrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -348,6 +391,7 @@
   place-items: center;
   padding: var(--s3);
   z-index: 40;
+  animation: kt-fade 160ms ease both;
 }
 .adm-modal[hidden] { display: none; }
 .adm-modal-card {
@@ -357,6 +401,11 @@
   max-height: 80dvh;
   overflow: auto;
   padding: var(--s3);
+  animation: kt-pop 220ms ease both;
+}
+@keyframes kt-fade { from { opacity: 0; } }
+@keyframes kt-pop {
+  from { opacity: 0; transform: scale(0.97) translateY(8px); }
 }
 .adm-modal-head {
   display: flex;
@@ -401,4 +450,6 @@
 @media (prefers-reduced-motion: reduce) {
   .adm-btn { transition: none; }
   .adm-main > * { animation: none; }
+  .adm-row { animation: none; }
+  .adm-modal, .adm-modal-card { animation: none; }
 }

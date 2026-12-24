@@ -42,7 +42,7 @@ const TINTS: Tint[] = ["lilac", "butter", "sky", "petal"];
 
 const FIELDS: Record<Exclude<SectionId, "shop">, FieldDef[]> = {
   work: [
-    { k: "slug", t: "text", label: "Slug" },
+    { k: "slug", t: "text", label: "Slug — web address" },
     { k: "series", t: "select", label: "Series", options: () => state.site.series.map((s) => ({ value: s.slug, label: s.title.en || s.slug })) },
     { k: "title", t: "pair", label: "Title" },
     { k: "year", t: "text", label: "Year" },
@@ -54,13 +54,13 @@ const FIELDS: Record<Exclude<SectionId, "shop">, FieldDef[]> = {
     { k: "story", t: "lines", label: "Story (one paragraph per line)" },
   ],
   series: [
-    { k: "slug", t: "text", label: "Slug" },
+    { k: "slug", t: "text", label: "Slug — web address" },
     { k: "title", t: "pair", label: "Title" },
     { k: "blurb", t: "pair", label: "Blurb" },
     { k: "tint", t: "tint", label: "Tint" },
   ],
   notes: [
-    { k: "slug", t: "text", label: "Slug" },
+    { k: "slug", t: "text", label: "Slug — web address" },
     { k: "date", t: "date", label: "Date" },
     { k: "category", t: "pair", label: "Category" },
     { k: "title", t: "pair", label: "Title" },
@@ -69,7 +69,7 @@ const FIELDS: Record<Exclude<SectionId, "shop">, FieldDef[]> = {
     { k: "tint", t: "tint", label: "Tint" },
   ],
   products: [
-    { k: "slug", t: "text", label: "Slug" },
+    { k: "slug", t: "text", label: "Slug — web address" },
     { k: "name", t: "pair", label: "Name" },
     { k: "jpy", t: "text", label: "Price (JPY)" },
     { k: "usd", t: "text", label: "Price (USD)" },
@@ -358,16 +358,18 @@ function renderSection(root: HTMLElement) {
     main.innerHTML = renderShop(site);
     return;
   }
-  const list = site[state.section] as { slug: string; title?: Pair; name?: Pair }[];
+  const list = site[state.section] as { slug: string; title?: Pair; name?: Pair; image?: string }[];
   if (state.open >= 0 && state.open < list.length) {
     main.innerHTML = renderForm(state.section, state.open);
     return;
   }
+  const showPhotoBadge = state.section === "work" || state.section === "products";
   main.innerHTML = `
     <div class="adm-listhead">
       <h2 class="adm-h2">${SECTION_LABEL[state.section]}</h2>
       <button type="button" class="adm-btn adm-btn-solid" data-action="add">+ Add ${SECTION_LABEL[state.section].replace(/s$/, "")}</button>
     </div>
+    <p class="adm-legend">↑ ↓ reorder &nbsp;·&nbsp; ✕ remove &nbsp;·&nbsp; click a row to edit it</p>
     <ul class="adm-list">
       ${list.map((item, i) => `
         <li class="adm-row">
@@ -375,10 +377,11 @@ function renderSection(root: HTMLElement) {
             ${esc(item.title?.en || item.name?.en || item.slug)}
             <span class="adm-row-slug">${esc(item.slug)}</span>
           </button>
+          ${showPhotoBadge && !item.image ? `<span class="adm-badge" title="No photo yet — the site shows the seal placeholder until one is uploaded">no photo</span>` : ""}
           <span class="adm-row-tools">
-            <button type="button" class="adm-iconbtn" data-action="move-up" data-index="${i}" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
-            <button type="button" class="adm-iconbtn" data-action="move-down" data-index="${i}" ${i === list.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
-            <button type="button" class="adm-iconbtn adm-iconbtn-del" data-action="remove" data-index="${i}" aria-label="Remove">✕</button>
+            <button type="button" class="adm-iconbtn" data-action="move-up" data-index="${i}" ${i === 0 ? "disabled" : ""} aria-label="Move up" title="Move up">↑</button>
+            <button type="button" class="adm-iconbtn" data-action="move-down" data-index="${i}" ${i === list.length - 1 ? "disabled" : ""} aria-label="Move down" title="Move down">↓</button>
+            <button type="button" class="adm-iconbtn adm-iconbtn-del" data-action="remove" data-index="${i}" aria-label="Remove" title="Remove">✕</button>
           </span>
         </li>`).join("")}
     </ul>`;
@@ -419,10 +422,14 @@ function renderField(f: FieldDef, item: Record<string, unknown>, index: number):
   const id = `f-${f.k}`;
   switch (f.t) {
     case "text":
-      return `<div class="adm-field"><label class="adm-label" for="${id}">${esc(f.label)}</label>
-        <input class="adm-input" id="${id}" data-f="${f.k}" type="text" value="${esc(v)}" /></div>`;
+      return `<div class="adm-field adm-field-${f.t}"><label class="adm-label" for="${id}">${esc(f.label)}</label>
+        <input class="adm-input" id="${id}" data-f="${f.k}" type="text" value="${esc(v)}" />${
+        f.k === "slug"
+          ? `<p class="adm-help">The piece's web address — lowercase, dashes (e.g. <code>valentine-unicorn</code>). Leave it blank and one is made from the title.</p>`
+          : ""
+      }</div>`;
     case "date":
-      return `<div class="adm-field"><label class="adm-label" for="${id}">${esc(f.label)}</label>
+      return `<div class="adm-field adm-field-${f.t}"><label class="adm-label" for="${id}">${esc(f.label)}</label>
         <input class="adm-input" id="${id}" data-f="${f.k}" type="date" value="${esc(v)}" /></div>`;
     case "pair": {
       const p = (v || { en: "", ja: "" }) as Pair;
@@ -441,19 +448,19 @@ function renderField(f: FieldDef, item: Record<string, unknown>, index: number):
         </div></div>`;
     }
     case "tint":
-      return `<div class="adm-field"><span class="adm-label">${esc(f.label)}</span>
+      return `<div class="adm-field adm-field-${f.t}"><span class="adm-label">${esc(f.label)}</span>
         <div class="adm-tints">${TINTS.map((t) => `
           <label class="adm-tint ${t === v ? "on" : ""}"><input type="radio" name="f-${f.k}" data-f="${f.k}" value="${t}" ${t === v ? "checked" : ""} /><span class="adm-tint-swatch adm-tint-${t}"></span>${t}</label>`).join("")}
         </div></div>`;
     case "select": {
       const opts = f.options ? f.options() : [];
-      return `<div class="adm-field"><label class="adm-label" for="${id}">${esc(f.label)}</label>
+      return `<div class="adm-field adm-field-${f.t}"><label class="adm-label" for="${id}">${esc(f.label)}</label>
         <select class="adm-input" id="${id}" data-f="${f.k}">
           ${opts.map((o) => `<option value="${esc(o.value)}" ${o.value === v ? "selected" : ""}>${esc(o.label)}</option>`).join("")}
         </select></div>`;
     }
     case "image":
-      return `<div class="adm-field"><span class="adm-label">${esc(f.label)}</span>
+      return `<div class="adm-field adm-field-${f.t}"><span class="adm-label">${esc(f.label)}</span>
         <div class="adm-image-row">
           <input class="adm-input" data-f="${f.k}" type="text" value="${esc(v)}" placeholder="images/works/example-800.jpg" />
           <button type="button" class="adm-btn adm-btn-ghost" data-action="pick-image" data-target="${f.k}" data-index="${index}">Choose</button>
