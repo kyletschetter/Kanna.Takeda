@@ -2,7 +2,7 @@
 import "../styles/tokens.css";
 import "../styles/base.css";
 import Marquee from "../components/Marquee.astro";
-import { url } from "../lib/lang";
+import { url, toggleTargets } from "../lib/lang";
 
 const props = Astro.props;
 const isJa = props.lang === "ja";
@@ -90,16 +90,11 @@ const prefix = isJa ? "/jp" : "";
 // Language toggle keeps the visitor on the same page in the other language.
 // Chrome links go through url() so the deploy base (GitHub Pages subpath) is kept.
 const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
-const localePath = Astro.url.pathname.startsWith(base)
-  ? Astro.url.pathname.slice(base.length) || "/"
-  : Astro.url.pathname;
 const link = (p: string) => url(isJa ? "ja" : "en", p);
-// The toggle maps the CURRENT path to its counterpart. On a JP page the path
-// still carries the /jp prefix, so strip it first — otherwise EN points back at
-// the JP page itself and JP points at /jp/jp/... (the toggle trap).
-const barePath = localePath.startsWith("/jp") ? localePath.slice(3) || "/" : localePath;
-const enHref = url("en", barePath);
-const jaHref = url("ja", barePath);
+// Counterpart links come from toggleTargets (lang.ts, unit-tested): the current
+// path carries the /jp prefix on JP pages, and the counterpart must strip it —
+// the trap that made EN point back at the JP page itself.
+const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
 ---
 
 <!doctype html>
