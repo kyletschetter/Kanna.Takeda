@@ -24,3 +24,4 @@ Thumbs.db
 !.vscode/launch.json
 lh-*.json
 lh-stderr.txt
+.dev.vars
