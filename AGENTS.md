@@ -175,3 +175,20 @@ verdict:
   tests, not IWR.
 - **`git push main:dev` non-fast-forward** — remote dev held a one-off smoke-test
   commit; fetch then `--force-with-lease`. dev is a disposable preview branch.
+
+Security hardening DONE 2026-12-24 (branch `security/hardening`): every mutation
+under `/api/admin/*` now carries an Origin-host guard (CSRF second lock behind
+SameSite=Lax), per-IP rate limits (login 10/15min; KV binding `ADMIN_KV` in
+production with per-isolate memory fallback), full `validateSite()` shape
+validation on the content PUT, slugged upload names + extension whitelist +
+JPEG/PNG magic-byte sniff + 20MB cap, and re-slugging on promote. `_headers`
+ships nosniff/referrer/permissions site-wide and DENY + `frame-ancestors 'none'`
+on `/admin*`. `toggleTargets` moved to `lang.ts` so the JP trap is unit-tested.
+Isolated suite `tools/admin-tests.mjs` (49 tests, no network; it caught a real
+PNG magic-byte offset bug on first run) runs in CI (`.github/workflows/ci.yml`)
+on every push/PR; CodeQL (`codeql.yml`, javascript-typescript + actions, weekly)
+and Dependabot (npm + actions) configured. Threat model, accepted risks, and
+the one-time production checklist: `SECURITY.md`. Repo settings: secret scanning
++ push protection + dependabot alerts enabled via API 2026-12-24 (they were all
+disabled on this public repo). Workflow rule from here on: **branch + PR, not
+direct pushes to main.**
