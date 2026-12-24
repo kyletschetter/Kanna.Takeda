@@ -19,5 +19,8 @@
     "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/noto-sans-jp": "^5.3.2",
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }

@@ -1,0 +1,6 @@
+# Local + CLI config for Cloudflare Pages Functions dev (wrangler pages dev).
+# The dashboard deploy reads build settings from the project UI; this file keeps
+# local runs identical and silences the compatibility-date warning.
+name = "kanna-takeda"
+compatibility_date = "2026-12-17"
+pages_build_output_dir = "dist"
