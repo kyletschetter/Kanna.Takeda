@@ -117,3 +117,19 @@ as a capture artifact; glance once more during any real-browser pass.
 Chrome links (utility bar, nav, footer, wordmark, language toggle) go through `url()`
 in `src/lib/lang.ts` so the deploy base survives; fixed 2026-12-24 (commit a554b4b).
 Keep new chrome links on `link()` in `Base.astro`.
+
+Admin panel DONE 2026-12-24: `/admin` route (noindex, private) — one login for Kanna
+(password) and Kyle (GitHub OAuth, optional), both configured via Cloudflare Pages
+secrets. Pages Functions live in `functions/` (session, login, logout, content, image,
+images, promote, github start/callback); writes go through the Git Blobs/Trees/Commits
+API so photo-sized uploads commit. Content migrated from inline arrays to
+`src/content/site.json`; `data.ts` is now a typed loader over it (types, SHIPPING,
+commission tables stay there). Environments: `dev` branch = Cloudflare preview deploy,
+`main` = production; the admin header toggles between them and **Promote** copies
+content + new raw/inbox images dev -> main. Uploads land in `raw/inbox/` and the
+prebuild flat-iron turns them into `public/images/works/<slug>-800.jpg` etc. Full
+setup, secrets table, and API surface: `ADMIN.md`. Smoke test: `tools/admin-smoke.mjs`.
+Hosting direction: **Cloudflare Pages** (free, unlimited bandwidth, per-branch previews)
+becomes the primary host; GitHub Pages keeps serving main until the domain cut-over.
+Open items: Kyle buys `kannatakeda.com` (see `..\Domain.md`), Cloudflare account +
+connect repo + set secrets, Payhip account, Kanna's real content.
