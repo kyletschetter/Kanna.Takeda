@@ -1,7 +1,18 @@
 // GET /api/admin/session — who is signed in, and what the panel may offer.
-import { requireAuth, getCookie, COOKIE, githubEnabled, json } from "../../_lib.js";
+// Rate limited: an unauthenticated caller learns only config flags, not values.
+import {
+  requireAuth,
+  githubEnabled,
+  clientIp,
+  rateLimit,
+  tooMany,
+  json,
+  LIMITS,
+} from "../../_lib.js";
 
 export async function onRequestGet({ request, env }) {
+  const rate = await rateLimit(env, `rl:session:${clientIp(request)}`, LIMITS.session.limit, LIMITS.session.windowMs);
+  if (!rate.ok) return tooMany(rate);
   const check = await requireAuth(request, env);
   const base = {
     github: githubEnabled(env),
