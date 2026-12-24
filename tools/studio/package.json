@@ -4,6 +4,6 @@
   "type": "module",
   "description": "Local image studio for the Kanna Takeda site: photo flat-iron, reference+prompt editing, prompt-only generation. Engine: local ComfyUI + Chroma1-HD (uncensored, Apache 2.0).",
   "dependencies": {
-    "sharp": "^0.33.5"
+    "sharp": "^0.35.5"
   }
 }
