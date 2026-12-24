@@ -133,3 +133,19 @@ Hosting direction: **Cloudflare Pages** (free, unlimited bandwidth, per-branch p
 becomes the primary host; GitHub Pages keeps serving main until the domain cut-over.
 Open items: Kyle buys `kannatakeda.com` (see `..\Domain.md`), Cloudflare account +
 connect repo + set secrets, Payhip account, Kanna's real content.
+
+Revamp pass DONE 2026-12-24 (commits 93b9332, 43d9be8): front-end — JP toggle trap
+fixed (on a JP page the counterpart links kept the `/jp` prefix, so EN pointed back at
+the JP page; `Base.astro` now strips it before mapping); page-swap View Transitions on
+internal links (script-gated for reduced motion / modifiers / external); staggered
+scroll reveals (`--rv-d`); card hover = stamped offset ink shadow + seal title +
+seal focus ring everywhere; `Placeholder.astro` (wax-seal ring + "photo coming ·
+写真準備中") replaces every bare KT glyph on photo-less surfaces — cards, heroes,
+series, both detail pages, unit portrait (404 keeps its monogram lockup on purpose);
+mobile horizontal overflow fixed (hero mobile track and detail-grid stacked track
+`minmax(0, 1fr)`, marquee `min-width: 0`). Admin — legend line for the row buttons,
+slug relabeled "web address" with help text, "no photo" badges, two-column form grid,
+modal fade/pop, row hover lift + stagger. Verified: smoke 7/7, Lighthouse desktop
+perf 1.0 (LCP 507ms), 11 routes console-clean, mobile 390px scrollWidth ≤ 390 on
+every page, JP/EN round trip live, picker fills the field, beforeunload dirty guard
+fires. Lighthouse capture: `lh-home2.json` (untracked).
