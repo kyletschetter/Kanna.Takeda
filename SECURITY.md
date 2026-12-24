@@ -49,10 +49,18 @@ and PR. CodeQL and Dependabot run on schedule.
 
 ## Repo security checklist (Settings > Code security and analysis)
 
-- [x] Secret scanning + push protection — enabled via API 2026-12-24
-- [x] Dependabot alerts + security updates — enabled via API 2026-12-24
-- [x] `.github/dependabot.yml` — npm + github-actions, weekly
+- [x] Secret scanning — enabled via API 2026-12-24 (`PATCH /repos/{o}/{r}` accepts
+      `security_and_analysis`; it was disabled on this public repo)
+- [x] Push protection — enabled via API, same call
+- [x] Dependabot **security updates** — enabled via API, same call; `.github/dependabot.yml`
+      committed (npm + github-actions, weekly). It opened four PRs the day the config
+      landed; #2 (sharp in tools/studio) merged after a studio smoke test.
 - [x] CodeQL workflow — javascript-typescript + actions, push/PR/weekly
+- [ ] Dependabot **alerts** — the API's `security_and_analysis` object does not expose
+      alerts; check the toggle in Settings > Code security and analysis (updates are
+      demonstrably working regardless)
+- [ ] Secret-scanning **validity checks** — also not PATCH-able; one toggle on the same
+      page. Reduces push-protection false positives; nice-to-have, not a control gap.
 
 ## Production setup (one-time, Kyle)
 
