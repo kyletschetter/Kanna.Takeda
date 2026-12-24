@@ -4,3 +4,12 @@
 name = "kanna-takeda"
 compatibility_date = "2026-12-17"
 pages_build_output_dir = "dist"
+
+# Rate-limit counters shared across isolates (admin login brute-force window).
+# Create the namespace: dashboard > Workers & Pages > KV > create, then paste
+# its id below AND add a KV binding named ADMIN_KV in the Pages project settings
+# (Settings > Functions > KV namespace bindings). Without the binding the
+# limiter falls back to per-isolate memory — weaker but not absent.
+[[kv_namespaces]]
+binding = "ADMIN_KV"
+id = "PASTE_KV_NAMESPACE_ID"

@@ -21,10 +21,12 @@ if (!TOKEN) {
   console.error("set GH_TOKEN (e.g. $env:GH_TOKEN = gh auth token)");
   process.exit(2);
 }
+// Test fixture, not a production secret: override with SMOKE_SESSION_SECRET.
+const SMOKE_SECRET = process.env.SMOKE_SESSION_SECRET || "smoke-test-secret-not-production";
 
 const env = {
   GITHUB_TOKEN: TOKEN,
-  SESSION_SECRET: "smoke-test-secret-not-production",
+  SESSION_SECRET: SMOKE_SECRET,
   ADMIN_PASSWORD: "smoke-test-password",
   ADMIN_GITHUB_LOGINS: "kyletschetter",
   GITHUB_OWNER: "kyletschetter",

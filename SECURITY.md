@@ -1,0 +1,62 @@
+# SECURITY.md — the admin panel's threat model and controls
+
+The site is static (Astro SSG, no database, no server-rendered user input). The
+entire external attack surface is the **admin panel**: nine Pages Functions
+under `/api/admin/*` that authenticate, read/write `src/content/site.json` and
+`raw/inbox/` in the repo, and one OAuth path. Everything below exists because
+of that.
+
+## Threat model
+
+| Threat | Control |
+|---|---|
+| Brute-forced admin password | Per-IP rate limit: 10 attempts / 15 min (`LIMITS.login`), KV-backed in production, per-isolate memory locally. 429 + Retry-After. |
+| Stolen/guessed session cookie | `exp.user.hmac` token, HMAC-SHA256 over `SESSION_SECRET`, constant-time compare, 7-day expiry, HttpOnly + Secure + SameSite=Lax. |
+| CSRF on the write endpoints | SameSite=Lax (cross-site POST carries no cookie) **plus** Origin-host match on every mutation (`originGuard`), 403 on mismatch. |
+| Clickjacking the login/save panel | `_headers`: `X-Frame-Options: DENY` + `CSP frame-ancestors 'none'` on `/admin*`. |
+| Malicious or disguised upload | Slugged filename (no traversal), `.jpg/.png` extension whitelist, **magic-byte sniff** (FF D8 FF / 89 50 4E 47), 20 MB decoded cap, per-IP rate limit 30/10 min. |
+| Poisoned content PUT | `validateSite()` at the boundary: slug pattern, tint enum, backend enum, https storeUrl, pair/line shapes, date format, image-path pattern, duplicate slugs, orphan series refs, item caps, 2 MB json cap. Invalid = 400, nothing commits. |
+| Promote copying a bad name | Copied inbox names re-slugged; unsluggable names skipped. |
+| Token scope | `GITHUB_TOKEN` is a fine-grained PAT: **Contents R/W on this repo only** (least privilege). Sessions never expose it; it stays server-side. |
+| Secret leakage | Secrets live in Cloudflare Pages secrets / `.dev.vars` (gitignored). `.dev.vars` proven never committed; repo history pickaxe-clean (2026-12-24). GitHub secret scanning + push protection enabled. |
+| Dependency drift | Dependabot (npm + actions, weekly); CI runs `npm ci` + build + tests on every push/PR; CodeQL weekly. |
+
+## Known, accepted
+
+- **npm audit: 5 vulns (2 high)** — build-time toolchain only (astro → svgo →
+  css-select → css-what/domutils). ReDoS against CSS at build time; nothing
+  ships (0 KB shipped JS). `audit fix --force` breaks Astro's tree. Do not
+  force-fix; revisit when upstream ships a fix.
+- **Rate limiter without KV** degrades to per-isolate memory (still limits
+  bursts). Production should bind `ADMIN_KV` (see below).
+- **No full CSP yet** — the site ships inline scripts in `Base.astro`; a real
+  `script-src` needs nonces or hashes. `frame-ancestors` is in via `_headers`;
+  full CSP is the next hardening step after the UI/UX pass.
+- **`ADMIN_PASSWORD` plaintext** in a Cloudflare secret (encrypted at rest) is
+  accepted for day one; `ADMIN_PASSWORD_HASH` is the strict form when ready.
+
+## Commands
+
+```
+node tools/admin-tests.mjs        # isolated suite, no network (49 tests)
+node tools/admin-smoke.mjs        # live integration vs real GitHub (needs GH_TOKEN)
+npm run build                     # 61 pages; prebuild flat-irons raw/
+npx wrangler pages dev dist       # local host + functions (:8799)
+```
+
+CI (`.github/workflows/ci.yml`) runs build + the isolated suite on every push
+and PR. CodeQL and Dependabot run on schedule.
+
+## Repo security checklist (Settings > Code security and analysis)
+
+- [x] Secret scanning + push protection — enabled via API 2026-12-24
+- [x] Dependabot alerts + security updates — enabled via API 2026-12-24
+- [x] `.github/dependabot.yml` — npm + github-actions, weekly
+- [x] CodeQL workflow — javascript-typescript + actions, push/PR/weekly
+
+## Production setup (one-time, Kyle)
+
+1. Cloudflare Pages project connected to the repo (build `npm run build`, output `dist`, prod branch `main`).
+2. Secrets: `GITHUB_TOKEN` (fine-grained, Contents R/W, this repo), `SESSION_SECRET`, `ADMIN_PASSWORD` (or hash), optional OAuth ids + `ADMIN_GITHUB_LOGINS` + the two site URLs.
+3. KV namespace for rate limits: Workers & Pages > KV > create; paste the id into `wrangler.toml` **and** bind `ADMIN_KV` in project settings.
+4. Confirm the `_headers` file ships (it lives in `public/`, Astro copies it to `dist/`).
