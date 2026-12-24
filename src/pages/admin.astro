@@ -1,0 +1,28 @@
+---
+// The admin panel. Private by obscurity + auth (noindex, no links from the site):
+// password for Kanna, GitHub OAuth for Kyle (both configured via Cloudflare Pages
+// secrets — see ADMIN.md). Content edits go to site.json on the dev or main branch
+// through the Pages Functions in functions/.
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/admin.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin — Kanna Takeda</title>
+  </head>
+  <body class="kt-admin">
+    <div id="kt-admin">
+      <p class="adm-boot">Loading admin…</p>
+    </div>
+    <script>
+      import { mountAdmin } from "../lib/admin-client";
+      mountAdmin();
+    </script>
+  </body>
+</html>
