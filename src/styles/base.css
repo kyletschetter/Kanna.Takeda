@@ -264,6 +264,7 @@ a {
 /* --- Marquee ticker --- */
 .marquee {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -573,7 +574,10 @@ a {
 
 @media (max-width: 820px) {
   .hero-panels {
-    grid-template-columns: 1fr;
+    /* minmax(0, …) caps the track at the container: a bare 1fr takes its
+       minimum from the panel's replaced image and blows the page wider
+       than the viewport on phones (the horizontal-scrollbar bug). */
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero-card {
     position: static;
@@ -766,7 +770,8 @@ a {
 .hero-panels .hero-panel:nth-child(2) { animation-delay: 90ms; }
 .hero-panels .hero-panel:nth-child(3) { animation-delay: 180ms; }
 
-/* Scroll reveal: script adds .reveal only when JS runs, so no-JS never hides content. */
+/* Scroll reveal: script adds .reveal only when JS runs, so no-JS never hides content.
+   The script sets --rv-d per element so siblings rise staggered. */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
@@ -777,6 +782,7 @@ a {
   transition:
     opacity var(--dur-reveal) var(--ease-out),
     transform var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--rv-d, 0ms);
 }
 
 /* Seal press on controls: lift on hover, press on active. */
@@ -834,7 +840,8 @@ a {
   transform: scaleX(1);
 }
 
-/* Paper lift on cards; media settles under the lift. */
+/* Paper lift on cards; media settles under the lift. The hover shadow is a
+   stamped offset block, not a soft blur — same grammar as the seal press. */
 .work-card,
 .product-card,
 .note-card {
@@ -845,8 +852,18 @@ a {
 .work-card:hover,
 .product-card:hover,
 .note-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgb(25 22 20 / 0.12);
+  transform: translateY(-4px);
+  box-shadow: 5px 5px 0 rgb(25 22 20 / 0.85);
+}
+.work-card-title,
+.product-card-name,
+.note-card-title {
+  transition: color var(--dur-micro);
+}
+.work-card:hover .work-card-title,
+.product-card:hover .product-card-name,
+.note-card:hover .note-card-title {
+  color: var(--seal);
 }
 .product-card-media,
 .note-card-media {
@@ -855,6 +872,73 @@ a {
 .product-card:hover .product-card-media,
 .note-card:hover .note-card-media {
   transform: scale(1.03);
+}
+
+/* Designed placeholder for items without a photo: wax-seal ring + caption on
+   the item's tint. Same markup in every card and hero that has no image. */
+.work-card-media .glyph,
+.product-card-media .glyph,
+.note-card-media .glyph,
+.hero-panel .glyph {
+  display: grid;
+  place-items: center;
+  gap: 14px;
+}
+.glyph-seal {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 1px solid rgb(224 58 42 / 0.5);
+  box-shadow:
+    inset 0 0 0 5px rgb(250 246 239 / 0.4),
+    inset 0 0 0 6px rgb(224 58 42 / 0.35);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink);
+  opacity: 0.62;
+}
+.glyph-note {
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.5;
+}
+
+/* Page-swap motion: internal same-origin links cross-fade through the View
+   Transitions API when the browser has it; the script gates the interception
+   (reduced motion, modifier clicks, external links fall through). */
+::view-transition-old(root) {
+  animation: kt-vt-out 200ms ease both;
+}
+::view-transition-new(root) {
+  animation: kt-vt-in 300ms ease both;
+}
+@keyframes kt-vt-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes kt-vt-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* Focus ring: one seal-colored ring everywhere keyboard lands. */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 2px;
 }
 
 /* Accordion opens with a settle. */

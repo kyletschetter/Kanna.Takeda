@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
+import Placeholder from "../../../components/Placeholder.astro";
 import { WORK, SERIES } from "../../../content/data";
 import { langFromUrl, pick, url, asset } from "../../../lib/lang";
 
@@ -68,7 +69,7 @@ const L =
             {work.image ? (
               <img src={asset(work.image)} alt={pick(work.alt, lang)} loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover" />
             ) : (
-              <span aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+              <Placeholder />
             )}
           </div>
           <div
@@ -77,7 +78,7 @@ const L =
             role="img"
             aria-label={`${pick(work.title, lang)} — detail`}
           >
-            <span aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+            <Placeholder />
           </div>
         </div>
         <div>
@@ -114,7 +115,9 @@ const L =
 <style>
   @media (max-width: 820px) {
     .detail-grid {
-      grid-template-columns: 1fr !important;
+      /* minmax(0, …): caps the stacked track at the container; a bare 1fr
+         let it grow past the viewport on phones. */
+      grid-template-columns: minmax(0, 1fr) !important;
     }
   }
 </style>

@@ -2,6 +2,7 @@
 // Market product card: 1:1 media (real image when provided, pastel field otherwise),
 // name, dual price (JPY primary, USD secondary).
 import { asset } from "../lib/lang";
+import Placeholder from "./Placeholder.astro";
 
 const { href, name, priceJpy, priceUsd, tint = "butter", alt, image } = Astro.props;
 ---
@@ -11,7 +12,7 @@ const { href, name, priceJpy, priceUsd, tint = "butter", alt, image } = Astro.pr
     {image ? (
       <img src={asset(image)} alt={alt} loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover" />
     ) : (
-      <span class="glyph" aria-hidden="true">KT</span>
+      <Placeholder />
     )}
   </div>
   <div class="product-card-body">

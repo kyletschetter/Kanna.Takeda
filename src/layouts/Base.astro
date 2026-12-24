@@ -94,8 +94,12 @@ const localePath = Astro.url.pathname.startsWith(base)
   ? Astro.url.pathname.slice(base.length) || "/"
   : Astro.url.pathname;
 const link = (p: string) => url(isJa ? "ja" : "en", p);
-const enHref = url("en", localePath);
-const jaHref = url("ja", localePath);
+// The toggle maps the CURRENT path to its counterpart. On a JP page the path
+// still carries the /jp prefix, so strip it first — otherwise EN points back at
+// the JP page itself and JP points at /jp/jp/... (the toggle trap).
+const barePath = localePath.startsWith("/jp") ? localePath.slice(3) || "/" : localePath;
+const enHref = url("en", barePath);
+const jaHref = url("ja", barePath);
 ---
 
 <!doctype html>
@@ -219,7 +223,11 @@ const jaHref = url("ja", localePath);
             },
             { rootMargin: "0px 0px -6% 0px" }
           );
+          const perParent = new Map();
           for (const el of targets) {
+            const n = perParent.get(el.parentElement) || 0;
+            perParent.set(el.parentElement, n + 1);
+            el.style.setProperty("--rv-d", `${Math.min(n, 5) * 70}ms`);
             el.classList.add("reveal");
             io.observe(el);
           }
@@ -243,6 +251,31 @@ const jaHref = url("ja", localePath);
           document.body.appendChild(el);
           setTimeout(() => el.remove(), 4200);
         };
+        // Page-swap motion: internal same-origin links cross-fade through the
+        // View Transitions API when the browser has it. Reduced motion,
+        // modifier clicks, external links and same-page anchors fall through
+        // to a plain navigation.
+        if (typeof document.startViewTransition === "function" && !reduce) {
+          document.addEventListener("click", (e) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const a = e.target.closest("a");
+            if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+            const href = a.getAttribute("href");
+            if (!href || href.startsWith("#") || href.startsWith("mailto:")) return;
+            let u;
+            try {
+              u = new URL(href, location.href);
+            } catch {
+              return;
+            }
+            if (u.origin !== location.origin) return;
+            if (u.pathname === location.pathname && u.search === location.search) return;
+            e.preventDefault();
+            document.startViewTransition(() => {
+              location.href = u.href;
+            });
+          });
+        }
         const count = document.getElementById("bag-count");
         if (count && !reduce) {
           let prev = count.textContent;

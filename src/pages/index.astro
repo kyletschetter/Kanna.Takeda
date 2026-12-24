@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import ChapterCard from "../components/ChapterCard.astro";
 import WorkCard from "../components/WorkCard.astro";
 import ProductCard from "../components/ProductCard.astro";
+import Placeholder from "../components/Placeholder.astro";
 import { WORK, SERIES, PRODUCTS, NOTES } from "../content/data";
 import { langFromUrl, pick, url, asset } from "../lib/lang";
 
@@ -72,7 +73,7 @@ const latest = WORK.slice(0, 3);
             {w.image ? (
               <img src={asset(w.image)} alt={pick(w.alt, lang)} loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover" />
             ) : (
-              <span class="glyph" aria-hidden="true">KT</span>
+              <Placeholder />
             )}
             {i === 1 && (
               <div class="hero-card">
@@ -103,7 +104,7 @@ const latest = WORK.slice(0, 3);
           return (
             <a class="work-card" href={url(lang, `/work/${s.slug}`)}>
               <div class={`work-card-media tint-${s.tint}`}>
-                <span class="glyph" aria-hidden="true">KT</span>
+                <Placeholder />
               </div>
               <div class="work-card-body">
                 <span class="work-card-title">{pick(s.title, lang)}</span>

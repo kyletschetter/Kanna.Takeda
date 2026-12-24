@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import Accordion from "../../components/Accordion.astro";
+import Placeholder from "../../components/Placeholder.astro";
 import { PRODUCTS, COMMERCE } from "../../content/data";
 import { langFromUrl, pick, url, asset } from "../../lib/lang";
 
@@ -74,7 +75,7 @@ const buyHref =
             {product.image ? (
               <img src={asset(product.image)} alt={pick(product.alt, lang)} loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover" />
             ) : (
-              <span aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+              <Placeholder />
             )}
           </div>
           <div
@@ -83,7 +84,7 @@ const buyHref =
             role="img"
             aria-label={`${pick(product.name, lang)} — detail`}
           >
-            <span aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+            <Placeholder />
           </div>
         </div>
         <div>
@@ -156,7 +157,9 @@ const buyHref =
 <style>
   @media (max-width: 820px) {
     .detail-grid {
-      grid-template-columns: 1fr !important;
+      /* minmax(0, …): the bare 1fr track took a min-content of ~368px with
+         both columns stacked and pushed the page 17px wider than the phone. */
+      grid-template-columns: minmax(0, 1fr) !important;
     }
   }
 </style>

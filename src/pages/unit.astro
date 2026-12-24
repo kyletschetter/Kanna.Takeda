@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
+import Placeholder from "../components/Placeholder.astro";
 import { langFromUrl, url } from "../lib/lang";
 
 const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
@@ -60,7 +61,7 @@ const L =
           role="img"
           aria-label={lang === "ja" ? "Kanna Takeda の肖像（差し替え予定）" : "Portrait of Kanna Takeda (placeholder)"}
         >
-          <span aria-hidden="true" style="font-family:var(--font-display);font-size:3rem;opacity:0.3">KT</span>
+          <Placeholder />
         </div>
         <div>
           <h1 class="display" style="font-size:3rem">{L.head}</h1>
@@ -96,7 +97,9 @@ const L =
 <style>
   @media (max-width: 820px) {
     .detail-grid {
-      grid-template-columns: 1fr !important;
+      /* minmax(0, …): caps the stacked track at the container; a bare 1fr
+         let it grow past the viewport on phones. */
+      grid-template-columns: minmax(0, 1fr) !important;
     }
   }
 </style>
