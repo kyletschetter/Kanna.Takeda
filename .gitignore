@@ -25,3 +25,4 @@ Thumbs.db
 lh-*.json
 lh-stderr.txt
 .dev.vars
+.wrangler/
