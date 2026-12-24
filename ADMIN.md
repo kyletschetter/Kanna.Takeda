@@ -36,6 +36,13 @@ the primary host.
 Sessions: one signed cookie (`kt_admin`, `exp.user.hmac` over `SESSION_SECRET`), 7 days,
 HttpOnly/Secure/SameSite=Lax.
 
+## Guards
+
+Every mutation carries an Origin-host check (CSRF second lock), per-IP rate limits
+(login 10/15min, KV-backed with memory fallback), full `validateSite()` shape
+validation on the content PUT, and upload validation (slugged names, jpg/png magic
+bytes, 20MB cap). Threat model and the full control table: `SECURITY.md`.
+
 ## Secrets (Cloudflare Pages → Settings → Environment variables)
 
 | Secret | What | Example |
@@ -86,15 +93,14 @@ at 1MB), so camera-resolution shots commit fine.
 ## Local testing
 
 ```
-npx wrangler pages dev dist        # serves dist + functions/ together
+npx wrangler pages dev dist        # serves dist + functions/ together (:8799)
+node tools/admin-tests.mjs         # 49 isolated tests, no network
+node tools/admin-smoke.mjs         # live integration vs real GitHub (needs GH_TOKEN)
 ```
 
-The smoke test `tools/admin-smoke.mjs` exercises the handlers directly in Node
-(Workers globals are native there) against the real GitHub API:
-
-```
-node tools/admin-smoke.mjs         # needs: gh auth token, SESSION_SECRET in env
-```
+The isolated suite covers sessions, password paths, origin checks, rate limits,
+upload validation, and `validateSite()` boundaries without touching GitHub; the smoke
+test exercises the handlers against the real API (Workers globals are native in Node).
 
 ## What she manages where
 
