@@ -89,5 +89,10 @@ spec; this file is the working agreement and the current state.
   admin shows "Bad credentials", refresh it (`$env:GH_TOKEN = gh auth token`).
 - **`git push main:dev` non-fast-forward** — remote dev can hold a one-off commit;
   fetch then `--force-with-lease`. dev is disposable.
+- **`git push origin main:dev` pushes the LOCAL main ref** — after a merge done
+  server-side (gh pr merge), local main goes stale and the push silently demotes dev
+  to the old tip (happened 2026-12-25: dev fell back to ef24a71 and the admin's DEV
+  env served 9 works). Push `origin/main:dev` after a fetch, or check the pushed sha
+  in the push output against `git rev-parse origin/main`.
 - **Cancelled Actions runs** — `concurrency: cancel-in-progress` on push: a newer push
   landing mid-run cancels the older one. By design.
