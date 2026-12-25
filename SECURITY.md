@@ -62,9 +62,17 @@ and PR. CodeQL and Dependabot run on schedule.
 - [ ] Secret-scanning **validity checks** — also not PATCH-able; one toggle on the same
       page. Reduces push-protection false positives; nice-to-have, not a control gap.
 
-## Production setup (one-time, Kyle)
+## Production setup (one-time)
 
-1. Cloudflare Pages project connected to the repo (build `npm run build`, output `dist`, prod branch `main`).
-2. Secrets: `GITHUB_TOKEN` (fine-grained, Contents R/W, this repo), `SESSION_SECRET`, `ADMIN_PASSWORD` (or hash), optional OAuth ids + `ADMIN_GITHUB_LOGINS` + the two site URLs.
-3. KV namespace for rate limits: Workers & Pages > KV > create; paste the id into `wrangler.toml` **and** bind `ADMIN_KV` in project settings.
-4. Confirm the `_headers` file ships (it lives in `public/`, Astro copies it to `dist/`).
+1. [x] Cloudflare Pages project connected to the repo — `kanna-takeda` (2026-12-25),
+       Astro preset, build `npm run build`, output `dist`, prod branch `main`,
+       preview = all other branches. Live at `https://kanna-takeda.pages.dev`.
+2. [~] Secrets — `SESSION_SECRET` + `ADMIN_PASSWORD` set in production (wrangler) and
+       preview (dashboard); `ADMIN_PROD_URL` set (production). Remaining: `GITHUB_TOKEN`
+       (fine-grained PAT, Contents R/W, this repo only), optional OAuth ids +
+       `ADMIN_GITHUB_LOGINS`, `ADMIN_DEV_URL`.
+3. [x] KV namespace — `ADMIN_KV` created 2026-12-25 (id `21b941bc6a3e4350b3b81a0e7f22b0c7`),
+       id pasted into `wrangler.toml` (PR #11 — Pages reads `[[kv_namespaces]]` from it at
+       deploy time; the `PASTE_KV_NAMESPACE_ID` placeholder failed Function publish with
+       Error 8000022). Binding shows in project Settings → Functions, both environments.
+4. [x] `_headers` ships — first successful deploy log: "Parsed 2 valid header rules".
