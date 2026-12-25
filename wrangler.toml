@@ -12,4 +12,4 @@ pages_build_output_dir = "dist"
 # limiter falls back to per-isolate memory — weaker but not absent.
 [[kv_namespaces]]
 binding = "ADMIN_KV"
-id = "PASTE_KV_NAMESPACE_ID"
+id = "21b941bc6a3e4350b3b81a0e7f22b0c7"
