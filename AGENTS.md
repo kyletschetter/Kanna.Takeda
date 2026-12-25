@@ -33,6 +33,21 @@ spec; this file is the working agreement and the current state.
 - Motion lives in `base.css`'s motion layer; use `window.ktToast` for action feedback.
 - After changing the site: build + Lighthouse budgets (PLAN.md §6) before calling it done.
 
+## Workflow: dev first, prod last (standing rule, 2026-12-25)
+
+- **All work happens in dev** — local `wrangler pages dev` plus the `dev` branch /
+  PR flow. Prod is never a workspace: no editing, fixing, or experimenting there.
+- **Session start: back up dev to git.** Run `git status` before any other work;
+  anything uncommitted gets committed and pushed to the working branch so a bad
+  destroy is always recoverable. (Backup commits go straight to the working branch;
+  the branch+PR rule still governs what ships.)
+- **Prod only receives official pushes** — a merge to main, or a deliberate
+  `wrangler pages deploy` announced as the ship moment — then verify there.
+- **Prod follow-up is inspect-only**: reproduce a claimed or found bug there,
+  confirm it, then go to dev, confirm it's repeatable there, fix in dev, test,
+  push to prod, repeat. No side-effect clicks, no secret changes on prod outside
+  the ship moment.
+
 ## What exists now (2026-12-24)
 
 - **Pages:** 61 static routes — home, work index/series/details, market, product pages,
