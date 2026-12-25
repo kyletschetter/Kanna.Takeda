@@ -1,10 +1,14 @@
 ---
 // Designed placeholder for any item without a photo: wax-seal ring plus a
 // bilingual caption, on the item's tint field. Used by every card and hero
-// panel that has no image yet, so a missing photo reads as intent, not absence.
+// panel that has no image yet, so a missing photo reads as intent, not
+// absence. The caption leads with the page's language; base.css flips it.
 ---
 
 <span class="glyph" aria-hidden="true">
   <span class="glyph-seal">KT</span>
-  <span class="glyph-note">photo coming · 写真準備中</span>
+  <span class="glyph-note">
+    <span class="gn-en">photo coming · 写真準備中</span>
+    <span class="gn-ja">写真準備中 · photo coming</span>
+  </span>
 </span>

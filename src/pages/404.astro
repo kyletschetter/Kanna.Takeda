@@ -16,9 +16,17 @@ const L =
       <div class="tint-petal" style="width:160px;height:160px;display:grid;place-items:center;border:var(--hairline)">
         <span aria-hidden="true" style="font-family:var(--font-display);font-size:2rem;opacity:0.3">KT</span>
       </div>
-      <h1 class="display" style="font-size:3rem">{L.head}</h1>
-      <p class="mute">{L.line}</p>
-      <a class="btn btn-solid" href={url(lang, "/work")}>{L.cta}</a>
+      <h1 class="display" style="font-size:3rem" data-en="This line isn't drawn yet" data-ja="この線はまだ描かれていない">{L.head}</h1>
+      <p class="mute" data-en="The page you are looking for isn't here. The work is." data-ja="お探しのページはありません。作品のほうへどうぞ。">{L.line}</p>
+      <a
+        class="btn btn-solid"
+        href={url(lang, "/work")}
+        data-href-en={url("en", "/work")}
+        data-href-ja={url("ja", "/work")}
+        data-en="Back to the work"
+        data-ja="作品へ戻る"
+        >{L.cta}</a
+      >
     </div>
   </section>
 </Base>
