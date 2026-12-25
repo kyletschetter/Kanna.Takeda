@@ -1,8 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
-import Placeholder from "../components/Placeholder.astro";
-import { langFromUrl, url } from "../lib/lang";
+import { asset, langFromUrl, url } from "../lib/lang";
 
 const lang = (Astro.props.lang as "en" | "ja") || langFromUrl(Astro.url.pathname);
 
@@ -27,7 +26,7 @@ const L =
         unitLine: "Kanna と友人によるデザインユニット。ポスターとジンを出している。",
         unitLink: "ユニットのインスタ",
         press: "プレスキットを請求",
-        portraitTip: "プレースホルダーの肖像 — 次の写真撮影で実写に差し替えます。",
+        portraitTip: "ユニット初のお披露目。マーケットのブースで、Kanna 自身が客の側に立つ。",
       }
     : {
         home: "Home",
@@ -48,7 +47,7 @@ const L =
         unitLine: "A design unit Kanna runs with friends. Posters and zines.",
         unitLink: "The unit on Instagram",
         press: "Request the press kit",
-        portraitTip: "A placeholder portrait — a real photo is coming with the next session.",
+        portraitTip: "Kanna at the umi_to_syrup market booth — the unit's first show, sold by hand.",
       };
 ---
 
@@ -57,15 +56,25 @@ const L =
     <div class="container">
       <Breadcrumb items={[{ href: url(lang, "/"), label: L.home }, { label: L.unit }]} />
       <div style="display:grid;grid-template-columns:1fr 2fr;gap:32px;margin-top:32px" class="detail-grid">
-        <div
-          class="tint-lilac"
-          style="aspect-ratio:4/5;display:grid;place-items:center;border:var(--hairline)"
-          role="img"
-          aria-label={lang === "ja" ? "Kanna Takeda の肖像（差し替え予定）" : "Portrait of Kanna Takeda (placeholder)"}
-        >
-          <Placeholder />
+        <div style="display:grid;gap:16px">
+          <div
+            class="tint-lilac"
+            style="aspect-ratio:4/5;border:var(--hairline);overflow:hidden"
+          >
+            <img
+              src={asset("images/unit-portrait.jpg")}
+              alt={
+                lang === "ja"
+                  ? "マーケットのブースでテーブルのうしろに立つ Kanna Takeda"
+                  : "Kanna Takeda standing behind the table at a market booth"
+              }
+              loading="lazy"
+              decoding="async"
+              style="width:100%;height:100%;object-fit:cover;display:block"
+            />
+          </div>
+          <span class="kt-tip kt-tip-start" tabindex="0" data-tip={L.portraitTip} aria-label={L.portraitTip}>i</span>
         </div>
-        <span class="kt-tip kt-tip-start" tabindex="0" data-tip={L.portraitTip} aria-label={L.portraitTip}>i</span>
         <div>
           <h1 class="display" style="font-size:3rem">{L.head}</h1>
           {L.bio.map((p) => (

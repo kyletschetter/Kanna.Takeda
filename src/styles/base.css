@@ -678,6 +678,12 @@ button {
 
 .note-card-media {
   aspect-ratio: 16 / 9;
+  /* Same centering grammar as the work/product media boxes — without it the
+     placeholder glyph top-anchors in the 16:9 field. */
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .note-card-body {
@@ -690,6 +696,16 @@ button {
 
 .note-card-title {
   font-weight: 700;
+}
+
+/* Note detail: the note's picture, when it has one. */
+.note-detail-img {
+  display: block;
+  margin-top: 24px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: var(--hairline);
 }
 
 /* --- Numbered steps --- */
@@ -905,19 +921,49 @@ button {
   transform: scale(1.03);
 }
 
-/* Designed placeholder for items without a photo: wax-seal ring + caption on
-   the item's tint. Same markup in every card and hero that has no image. */
+/* Designed placeholder for items without a photo: a printed plate mark —
+   double inset frame with seal-red corner ticks, a soft light wash, the wax
+   seal ring and the caption, all centered on the item's tint. Same markup in
+   every card and hero that has no image. */
 .work-card-media .glyph,
 .product-card-media .glyph,
 .note-card-media .glyph,
 .hero-panel .glyph {
+  position: relative;
+  width: 100%;
+  height: 100%;
   display: grid;
   place-items: center;
-  gap: 14px;
+  align-content: center;
+  gap: 12px;
+  background: radial-gradient(
+    90% 75% at 50% 42%,
+    rgb(255 255 255 / 0.5),
+    rgb(255 255 255 / 0) 72%
+  );
+}
+.glyph::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgb(25 22 20 / 0.16);
+  pointer-events: none;
+}
+.glyph::after {
+  content: "";
+  position: absolute;
+  inset: 17px;
+  border: 1px solid rgb(25 22 20 / 0.08);
+  pointer-events: none;
+  background:
+    radial-gradient(circle 2px at left 5px top 5px, rgb(224 58 42 / 0.4) 98%, transparent 100%) no-repeat,
+    radial-gradient(circle 2px at right 5px top 5px, rgb(224 58 42 / 0.4) 98%, transparent 100%) no-repeat,
+    radial-gradient(circle 2px at left 5px bottom 5px, rgb(224 58 42 / 0.4) 98%, transparent 100%) no-repeat,
+    radial-gradient(circle 2px at right 5px bottom 5px, rgb(224 58 42 / 0.4) 98%, transparent 100%) no-repeat;
 }
 .glyph-seal {
-  width: 76px;
-  height: 76px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
   border: 1px solid rgb(224 58 42 / 0.5);
   box-shadow:
@@ -926,9 +972,22 @@ button {
   display: grid;
   place-items: center;
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.65rem;
   color: var(--ink);
   opacity: 0.62;
+  transition: transform var(--dur-micro) var(--ease-press);
+}
+/* The seal presses like a stamp when the card lifts. */
+.work-card:hover .glyph-seal,
+.product-card:hover .glyph-seal,
+.note-card:hover .glyph-seal,
+.hero-panel:hover .glyph-seal {
+  transform: rotate(-5deg) scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .glyph-seal {
+    transition: none;
+  }
 }
 .glyph-note {
   font-family: var(--font-body);

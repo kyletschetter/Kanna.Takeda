@@ -63,6 +63,7 @@ export interface Note {
   excerpt: { en: string; ja: string };
   body: { en: string[]; ja: string[] };
   tint: Tint;
+  image?: string; // path under public/; falls back to the seal placeholder
 }
 
 export const COMMERCE: Commerce = siteJson.commerce as Commerce;

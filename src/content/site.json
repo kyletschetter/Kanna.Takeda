@@ -348,6 +348,171 @@
         "en": "Cover of a small stapled zine with a hand-drawn character",
         "ja": "手描きのキャラクターが表紙の、ステープル留めの小さなジン"
       }
+    },
+    {
+      "slug": "ringohime-aster",
+      "series": "packaging",
+      "title": {
+        "en": "Ringo-hime Aster tin",
+        "ja": "「りんごひめアステル」の缶"
+      },
+      "year": "2026",
+      "role": {
+        "en": "Illustration",
+        "ja": "イラスト"
+      },
+      "client": {
+        "en": "Morozoff — Ringohime Aster, Valentine 2026",
+        "ja": "モロゾフ「りんごひめアステル」2026年バレンタイン"
+      },
+      "story": {
+        "en": [
+          "Morozoff's new Valentine brand needed a princess who holds the apple up, not down. Aster got a round tin, gold stars, and chocolates shaped like the fruit itself.",
+          "The lid carries the whole story in one picture; the chocolates inside are the punchline."
+        ],
+        "ja": [
+          "モロゾフの新ブランド「りんごひめアステル」のイラスト。りんごを持ち上げる公主、丸い缶、金の星。",
+          "ふたの絵が物語のすべて。中のチョコレートは、その続き。"
+        ]
+      },
+      "tint": "butter",
+      "alt": {
+        "en": "Round red-and-cream chocolate tin with an illustration of a girl in a red dress holding up an apple, gold stars and the word ASTER",
+        "ja": "赤いふたとクリーム色のチョコレートの缶。赤い服の少女がりんごを持ち上げ、金の星と「ASTER」の文字"
+      },
+      "image": "images/works/ringohime-aster.jpg"
+    },
+    {
+      "slug": "christmas-window",
+      "series": "characters",
+      "title": {
+        "en": "Christmas window",
+        "ja": "クリスマスのショーウィンドウ"
+      },
+      "year": "2026",
+      "role": {
+        "en": "Illustration",
+        "ja": "イラスト"
+      },
+      "client": {
+        "en": "Personal work",
+        "ja": "個人作品"
+      },
+      "story": {
+        "en": [
+          "A cake shop's window for Christmas Eve: one giant ribbon, a gingerbread house, a little tree, and a sign that says what everyone wants to say.",
+          "Drawn as if seen from the sidewalk at closing time, snow already on the ground."
+        ],
+        "ja": [
+          "クリスマスイブのケーキ屋のショーウィンドウ。大きなリボン一本、ジンジャーマンハウス、小さな木、そしてみんなが言いたい言葉の看板。",
+          "閉店時間の歩道から見たように描いた。雪はもう地面に積もって。"
+        ]
+      },
+      "tint": "petal",
+      "alt": {
+        "en": "Illustration of a cake shop Christmas window with a giant red ribbon, gingerbread house, small trees and a Merry Christmas sign",
+        "ja": "大きな赤いリボン、ジンジャーマンハウス、小さな木、メリークリスマスの看板があるケーキ屋のクリスマス・ショーウィンドウのイラスト"
+      },
+      "image": "images/works/christmas-window.jpg"
+    },
+    {
+      "slug": "christmas-table",
+      "series": "characters",
+      "title": {
+        "en": "Christmas table",
+        "ja": "クリスマスのテーブル"
+      },
+      "year": "2026",
+      "role": {
+        "en": "Illustration",
+        "ja": "イラスト"
+      },
+      "client": {
+        "en": "Personal work",
+        "ja": "個人作品"
+      },
+      "story": {
+        "en": [
+          "The table from above on Christmas Eve: a red runner, candles, a pie still warm, and enough plates for everyone who might still come.",
+          "Nothing is perfectly straight. That is the point."
+        ],
+        "ja": [
+          "クリスマスイブの、上から見たテーブル。赤いランナー、ろうそく、まだあたたかいパイ、そして来るかもしれない人のための皿。",
+          "どこも完全に真っすぐではない。それがいい。"
+        ]
+      },
+      "tint": "petal",
+      "alt": {
+        "en": "Overhead illustration of a Christmas table with a red runner, plates, cutlery, candles and a pie",
+        "ja": "赤いランナー、皿、カトラリー、ろうそく、パイがあるクリスマス・テーブルを真上から描いたイラスト"
+      },
+      "image": "images/works/christmas-table.jpg"
+    },
+    {
+      "slug": "chinmeika",
+      "series": "small-things",
+      "title": {
+        "en": "Chinmeika crowdfunding",
+        "ja": "陳麻家 クラウドファンディング"
+      },
+      "year": "2026",
+      "role": {
+        "en": "Return-goods illustration",
+        "ja": "リターングッズのイラスト"
+      },
+      "client": {
+        "en": "Chinmeika, Sangenchaya — crowdfunding",
+        "ja": "三軒茶屋「陳麻家」クラウドファンディング"
+      },
+      "story": {
+        "en": [
+          "A Sangenchaya Chinese restaurant comes back through crowdfunding, and the return goods wear the shop's new mark: shirts you can walk the whole alley in.",
+          "Dandan noodles and a phoenix appear on the goods; the shop's logo is drawn to be worn."
+        ],
+        "ja": [
+          "三軒茶屋の中華料理店がクラウドファンディングで復活。リターングッズには店の新マークをのせた。どこを歩いても着ていられるTシャツ。",
+          "担々麺とフェニックスがグッズに現れる。店のロゴは着るために描かれた。"
+        ]
+      },
+      "tint": "lilac",
+      "alt": {
+        "en": "Two people seen from behind wearing white Chinmeika T-shirts with a red restaurant logo, walking a Sangenchaya alley",
+        "ja": "三軒茶屋の路地を歩く、背中から見た二人。白いTシャツには赤い陳麻家のロゴ"
+      },
+      "image": "images/works/chinmeika.jpg"
+    },
+    {
+      "slug": "komogomo-exhibition",
+      "series": "small-things",
+      "title": {
+        "en": "KOMOGOMO exhibition",
+        "ja": "KOMOGOMO 展"
+      },
+      "year": "2026",
+      "role": {
+        "en": "Unit show — booth and goods",
+        "ja": "ユニット展 — ブースとグッズ"
+      },
+      "client": {
+        "en": "umi_to_syrup / KOMOGOMO",
+        "ja": "「海とシロップ」/ KOMOGOMO 展"
+      },
+      "story": {
+        "en": [
+          "The unit's first show: a booth at the market, prints on the table, shirts on the rack. Kanna stands where the customers stand.",
+          "Every piece was sold by hand that weekend; the box of change came home full."
+        ],
+        "ja": [
+          "ユニットのはじめての展覧会。マーケットのブース、テーブルに並ぶプリント、掛けられたシャツ。作家は客の立つ場所にいる。",
+          "その週末、すべての作品は手売り。おつ金の箱は満杯で帰った。"
+        ]
+      },
+      "tint": "lilac",
+      "alt": {
+        "en": "Market booth under a white tent with printed shirts, tote bags and framed prints, the artist standing behind the table",
+        "ja": "白いテントの下のマーケット・ブース。プリントのTシャツ、トートバッグ、額装プリント、テーブルのうしろに立つ作家"
+      },
+      "image": "images/works/komogomo-exhibition.jpg"
     }
   ],
   "products": [
@@ -520,7 +685,8 @@
           "解決策は小さく描き直すことではなかった。ハートをもう一方の手に渡すことだった。"
         ]
       },
-      "tint": "petal"
+      "tint": "petal",
+      "image": "images/works/valentine-unicorn.jpg"
     },
     {
       "slug": "packing-by-hand",
@@ -547,7 +713,8 @@
           "箱の中にビニールはない。テープさえも。"
         ]
       },
-      "tint": "butter"
+      "tint": "butter",
+      "image": "images/notes/note-packing.jpg"
     },
     {
       "slug": "failed-sketches-week",
@@ -574,7 +741,8 @@
           "ルール：失敗したら残す。成功しても二回なら残す。"
         ]
       },
-      "tint": "sky"
+      "tint": "sky",
+      "image": "images/notes/note-sketches.jpg"
     }
   ]
 }

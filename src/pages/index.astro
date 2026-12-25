@@ -152,6 +152,7 @@ const latest = WORK.slice(0, 3);
             priceUsd={p.usd}
             tint={p.tint}
             alt={pick(p.alt, lang)}
+            image={p.image}
           />
         ))}
       </div>
@@ -164,7 +165,19 @@ const latest = WORK.slice(0, 3);
       <div class="grid-3" style="margin-top:24px">
         {NOTES.slice(0, 3).map((n) => (
           <a class="note-card" href={url(lang, `/notes/${n.slug}`)}>
-            <div class={`note-card-media tint-${n.tint}`}><Placeholder /></div>
+            <div class={`note-card-media tint-${n.tint}`}>
+              {n.image ? (
+                <img
+                  src={asset(n.image)}
+                  alt={pick(n.title, lang)}
+                  loading="lazy"
+                  decoding="async"
+                  style="width:100%;height:100%;object-fit:cover"
+                />
+              ) : (
+                <Placeholder />
+              )}
+            </div>
             <div class="note-card-body">
               <span class="micro mute">
                 {pick(n.category, lang)} · {n.date}
