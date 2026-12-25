@@ -55,6 +55,14 @@ bytes, 20MB cap). Threat model and the full control table: `SECURITY.md`.
 | `ADMIN_GITHUB_LOGINS` | Allowlist, e.g. `kyletschetter,kannatakeda` | |
 | `ADMIN_PROD_URL` / `ADMIN_DEV_URL` | Optional: shown as "View site ↗" links | `https://kannatakeda.com` |
 
+**Setup status (2026-12-25):** `SESSION_SECRET` + `ADMIN_PASSWORD` set in both
+environments — production via `wrangler pages secret put`, preview via the dashboard
+(env vars are wrangler.toml-managed, so the dashboard only accepts Secrets).
+`ADMIN_PROD_URL` = `https://kanna-takeda.pages.dev` (production). Pending: `GITHUB_TOKEN`
+(fine-grained PAT), optional OAuth ids, `ADMIN_DEV_URL`. KV: the `ADMIN_KV` id lives in
+`wrangler.toml`; Pages reads `[[kv_namespaces]]` from it at deploy time and the binding
+appears in Settings → Functions for both environments.
+
 Build settings: framework **Astro** (or None), build command `npm run build`,
 output directory `dist`. `AstroBase` stays unset on Cloudflare (root path); the GitHub
 Actions workflow sets `/Kanna.Takeda/` for the old Pages host. Production branch: `main`.

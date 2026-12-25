@@ -10,9 +10,11 @@ spec; this file is the working agreement and the current state.
 - Git identity is global: `kyletschetter <kyletschetter@yahoo.com>`.
 - Kanna's contacts: `m.kannatakeda@gmail.com`, IG `@kanna.takeda`, unit `@umi_to_syrup`
   (海とシロップ).
-- Live hosts: Cloudflare Pages (primary, once connected) and GitHub Pages at
-  `kyletschetter.github.io/Kanna.Takeda/` (subpath base; `src/lib/lang.ts` prefixes all
-  internal links with `BASE_URL`, so the same code serves any host).
+- Live hosts: Cloudflare Pages project `kanna-takeda` → `https://kanna-takeda.pages.dev`
+  (primary; connected 2026-12-25 — production = `main`, previews = other branches;
+  admin login verified on both) and GitHub Pages at `kyletschetter.github.io/Kanna.Takeda/`
+  (subpath base; `src/lib/lang.ts` prefixes all internal links with `BASE_URL`, so the
+  same code serves any host).
 
 ## Conventions
 
@@ -54,7 +56,9 @@ spec; this file is the working agreement and the current state.
 ## Open items
 
 1. Domain `kannatakeda.com` (workspace `Domain.md`).
-2. Cloudflare Pages: connect repo, secrets, `ADMIN_KV` binding (ADMIN.md §Secrets).
+2. Cloudflare Pages — **done 2026-12-25** (project, secrets, `ADMIN_KV`, login verified
+   prod + preview). Remaining: `GITHUB_TOKEN` fine-grained PAT for admin content commits,
+   optional GitHub OAuth app for Kyle's sign-in (ADMIN.md §Secrets).
 3. Payhip account → `storeUrl` + `commerceId`s.
 4. Kanna's real content + photo session (PLAN.md §7, §8).
 5. Two GitHub UI toggles: dependabot alerts, secret-scanning validity checks.
