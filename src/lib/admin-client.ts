@@ -700,7 +700,7 @@ function onReorderPointerDown(e: Event) {
   const main = document.getElementById("adm-main") as HTMLElement | null;
   if (!main) return;
   const rows = [...main.querySelectorAll<HTMLElement>(".adm-row")];
-  const idx = Number(grip.getAttribute("data-index"));
+  const idx = Number(grip.getAttribute("data-grip"));
   const row = rows[idx];
   if (!row) return;
   e.preventDefault();
@@ -761,7 +761,7 @@ function onReorderKeydown(e: Event) {
   const grip = (e.target as HTMLElement).closest?.(".adm-grip") as HTMLElement | null;
   if (!grip || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
   e.preventDefault();
-  const idx = Number(grip.getAttribute("data-index"));
+  const idx = Number(grip.getAttribute("data-grip"));
   commitMove(idx, idx + (e.key === "ArrowUp" ? -1 : 1));
 }
 
