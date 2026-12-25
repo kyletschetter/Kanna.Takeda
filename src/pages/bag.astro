@@ -107,7 +107,7 @@ const commerce = { storeUrl: COMMERCE.storeUrl, backend: COMMERCE.backend };
             <span>${p.name}</span>
             <span style="display:flex;gap:16px;align-items:center">
               <button type="button" class="chip" data-dec="${p.slug}">−</button>
-              <span>${row.qty}</span>
+              <span style="min-width:2ch;text-align:center;font-variant-numeric:tabular-nums">${row.qty}</span>
               <button type="button" class="chip" data-inc="${p.slug}">+</button>
               <button type="button" class="micro" data-del="${p.slug}" style="border:0;background:none;cursor:pointer;text-decoration:underline">${data.L.remove}</button>
             </span>
