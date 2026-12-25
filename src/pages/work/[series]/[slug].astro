@@ -32,6 +32,7 @@ const L =
         commission: "コミッション",
         commissionLine: "描いてほしいものはありますか？コミッションを開始。",
         nextPiece: "次の作品へ",
+        detailTip: "別の角度からの2枚目。次の写真撮影までプレースホルダーです。",
       }
     : {
         home: "Home",
@@ -44,6 +45,7 @@ const L =
         commission: "Commission",
         commissionLine: "Want something drawn? Start a commission.",
         nextPiece: "Next piece",
+        detailTip: "A second frame from another angle — a placeholder until the next photo session.",
       };
 ---
 
@@ -80,6 +82,7 @@ const L =
           >
             <Placeholder />
           </div>
+          <span class="kt-tip kt-tip-start" tabindex="0" data-tip={L.detailTip} aria-label={L.detailTip}>i</span>
         </div>
         <div>
           <h1 class="h2">{pick(work.title, lang)}</h1>

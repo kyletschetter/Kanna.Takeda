@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
+import Placeholder from "../components/Placeholder.astro";
 import { NOTES } from "../content/data";
 import { langFromUrl, pick, url } from "../lib/lang";
 
@@ -23,7 +24,7 @@ const L =
       <div class="grid-3" style="margin-top:32px">
         {NOTES.map((n) => (
           <a class="note-card" href={url(lang, `/notes/${n.slug}`)}>
-            <div class={`note-card-media tint-${n.tint}`}></div>
+            <div class={`note-card-media tint-${n.tint}`}><Placeholder /></div>
             <div class="note-card-body">
               <span class="micro mute">
                 {pick(n.category, lang)} · {n.date}

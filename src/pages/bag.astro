@@ -26,6 +26,7 @@ const L =
           "ストア未接続：注文はメールで承ります。接続後はカートでそのまま決済できます。",
         clearMsg: "バッグを空にしました",
         undo: "戻す",
+        checkoutTip: "注文の要約をメールに添えて開きます。支払いと発送の詳細はカんなが返信します。",
       }
     : {
         home: "Home",
@@ -44,6 +45,8 @@ const L =
           "Store not connected yet: orders go by email until then, then your bag checks out in the cart.",
         clearMsg: "Bag cleared",
         undo: "Undo",
+        checkoutTip:
+          "Opens your email with the order summary — Kanna replies with payment and shipping details.",
       };
 
 // Catalog slice handed to the client script so it can render cart rows.
@@ -134,6 +137,7 @@ const commerce = { storeUrl: COMMERCE.storeUrl, backend: COMMERCE.backend };
         ${note}
         <div style="display:flex;gap:16px;margin-top:16px;flex-wrap:wrap">
           <a class="btn btn-solid" href="${checkoutHref}">${data.L.checkout}</a>
+          <span class="kt-tip" tabindex="0" data-tip="${data.L.checkoutTip}" aria-label="${data.L.checkoutTip}">i</span>
           <button type="button" class="btn btn-outline" id="bag-clear">${data.L.clear}</button>
         </div>`;
       root.querySelectorAll("[data-inc]").forEach((b) =>

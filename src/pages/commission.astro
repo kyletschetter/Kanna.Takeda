@@ -24,6 +24,7 @@ const L =
         message: "描いてほしいもの",
         send: "送信する",
         orEmail: "または m.kannatakeda@gmail.com へ直接どうぞ。",
+        formTip: "書けばカんなの受信箱に届きます。見積り、日程、次のステップをメールで返します。アカウントは不要です。",
         faqHead: "よくある質問",
         faqs: [
           {
@@ -54,6 +55,8 @@ const L =
         message: "What to draw",
         send: "Send it",
         orEmail: "Or email m.kannatakeda@gmail.com directly.",
+        formTip:
+          "Fill this in and it lands in Kanna's inbox — she replies with a quote, a slot, and next steps. No account needed.",
         faqHead: "Questions people actually ask",
         faqs: [
           {
@@ -97,7 +100,10 @@ const steps = COMMISSION_STEPS[lang];
         />
       </div>
 
-      <h2 class="h2" style="margin-top:48px">{L.formHead}</h2>
+      <h2 class="h2" style="margin-top:48px">
+        {L.formHead}
+        <span class="kt-tip" tabindex="0" data-tip={L.formTip} aria-label={L.formTip}>i</span>
+      </h2>
       <form
         action="https://formsubmit.co/m.kannatakeda@gmail.com"
         method="post"

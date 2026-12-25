@@ -218,6 +218,11 @@ a {
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
+  transition: color var(--dur-micro);
+}
+
+.wordmark:hover {
+  color: var(--seal);
 }
 
 .lang-toggle {
@@ -458,6 +463,11 @@ a {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--tracking-micro);
+  transition: color var(--dur-micro);
+}
+
+.acc-item summary:hover {
+  color: var(--seal);
 }
 
 .acc-item summary::-webkit-details-marker {
@@ -625,6 +635,10 @@ a {
   text-transform: uppercase;
   letter-spacing: var(--tracking-micro);
   cursor: pointer;
+  transition:
+    border-color var(--dur-micro),
+    color var(--dur-micro),
+    transform var(--dur-micro) var(--ease-out);
 }
 
 .chip-row input:checked + .chip {
@@ -635,6 +649,12 @@ a {
 .chip-row input:focus-visible + .chip {
   outline: 2px solid var(--seal);
   outline-offset: 2px;
+}
+
+.chip-row label:hover .chip {
+  border-color: var(--seal);
+  color: var(--seal);
+  transform: translateY(-1px);
 }
 
 /* --- Note card --- */
@@ -986,6 +1006,174 @@ textarea:focus-visible,
   text-decoration: underline;
 }
 
+/* Photo settle: the script adds .kt-img to images that were not painted at
+   boot; they fade up as they enter the viewport. The class is script-only,
+   so no-JS never hides a photo. */
+.kt-img {
+  opacity: 0;
+  transform: translateY(10px) scale(0.995);
+  transition:
+    opacity 560ms var(--ease-out),
+    transform 560ms var(--ease-out);
+}
+.kt-img.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Detail frames breathe: the art (or the placeholder seal) scales gently
+   under the cursor — the standard art-page zoom affordance. */
+.detail-grid [role="img"] {
+  overflow: hidden;
+}
+.detail-grid [role="img"] img,
+.detail-grid [role="img"] .glyph {
+  transition: transform 640ms var(--ease-out);
+}
+.detail-grid [role="img"]:hover {
+  cursor: zoom-in;
+}
+.detail-grid [role="img"]:hover img,
+.detail-grid [role="img"]:hover .glyph {
+  transform: scale(1.04);
+}
+
+/* Info hints — the small ringed "i" that explains a control on hover,
+   keyboard focus (tabindex), or touch (tap = focus). Pure CSS bubble, no JS.
+   .kt-tip-b opens downward (top chrome), .kt-tip-end right-aligns the bubble
+   so it never clips the viewport edge. */
+.kt-tip {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid var(--mute);
+  border-radius: 50%;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: var(--mute);
+  cursor: help;
+  vertical-align: middle;
+  transition:
+    color var(--dur-micro),
+    border-color var(--dur-micro),
+    transform var(--dur-micro) var(--ease-out);
+}
+.kt-tip:hover,
+.kt-tip:focus-visible {
+  color: var(--seal);
+  border-color: var(--seal);
+  transform: scale(1.1);
+}
+.kt-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: max-content;
+  max-width: 250px;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  padding: 9px 12px;
+  box-shadow: 3px 3px 0 rgb(25 22 20 / 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+  z-index: 30;
+}
+.kt-tip::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-micro) var(--ease-out);
+  z-index: 29;
+}
+.kt-tip:hover::after,
+.kt-tip:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.kt-tip:hover::before,
+.kt-tip:focus-visible::before {
+  opacity: 1;
+}
+
+/* Opens downward — for tips in the top chrome (nav, admin top bar). */
+.kt-tip-b::after {
+  bottom: auto;
+  top: calc(100% + 10px);
+  transform: translateX(-50%) translateY(-4px);
+}
+.kt-tip-b::before {
+  bottom: auto;
+  top: calc(100% + 6px);
+}
+.kt-tip-b:hover::after,
+.kt-tip-b:focus-visible::after {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Right-aligned — for tips near the right edge of the viewport. */
+.kt-tip-end::after {
+  left: auto;
+  right: -8px;
+  transform: translateY(4px);
+}
+.kt-tip-end::before {
+  left: auto;
+  right: 4px;
+  transform: rotate(45deg);
+}
+.kt-tip-end:hover::after,
+.kt-tip-end:focus-visible::after {
+  transform: translateY(0);
+}
+.kt-tip-b.kt-tip-end::after {
+  transform: translateY(-4px);
+}
+.kt-tip-b.kt-tip-end:hover::after,
+.kt-tip-b.kt-tip-end:focus-visible::after {
+  transform: translateY(0);
+}
+
+/* Left-aligned — for tips near the left edge (image-column frames), so the
+   bubble grows rightward instead of clipping the viewport. */
+.kt-tip-start::after {
+  left: -8px;
+  right: auto;
+  transform: translateY(4px);
+}
+.kt-tip-start::before {
+  left: 4px;
+  right: auto;
+  transform: rotate(45deg);
+}
+.kt-tip-start:hover::after,
+.kt-tip-start:focus-visible::after {
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -997,5 +1185,14 @@ textarea:focus-visible,
   .reveal {
     opacity: 1;
     transform: none;
+  }
+  .kt-img {
+    opacity: 1;
+    transform: none;
+  }
+  .kt-tip,
+  .kt-tip::before,
+  .kt-tip::after {
+    transition: none;
   }
 }
