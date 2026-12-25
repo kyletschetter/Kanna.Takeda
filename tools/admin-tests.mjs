@@ -26,6 +26,7 @@ import { onRequestPost as loginPost } from "../functions/api/admin/login.js";
 import { onRequestPut as contentPut } from "../functions/api/admin/content.js";
 import { onRequestPost as imagePost } from "../functions/api/admin/image.js";
 import { toggleTargets } from "../src/lib/lang.ts";
+import { arrayMove } from "../src/lib/admin-client.ts";
 import { readFile } from "node:fs/promises";
 
 const SECRET = "test-secret-not-production";
@@ -309,6 +310,31 @@ await t("content PUT: unknown env 400", async () => {
     env,
   });
   eq(r.status, 400);
+});
+
+// ---------- reorder core (admin client) ----------
+
+await t("arrayMove moves an item down", () => {
+  eq(arrayMove(["a", "b", "c", "d"], 0, 2), ["b", "c", "a", "d"]);
+});
+await t("arrayMove moves an item up", () => {
+  eq(arrayMove(["a", "b", "c", "d"], 3, 1), ["a", "d", "b", "c"]);
+});
+await t("arrayMove same index is a no-op", () => {
+  eq(arrayMove(["a", "b", "c"], 1, 1), ["a", "b", "c"]);
+});
+await t("arrayMove clamps out-of-range targets", () => {
+  eq(arrayMove(["a", "b", "c"], 0, 9), ["b", "c", "a"]);
+  eq(arrayMove(["a", "b", "c"], 2, -4), ["c", "a", "b"]);
+});
+await t("arrayMove ignores a bad source index", () => {
+  eq(arrayMove(["a", "b"], 5, 0), ["a", "b"]);
+  eq(arrayMove(["a", "b"], -1, 1), ["a", "b"]);
+});
+await t("arrayMove does not mutate the source list", () => {
+  const src = ["a", "b", "c"];
+  arrayMove(src, 0, 2);
+  eq(src, ["a", "b", "c"]);
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);

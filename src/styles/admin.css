@@ -138,7 +138,7 @@
   margin: -10px 0 10px;
 }
 
-.adm-list { list-style: none; margin: 0; padding: 0; }
+.adm-list { list-style: none; margin: 0; padding: 0; position: relative; }
 .adm-row {
   display: flex;
   align-items: center;
@@ -191,6 +191,67 @@
   white-space: nowrap;
 }
 .adm-row-tools { display: flex; gap: 4px; }
+
+/* ---------- reorder: grip handle, drag lift, settle ---------- */
+
+.adm-grip {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: 32px;
+  background: transparent;
+  border: 0;
+  border-right: var(--hairline-soft);
+  color: var(--ink);
+  opacity: 0.32;
+  cursor: grab;
+  touch-action: none; /* the grip owns the gesture; the page never scrolls it */
+  transition: opacity 120ms ease, color 120ms ease, background 120ms ease;
+}
+.adm-grip svg { display: block; }
+.adm-grip:hover,
+.adm-grip:focus-visible {
+  opacity: 0.95;
+  color: var(--seal);
+  background: rgb(224 58 42 / 0.07);
+}
+.adm-grip:active { cursor: grabbing; }
+
+.adm-row.adm-dragging {
+  position: relative;
+  z-index: 6;
+  background: var(--paper);
+  box-shadow: 5px 5px 0 rgb(25 22 20 / 0.85);
+  cursor: grabbing;
+}
+.adm-row.adm-dragging .adm-grip {
+  cursor: grabbing;
+  opacity: 0.95;
+  color: var(--seal);
+}
+
+/* The moved row presses back into place after a drop. */
+.adm-settle { animation: kt-adm-settle 280ms var(--ease-press); }
+@keyframes kt-adm-settle {
+  0% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* Screen-reader channel for reorder announcements. */
+.adm-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-settle { animation: none; }
+}
 
 /* ---------- controls ---------- */
 
