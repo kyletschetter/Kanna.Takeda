@@ -23,6 +23,7 @@ interface ProductItem {
 }
 interface NoteItem {
   slug: string; date: string; category: Pair; title: Pair; excerpt: Pair; body: PairLines; tint: Tint;
+  image?: string;
 }
 interface SiteJson { commerce: Commerce; series: SeriesItem[]; work: WorkItem[]; products: ProductItem[]; notes: NoteItem[] }
 
@@ -67,6 +68,7 @@ const FIELDS: Record<Exclude<SectionId, "shop">, FieldDef[]> = {
     { k: "excerpt", t: "pair", label: "Excerpt" },
     { k: "body", t: "lines", label: "Body (one paragraph per line)" },
     { k: "tint", t: "tint", label: "Tint" },
+    { k: "image", t: "image", label: "Image" },
   ],
   products: [
     { k: "slug", t: "text", label: "Slug — web address" },
@@ -103,7 +105,7 @@ const state = {
   imageIndex: 0,
 };
 
-const BASE = (import.meta.env.BASE_URL || "/").replace(/\/?$/, "/");
+const BASE = ((import.meta.env?.BASE_URL as string) || "/").replace(/\/?$/, "/");
 const api = (p: string) => BASE + "api/admin/" + p;
 
 async function getJSON(path: string, init?: RequestInit) {
@@ -173,6 +175,13 @@ export async function mountAdmin() {
   // and env switches re-run bootApp against the same root element.
   root.addEventListener("click", onShellClick);
   root.addEventListener("input", onShellInput);
+  // Reorder: drag, drop and keyboard all ride these root listeners; the row
+  // markup is replaced on every render but the grip delegation survives it.
+  root.addEventListener("pointerdown", onReorderPointerDown);
+  root.addEventListener("pointermove", onReorderPointerMove);
+  root.addEventListener("pointerup", onReorderPointerUp);
+  root.addEventListener("pointercancel", onReorderPointerUp);
+  root.addEventListener("keydown", onReorderKeydown);
   window.addEventListener("beforeunload", (e) => {
     if (state.dirty) { e.preventDefault(); e.returnValue = ""; }
   });
@@ -403,21 +412,31 @@ function renderSection(root: HTMLElement) {
       <h2 class="adm-h2">${SECTION_LABEL[state.section]}</h2>
       <button type="button" class="adm-btn adm-btn-solid" data-action="add">+ Add ${SECTION_LABEL[state.section].replace(/s$/, "")}</button>
     </div>
-    <p class="adm-legend">↑ ↓ reorder &nbsp;·&nbsp; ✕ remove &nbsp;·&nbsp; click a row to edit it</p>
+    <p class="adm-legend">Drag the dots to reorder &nbsp;·&nbsp; focus the dots and use ↑ ↓ &nbsp;·&nbsp; ✕ remove &nbsp;·&nbsp; click a row to edit it</p>
     <ul class="adm-list">
-      ${list.map((item, i) => `
-        <li class="adm-row">
+      ${list.map((item, i) => {
+        const label = item.title?.en || item.name?.en || item.slug;
+        return `
+        <li class="adm-row" data-index="${i}">
+          <button
+            type="button"
+            class="adm-grip"
+            data-grip="${i}"
+            aria-label="Reorder ${esc(label)} — drag, or focus and press Arrow Up or Arrow Down"
+            title="Drag to reorder — or focus and use the arrow keys"
+          ><svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor" aria-hidden="true"><circle cx="2.6" cy="3" r="1.5"/><circle cx="7.4" cy="3" r="1.5"/><circle cx="2.6" cy="8" r="1.5"/><circle cx="7.4" cy="8" r="1.5"/><circle cx="2.6" cy="13" r="1.5"/><circle cx="7.4" cy="13" r="1.5"/></svg></button>
           <button type="button" class="adm-row-title" data-action="edit" data-index="${i}">
-            ${esc(item.title?.en || item.name?.en || item.slug)}
+            ${esc(label)}
             <span class="adm-row-slug">${esc(item.slug)}</span>
           </button>
           ${showPhotoBadge && !item.image ? `<span class="adm-badge" title="No photo yet — the site shows the seal placeholder until one is uploaded">no photo</span>` : ""}
           <span class="adm-row-tools">
-            <button type="button" class="adm-iconbtn" data-action="move-up" data-index="${i}" ${i === 0 ? "disabled" : ""} aria-label="Move up" title="Move up">↑</button>
-            <button type="button" class="adm-iconbtn" data-action="move-down" data-index="${i}" ${i === list.length - 1 ? "disabled" : ""} aria-label="Move down" title="Move down">↓</button>
-            <button type="button" class="adm-iconbtn adm-iconbtn-del" data-action="remove" data-index="${i}" aria-label="Remove" title="Remove">✕</button>
+            <button type="button" class="adm-iconbtn" data-action="move-up" data-index="${i}" ${i === 0 ? "disabled" : ""} aria-label="Move ${esc(label)} up" title="Move up">↑</button>
+            <button type="button" class="adm-iconbtn" data-action="move-down" data-index="${i}" ${i === list.length - 1 ? "disabled" : ""} aria-label="Move ${esc(label)} down" title="Move down">↓</button>
+            <button type="button" class="adm-iconbtn adm-iconbtn-del" data-action="remove" data-index="${i}" aria-label="Remove ${esc(label)}" title="Remove">✕</button>
           </span>
-        </li>`).join("")}
+        </li>`;
+      }).join("")}
     </ul>`;
 }
 
@@ -591,16 +610,159 @@ async function removeItem(index: number) {
   toast(`Removed "${label}" — save to commit.`);
 }
 
-async function moveItem(index: number, dir: number) {
+// ---------- reorder: one move path for buttons, drag and keys ----------
+
+// Pure list move, exported so the isolated admin test suite can exercise the
+// reorder core without a DOM.
+export function arrayMove<T>(list: T[], from: number, to: number): T[] {
+  const next = list.slice();
+  if (from < 0 || from >= next.length) return next;
+  const clamped = Math.max(0, Math.min(next.length - 1, to));
+  const [item] = next.splice(from, 1);
+  next.splice(clamped, 0, item);
+  return next;
+}
+
+function itemLabel(item: { slug?: string; title?: Pair; name?: Pair }, index: number): string {
+  return item.title?.en || item.name?.en || item.slug || `#${index + 1}`;
+}
+
+// Screen-reader channel for reorder announcements (toasts are visual).
+function announce(msg: string) {
+  let live = document.getElementById("adm-live");
+  if (!live) {
+    live = document.createElement("p");
+    live.id = "adm-live";
+    live.className = "adm-live";
+    live.setAttribute("aria-live", "polite");
+    (document.getElementById("kt-admin") as HTMLElement).appendChild(live);
+  }
+  live.textContent = msg;
+}
+
+function commitMove(from: number, to: number, opts: { silent?: boolean } = {}): boolean {
   const section = state.section as Exclude<SectionId, "shop">;
   const list = (state.site as SiteJson)[section];
-  const j = index + dir;
-  if (j < 0 || j >= list.length) return;
+  if (from < 0 || from >= list.length) return false;
+  const target = Math.max(0, Math.min(list.length - 1, to));
+  if (target === from) return false;
   readFormIfNeeded(section);
-  [list[index], list[j]] = [list[j], list[index]];
-  if (state.open === index) state.open = j;
-  else if (state.open === j) state.open = index;
+  (state.site as SiteJson)[section] = arrayMove(list, from, target);
+  if (state.open === from) state.open = target;
+  else if (state.open === target) state.open = from;
+  setDirty(true);
   renderSection(document.getElementById("kt-admin") as HTMLElement);
+  const label = itemLabel((state.site as SiteJson)[section][target] as { slug?: string }, target);
+  const msg = `Moved "${label}" to position ${target + 1} of ${list.length}.`;
+  announce(msg);
+  if (!opts.silent) toast(msg + " Save to commit.");
+  const row = document.querySelectorAll(".adm-row")[target];
+  if (row) {
+    row.classList.add("adm-settle");
+    (row.querySelector(".adm-grip") as HTMLElement | null)?.focus();
+  }
+  return true;
+}
+
+async function moveItem(index: number, dir: number) {
+  commitMove(index, index + dir);
+}
+
+// ---------- reorder: pointer drag ----------
+
+interface DragState {
+  idx: number;
+  to: number;
+  startY: number;
+  row: HTMLElement;
+  rows: HTMLElement[];
+  heights: number[];
+  pointerId: number;
+  moved: boolean;
+}
+let drag: DragState | null = null;
+
+function reducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function clearDragTransforms(rows: HTMLElement[]) {
+  rows.forEach((r) => {
+    r.style.transform = "";
+    r.style.transition = "";
+  });
+}
+
+function onReorderPointerDown(e: Event) {
+  const grip = (e.target as HTMLElement).closest?.(".adm-grip") as HTMLElement | null;
+  if (!grip) return;
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  const main = document.getElementById("adm-main") as HTMLElement | null;
+  if (!main) return;
+  const rows = [...main.querySelectorAll<HTMLElement>(".adm-row")];
+  const idx = Number(grip.getAttribute("data-grip"));
+  const row = rows[idx];
+  if (!row) return;
+  e.preventDefault();
+  grip.setPointerCapture(e.pointerId);
+  drag = {
+    idx,
+    to: idx,
+    startY: e.clientY,
+    row,
+    rows,
+    heights: rows.map((r) => r.offsetHeight),
+    pointerId: e.pointerId,
+    moved: false,
+  };
+  row.classList.add("adm-dragging");
+}
+
+function onReorderPointerMove(e: Event) {
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  const dy = e.clientY - drag.startY;
+  if (!drag.moved && Math.abs(dy) < 3) return;
+  drag.moved = true;
+  drag.row.style.transform = `translateY(${dy}px)`;
+  const list = document.querySelector(".adm-list") as HTMLElement | null;
+  if (!list) return;
+  const py = e.clientY - list.getBoundingClientRect().top;
+  // Insertion slot = how many other rows sit above the pointer.
+  let to = 0;
+  drag.rows.forEach((r, i) => {
+    if (i === drag.idx) return;
+    if (r.offsetTop + r.offsetHeight / 2 < py) to++;
+  });
+  drag.to = to;
+  // The other rows shuffle out of the way; the lifted row floats over the gap.
+  const h = drag.heights[drag.idx];
+  const ease = reducedMotion() ? "" : "transform 180ms cubic-bezier(0.2, 0.7, 0.3, 1)";
+  drag.rows.forEach((r, i) => {
+    if (i === drag.idx) return;
+    let off = 0;
+    if (i > drag.idx && i <= to) off = -h;
+    else if (i < drag.idx && i >= to) off = h;
+    r.style.transition = ease;
+    r.style.transform = off ? `translateY(${off}px)` : "";
+  });
+}
+
+function onReorderPointerUp(e: Event) {
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  const { idx, to, moved, row, rows } = drag;
+  drag = null;
+  row.classList.remove("adm-dragging");
+  row.style.transform = "";
+  clearDragTransforms(rows);
+  if (moved && to !== idx) commitMove(idx, to);
+}
+
+function onReorderKeydown(e: Event) {
+  const grip = (e.target as HTMLElement).closest?.(".adm-grip") as HTMLElement | null;
+  if (!grip || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+  e.preventDefault();
+  const idx = Number(grip.getAttribute("data-grip"));
+  commitMove(idx, idx + (e.key === "ArrowUp" ? -1 : 1));
 }
 
 function renderNavCounts() {
@@ -700,7 +862,9 @@ function closeImagePicker() {
   modal.innerHTML = "";
 }
 
-// file input listener (delegated once at boot)
+// file input listener (delegated once at boot). The typeof guard lets the
+// isolated admin test suite import this module in Node, where there is no DOM.
+if (typeof document !== "undefined") {
 document.addEventListener("change", async (e) => {
   const input = e.target as HTMLInputElement;
   if (input.id !== "adm-file" || !input.files?.length) return;
@@ -731,3 +895,4 @@ document.addEventListener("change", async (e) => {
     toast("Upload failed — network error.");
   }
 });
+}

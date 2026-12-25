@@ -111,6 +111,12 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    {/* Preloaded so the latin faces land before first paint: a swap with
+        nothing on screen yet moves nothing, which is the CLS budget. */}
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={`${base}/fonts/anton-latin-400-normal.woff2`} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={`${base}/fonts/instrument-serif-latin-400-normal.woff2`} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={`${base}/fonts/instrument-serif-latin-400-italic.woff2`} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={`${base}/fonts/public-sans-latin-wght-normal.woff2`} />
   </head>
   <body>
     <a class="skip-link micro" href="#main">Skip to content</a>

@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import { NOTES } from "../../content/data";
-import { langFromUrl, pick, url } from "../../lib/lang";
+import { asset, langFromUrl, pick, url } from "../../lib/lang";
 
 export function getStaticPaths() {
   return NOTES.map((n) => ({ params: { slug: n.slug } }));
@@ -33,6 +33,15 @@ const L =
         {pick(note.category, lang)} · {note.date}
       </p>
       <h1 class="h2" style="margin-top:16px">{pick(note.title, lang)}</h1>
+      {note.image && (
+        <img
+          class="note-detail-img"
+          src={asset(note.image)}
+          alt={pick(note.title, lang)}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       {pick(note.body, lang).map((p) => (
         <p style="margin-top:16px">{p}</p>
       ))}
