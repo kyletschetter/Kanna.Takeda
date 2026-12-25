@@ -1,14 +1,16 @@
 ---
 // Rotating promise ticker (NOXRANE marquee pattern). Decorative: aria-hidden,
 // pauses on hover, stops under prefers-reduced-motion (handled in base.css).
-const { items } = Astro.props;
+// Items are language pairs: the rendered text follows `lang`, and the pair
+// rides along as data attributes so the static 404 page can flip to JA.
+const { items, lang } = Astro.props;
 const doubled = [...items, ...items];
 ---
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    {doubled.map((text) => (
-      <span class="micro">{text}<span class="sep">—</span></span>
+    {doubled.map((item) => (
+      <span class="micro"><span class="mq-text" data-en={item.en} data-ja={item.ja}>{item[lang]}</span><span class="sep">—</span></span>
     ))}
   </div>
 </div>

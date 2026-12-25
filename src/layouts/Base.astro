@@ -24,15 +24,16 @@ const L = isJa
       studioNotes: "スタジオノート",
       bag: "バッグ",
       home: "ホーム",
+      skip: "本文へスキップ",
       bagTip: "バッグに入れた作品たち。ストア接続前は、注文はメールで承ります。",
       langTip: "このページをもう一方の言語で読みます。",
       footer: {
         studioHead: "スタジオ",
         shopHead: "ショップ",
         helpHead: "ヘルプ",
-        legalHead: "legal",
+        legalHead: "リーガル",
         unit: "ユニット",
-        about: "about",
+        about: "概要",
         press: "プレスキット",
         market: "マーケット",
         shipping: "発送について",
@@ -42,13 +43,14 @@ const L = isJa
         faq: "FAQ",
         privacy: "プライバシー",
         terms: "利用規約",
+        credit: "© 2026 Kanna Takeda · ユニット：umi_to_syrup（うみとシロップ）· 東京",
       },
       marquee: [
-        "2027年春のコミッション受付中",
-        "東京から発送・国際配送",
-        "一つずつ手作業で梱包",
-        "生成ではなく、手描き",
-        "ユニット：umi_to_syrup",
+        { en: "Commissions open for spring 2027", ja: "2027年春のコミッション受付中" },
+        { en: "Ships from Tokyo, worldwide", ja: "東京から発送・国際配送" },
+        { en: "Every order packed by hand", ja: "一つずつ手作業で梱包" },
+        { en: "Drawn, not generated", ja: "生成ではなく、手描き" },
+        { en: "Unit: umi_to_syrup", ja: "ユニット：umi_to_syrup" },
       ],
     }
   : {
@@ -61,6 +63,7 @@ const L = isJa
       studioNotes: "Studio notes",
       bag: "Bag",
       home: "Home",
+      skip: "Skip to content",
       bagTip: "Everything you've added so far. Orders go by email until the store is connected.",
       langTip: "Read this page in the other language.",
       footer: {
@@ -79,13 +82,14 @@ const L = isJa
         faq: "FAQ",
         privacy: "Privacy",
         terms: "Terms",
+        credit: "© 2026 Kanna Takeda · Unit: umi_to_syrup (umi to syrup) · Tokyo, Japan",
       },
       marquee: [
-        "Commissions open for spring 2027",
-        "Ships from Tokyo, worldwide",
-        "Every order packed by hand",
-        "Drawn, not generated",
-        "Unit: umi_to_syrup",
+        { en: "Commissions open for spring 2027", ja: "2027年春のコミッション受付中" },
+        { en: "Ships from Tokyo, worldwide", ja: "東京から発送・国際配送" },
+        { en: "Every order packed by hand", ja: "一つずつ手作業で梱包" },
+        { en: "Drawn, not generated", ja: "生成ではなく、手描き" },
+        { en: "Unit: umi_to_syrup", ja: "ユニット：umi_to_syrup" },
       ],
     };
 
@@ -119,26 +123,40 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
     <link rel="preload" as="font" type="font/woff2" crossorigin href={`${base}/fonts/public-sans-latin-wght-normal.woff2`} />
   </head>
   <body>
-    <a class="skip-link micro" href="#main">Skip to content</a>
+    <a class="skip-link micro" href="#main" data-en="Skip to content" data-ja="本文へスキップ">{L.skip}</a>
 
     <div class="utility-bar">
       <div class="utility-left micro">
-        <a href={link("/commission")}>{L.commissionsOpen}</a>
+        <a
+          href={link("/commission")}
+          data-href-en={url("en", "/commission")}
+          data-href-ja={url("ja", "/commission")}
+          data-en="Commissions open"
+          data-ja="コミッション受付中"
+          >{L.commissionsOpen}</a
+        >
         <a href="https://www.instagram.com/kanna.takeda/" rel="me">Instagram</a>
       </div>
-      <Marquee items={L.marquee} />
+      <Marquee items={L.marquee} lang={isJa ? "ja" : "en"} />
       <div class="utility-right micro">
-        <a href={link("/notes")}>{L.studioNotes}</a>
+        <a
+          href={link("/notes")}
+          data-href-en={url("en", "/notes")}
+          data-href-ja={url("ja", "/notes")}
+          data-en="Studio notes"
+          data-ja="スタジオノート"
+          >{L.studioNotes}</a
+        >
       </div>
     </div>
 
     <header class="site-nav">
       <nav class="nav-left" aria-label="Primary">
-        <a href={link("/work")}>{L.work}</a>
-        <a href={link("/market")}>{L.market}</a>
-        <a href={link("/unit")}>{L.unit}</a>
-        <a href={link("/notes")}>{L.notes}</a>
-        <a href={link("/commission")}>{L.commission}</a>
+        <a href={link("/work")} data-href-en={url("en", "/work")} data-href-ja={url("ja", "/work")} data-en="Work" data-ja="作品">{L.work}</a>
+        <a href={link("/market")} data-href-en={url("en", "/market")} data-href-ja={url("ja", "/market")} data-en="Market" data-ja="マーケット">{L.market}</a>
+        <a href={link("/unit")} data-href-en={url("en", "/unit")} data-href-ja={url("ja", "/unit")} data-en="Unit" data-ja="ユニット">{L.unit}</a>
+        <a href={link("/notes")} data-href-en={url("en", "/notes")} data-href-ja={url("ja", "/notes")} data-en="Notes" data-ja="ノート">{L.notes}</a>
+        <a href={link("/commission")} data-href-en={url("en", "/commission")} data-href-ja={url("ja", "/commission")} data-en="Commission" data-ja="コミッション">{L.commission}</a>
       </nav>
       <a class="wordmark" href={link("/")}>Kanna Takeda</a>
       <div class="nav-right">
@@ -147,11 +165,11 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
           <span aria-hidden="true">|</span>
           <a href={jaHref} aria-current={isJa ? "true" : undefined}>JP</a>
         </span>
-        <span class="kt-tip kt-tip-b kt-tip-end" tabindex="0" data-tip={L.langTip} aria-label={L.langTip}>i</span>
-        <a class="bag-link micro" href={link("/bag")}>
-          {L.bag} <span class="bag-count" id="bag-count">0</span>
+        <span class="kt-tip kt-tip-b kt-tip-end" tabindex="0" data-tip={L.langTip} data-tip-en="Read this page in the other language." data-tip-ja="このページをもう一方の言語で読みます。" aria-label={L.langTip}>i</span>
+        <a class="bag-link micro" href={link("/bag")} data-href-en={url("en", "/bag")} data-href-ja={url("ja", "/bag")}>
+          <span data-en="Bag" data-ja="バッグ">{L.bag}</span> <span class="bag-count" id="bag-count">0</span>
         </a>
-        <span class="kt-tip kt-tip-b kt-tip-end" tabindex="0" data-tip={L.bagTip} aria-label={L.bagTip}>i</span>
+        <span class="kt-tip kt-tip-b kt-tip-end" tabindex="0" data-tip={L.bagTip} data-tip-en="Everything you've added so far. Orders go by email until the store is connected." data-tip-ja="バッグに入れた作品たち。ストア接続前は、注文はメールで承ります。" aria-label={L.bagTip}>i</span>
       </div>
     </header>
 
@@ -163,42 +181,42 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
       <div class="container">
         <div class="footer-cols">
           <div>
-            <p class="micro" style="margin-bottom:8px">{L.footer.studioHead}</p>
+            <p class="micro" style="margin-bottom:8px" data-en="Studio" data-ja="スタジオ">{L.footer.studioHead}</p>
             <ul>
-              <li><a href={link("/unit")}>{L.footer.unit}</a></li>
-              <li><a href={link("/unit")}>{L.footer.about}</a></li>
-              <li><a href={link("/unit")}>{L.footer.press}</a></li>
+              <li><a href={link("/unit")} data-href-en={url("en", "/unit")} data-href-ja={url("ja", "/unit")} data-en="Unit" data-ja="ユニット">{L.footer.unit}</a></li>
+              <li><a href={link("/unit")} data-href-en={url("en", "/unit")} data-href-ja={url("ja", "/unit")} data-en="About" data-ja="概要">{L.footer.about}</a></li>
+              <li><a href={link("/unit")} data-href-en={url("en", "/unit")} data-href-ja={url("ja", "/unit")} data-en="Press kit" data-ja="プレスキット">{L.footer.press}</a></li>
             </ul>
           </div>
           <div>
-            <p class="micro" style="margin-bottom:8px">{L.footer.shopHead}</p>
+            <p class="micro" style="margin-bottom:8px" data-en="Shop" data-ja="ショップ">{L.footer.shopHead}</p>
             <ul>
-              <li><a href={link("/market")}>{L.footer.market}</a></li>
-              <li><a href={link("/market")}>{L.footer.shipping}</a></li>
-              <li><a href={link("/market")}>{L.footer.returns}</a></li>
+              <li><a href={link("/market")} data-href-en={url("en", "/market")} data-href-ja={url("ja", "/market")} data-en="Market" data-ja="マーケット">{L.footer.market}</a></li>
+              <li><a href={link("/market")} data-href-en={url("en", "/market")} data-href-ja={url("ja", "/market")} data-en="Shipping" data-ja="発送について">{L.footer.shipping}</a></li>
+              <li><a href={link("/market")} data-href-en={url("en", "/market")} data-href-ja={url("ja", "/market")} data-en="Returns" data-ja="返品">{L.footer.returns}</a></li>
             </ul>
           </div>
           <div>
-            <p class="micro" style="margin-bottom:8px">{L.footer.helpHead}</p>
+            <p class="micro" style="margin-bottom:8px" data-en="Help" data-ja="ヘルプ">{L.footer.helpHead}</p>
             <ul>
-              <li><a href={link("/commission")}>{L.footer.commission}</a></li>
-              <li><a href={link("/contact")}>{L.footer.contact}</a></li>
-              <li><a href={link("/commission")}>{L.footer.faq}</a></li>
+              <li><a href={link("/commission")} data-href-en={url("en", "/commission")} data-href-ja={url("ja", "/commission")} data-en="Commission" data-ja="コミッション">{L.footer.commission}</a></li>
+              <li><a href={link("/contact")} data-href-en={url("en", "/contact")} data-href-ja={url("ja", "/contact")} data-en="Contact" data-ja="お問い合わせ">{L.footer.contact}</a></li>
+              <li><a href={link("/commission")} data-href-en={url("en", "/commission")} data-href-ja={url("ja", "/commission")} data-en="FAQ" data-ja="FAQ">{L.footer.faq}</a></li>
             </ul>
           </div>
           <div>
-            <p class="micro" style="margin-bottom:8px">{L.footer.legalHead}</p>
+            <p class="micro" style="margin-bottom:8px" data-en="Legal" data-ja="リーガル">{L.footer.legalHead}</p>
             <ul>
-              <li><a href={link("/privacy")}>{L.footer.privacy}</a></li>
-              <li><a href={link("/privacy")}>{L.footer.terms}</a></li>
+              <li><a href={link("/privacy")} data-href-en={url("en", "/privacy")} data-href-ja={url("ja", "/privacy")} data-en="Privacy" data-ja="プライバシー">{L.footer.privacy}</a></li>
+              <li><a href={link("/privacy")} data-href-en={url("en", "/privacy")} data-href-ja={url("ja", "/privacy")} data-en="Terms" data-ja="利用規約">{L.footer.terms}</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
           <div>
             <p class="footer-wordmark">Kanna Takeda</p>
-            <p class="micro mute" style="margin-top:8px">
-              © 2026 Kanna Takeda · Unit: umi_to_syrup (umi to syrup) · Tokyo, Japan
+            <p class="micro mute" style="margin-top:8px" data-en="© 2026 Kanna Takeda · Unit: umi_to_syrup (umi to syrup) · Tokyo, Japan" data-ja="© 2026 Kanna Takeda · ユニット：umi_to_syrup（うみとシロップ）· 東京">
+              {L.footer.credit}
             </p>
           </div>
           <a class="micro" href="https://www.instagram.com/kanna.takeda/" rel="me">Instagram</a>
@@ -332,6 +350,31 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
             }
           }).observe(count, { childList: true, characterData: true, subtree: true });
         }
+      })();
+    </script>
+    {/* The 404 page is one static file built with EN chrome. On a /jp/ path
+        this flips the data-en/data-ja pairs, the hrefs and the tooltips to
+        Japanese. It runs at end of body so the chrome exists; ordinary pages
+        carry the pairs but bail out on the first two lines. */}
+    <script is:inline>
+      (function () {
+        if (document.documentElement.lang === "ja") return;
+        if (!/(^|\/)jp(\/|$)/.test(location.pathname)) return;
+        document.documentElement.lang = "ja";
+        document.querySelectorAll("[data-en]").forEach((el) => {
+          el.textContent = el.getAttribute("data-ja") || el.textContent;
+        });
+        document.querySelectorAll("[data-href-en]").forEach((el) => {
+          const ja = el.getAttribute("data-href-ja");
+          if (ja) el.setAttribute("href", ja);
+        });
+        document.querySelectorAll("[data-tip-en]").forEach((el) => {
+          const ja = el.getAttribute("data-tip-ja");
+          if (ja) {
+            el.setAttribute("data-tip", ja);
+            el.setAttribute("aria-label", ja);
+          }
+        });
       })();
     </script>
   </body>

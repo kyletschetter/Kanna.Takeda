@@ -1076,6 +1076,10 @@ button {
   color: var(--ink);
   opacity: 0.5;
 }
+/* The caption leads with the page's language: JA pages show 写真準備中 first. */
+.glyph-note .gn-ja { display: none; }
+html[lang="ja"] .glyph-note .gn-en { display: none; }
+html[lang="ja"] .glyph-note .gn-ja { display: inline; }
 
 /* Page-swap motion: internal same-origin links cross-fade through the View
    Transitions API when the browser has it; the script gates the interception
