@@ -100,6 +100,8 @@ const state = {
   section: "work" as SectionId,
   open: -1 as number, // index of the item being edited, -1 = list
   dirty: false,
+  changes: 0, // unsaved changes: moves, adds, removes, touched forms
+  touched: new Set<number>(), // form indexes already counted once
   images: { works: [] as string[], inbox: [] as string[] },
   imageTarget: "", // field key the picker/upload writes into
   imageIndex: 0,
@@ -145,8 +147,26 @@ function toast(message: string, actionLabel?: string, action?: () => void) {
 
 function setDirty(d: boolean) {
   state.dirty = d;
+  if (!d) {
+    state.changes = 0;
+    state.touched.clear();
+  }
   const dot = document.querySelector(".adm-dirty");
   if (dot) dot.classList.toggle("on", d);
+  const count = document.getElementById("adm-dirtycount");
+  if (count) {
+    count.textContent =
+      state.changes > 1 ? `${state.changes} unsaved changes`
+      : state.changes === 1 ? "1 unsaved change"
+      : d ? "unsaved changes"
+      : "";
+  }
+}
+
+// One structural change (move, add, remove): counted once, unlike keystrokes.
+function markChange() {
+  state.changes += 1;
+  setDirty(true);
 }
 
 function confirmDiscard(): boolean {
@@ -332,6 +352,7 @@ function renderShell(root: HTMLElement) {
     <main class="adm-main" id="adm-main"></main>
     <footer class="adm-savebar">
       <span class="adm-dirty" title="unsaved changes"></span>
+      <span class="adm-dirtycount" id="adm-dirtycount" aria-live="polite"></span>
       <span class="adm-savehint">Saving commits <code>site.json</code> to the <strong>${state.env === "dev" ? "dev" : "main"}</strong> branch — that environment rebuilds automatically.</span>
       <span class="adm-savebar-spacer"></span>
       <button type="button" class="adm-btn adm-btn-solid" data-action="save">Save to ${state.env === "dev" ? "dev" : "production"}</button>
@@ -389,7 +410,15 @@ function onShellClick(e: Event) {
 
 function onShellInput(e: Event) {
   const t = e.target as HTMLElement;
-  if (t.closest("#adm-main") || t.closest(".adm-savebar")) setDirty(true);
+  if (t.closest(".adm-savebar")) { setDirty(true); return; }
+  if (t.closest("#adm-main")) {
+    // A form counts as one change, not one per keystroke.
+    if (state.open >= 0 && !state.touched.has(state.open)) {
+      state.touched.add(state.open);
+      state.changes += 1;
+    }
+    setDirty(true);
+  }
 }
 
 // ---------- sections ----------
@@ -412,10 +441,13 @@ function renderSection(root: HTMLElement) {
       <h2 class="adm-h2">${SECTION_LABEL[state.section]}</h2>
       <button type="button" class="adm-btn adm-btn-solid" data-action="add">+ Add ${SECTION_LABEL[state.section].replace(/s$/, "")}</button>
     </div>
-    <p class="adm-legend">Drag the dots to reorder &nbsp;·&nbsp; focus the dots and use ↑ ↓ &nbsp;·&nbsp; ✕ remove &nbsp;·&nbsp; click a row to edit it</p>
+    <p class="adm-legend">Drag a row by its dots — or focus the dots and use ↑ ↓ — to reorder. The red line shows where the row lands. Click a title to edit it. ✕ asks before removing. Nothing goes live until you save.</p>
     <ul class="adm-list">
       ${list.map((item, i) => {
         const label = item.title?.en || item.name?.en || item.slug;
+        const thumb = item.image
+          ? `<img src="${BASE}${item.image}" alt="" loading="lazy" />`
+          : `<span class="adm-thumb-empty">KT</span>`;
         return `
         <li class="adm-row" data-index="${i}">
           <button
@@ -425,11 +457,13 @@ function renderSection(root: HTMLElement) {
             aria-label="Reorder ${esc(label)} — drag, or focus and press Arrow Up or Arrow Down"
             title="Drag to reorder — or focus and use the arrow keys"
           ><svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor" aria-hidden="true"><circle cx="2.6" cy="3" r="1.5"/><circle cx="7.4" cy="3" r="1.5"/><circle cx="2.6" cy="8" r="1.5"/><circle cx="7.4" cy="8" r="1.5"/><circle cx="2.6" cy="13" r="1.5"/><circle cx="7.4" cy="13" r="1.5"/></svg></button>
+          <span class="adm-pos" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+          <span class="adm-thumb" aria-hidden="true">${thumb}</span>
           <button type="button" class="adm-row-title" data-action="edit" data-index="${i}">
-            ${esc(label)}
+            <span class="adm-row-label">${esc(label)}</span>
             <span class="adm-row-slug">${esc(item.slug)}</span>
+            ${showPhotoBadge && !item.image ? `<span class="adm-badge" title="No photo yet — the site shows the seal placeholder until one is uploaded">no photo</span>` : ""}
           </button>
-          ${showPhotoBadge && !item.image ? `<span class="adm-badge" title="No photo yet — the site shows the seal placeholder until one is uploaded">no photo</span>` : ""}
           <span class="adm-row-tools">
             <button type="button" class="adm-iconbtn" data-action="move-up" data-index="${i}" ${i === 0 ? "disabled" : ""} aria-label="Move ${esc(label)} up" title="Move up">↑</button>
             <button type="button" class="adm-iconbtn" data-action="move-down" data-index="${i}" ${i === list.length - 1 ? "disabled" : ""} aria-label="Move ${esc(label)} down" title="Move down">↓</button>
@@ -588,6 +622,7 @@ async function addItem() {
   readFormIfNeeded(section);
   (state.site as SiteJson)[section].push(TEMPLATES[section]());
   state.open = (state.site as SiteJson)[section].length - 1;
+  markChange();
   renderSection(document.getElementById("kt-admin") as HTMLElement);
   const form = document.querySelector(".adm-form");
   form?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -605,6 +640,7 @@ async function removeItem(index: number) {
   readFormIfNeeded(section);
   (state.site as SiteJson)[section].splice(index, 1);
   state.open = -1;
+  markChange();
   renderSection(document.getElementById("kt-admin") as HTMLElement);
   renderNavCounts();
   toast(`Removed "${label}" — save to commit.`);
@@ -650,7 +686,7 @@ function commitMove(from: number, to: number, opts: { silent?: boolean } = {}): 
   (state.site as SiteJson)[section] = arrayMove(list, from, target);
   if (state.open === from) state.open = target;
   else if (state.open === target) state.open = from;
-  setDirty(true);
+  markChange();
   renderSection(document.getElementById("kt-admin") as HTMLElement);
   const label = itemLabel((state.site as SiteJson)[section][target] as { slug?: string }, target);
   const msg = `Moved "${label}" to position ${target + 1} of ${list.length}.`;
@@ -677,6 +713,8 @@ interface DragState {
   row: HTMLElement;
   rows: HTMLElement[];
   heights: number[];
+  offsets: number[]; // live shuffle offset per row, for slot-line math
+  slot: HTMLElement; // the red insertion line that follows the pointer
   pointerId: number;
   moved: boolean;
 }
@@ -703,8 +741,14 @@ function onReorderPointerDown(e: Event) {
   const idx = Number(grip.getAttribute("data-grip"));
   const row = rows[idx];
   if (!row) return;
+  const list = main.querySelector(".adm-list");
+  if (!list) return;
   e.preventDefault();
   grip.setPointerCapture(e.pointerId);
+  const slot = document.createElement("li");
+  slot.className = "adm-slot";
+  slot.setAttribute("aria-hidden", "true");
+  list.appendChild(slot);
   drag = {
     idx,
     to: idx,
@@ -712,6 +756,8 @@ function onReorderPointerDown(e: Event) {
     row,
     rows,
     heights: rows.map((r) => r.offsetHeight),
+    offsets: rows.map(() => 0),
+    slot,
     pointerId: e.pointerId,
     moved: false,
   };
@@ -742,15 +788,27 @@ function onReorderPointerMove(e: Event) {
     let off = 0;
     if (i > drag.idx && i <= to) off = -h;
     else if (i < drag.idx && i >= to) off = h;
+    drag.offsets[i] = off;
     r.style.transition = ease;
     r.style.transform = off ? `translateY(${off}px)` : "";
   });
+  // The red line snaps to the boundary the row will land on.
+  const centers = drag.rows
+    .map((r, i) => ({ i, c: r.offsetTop + drag.offsets[i] + drag.heights[i] / 2 }))
+    .filter((o) => o.i !== drag.idx);
+  const top =
+    to === 0 ? 0
+    : to >= centers.length ? list.offsetHeight
+    : (centers[to - 1].c + centers[to].c) / 2;
+  drag.slot.style.top = `${Math.round(top)}px`;
+  drag.slot.classList.add("on");
 }
 
 function onReorderPointerUp(e: Event) {
   if (!drag || e.pointerId !== drag.pointerId) return;
-  const { idx, to, moved, row, rows } = drag;
+  const { idx, to, moved, row, rows, slot } = drag;
   drag = null;
+  slot.remove();
   row.classList.remove("adm-dragging");
   row.style.transform = "";
   clearDragTransforms(rows);
