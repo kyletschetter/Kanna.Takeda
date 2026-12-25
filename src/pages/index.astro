@@ -164,7 +164,7 @@ const latest = WORK.slice(0, 3);
       <div class="grid-3" style="margin-top:24px">
         {NOTES.slice(0, 3).map((n) => (
           <a class="note-card" href={url(lang, `/notes/${n.slug}`)}>
-            <div class={`note-card-media tint-${n.tint}`}></div>
+            <div class={`note-card-media tint-${n.tint}`}><Placeholder /></div>
             <div class="note-card-body">
               <span class="micro mute">
                 {pick(n.category, lang)} · {n.date}

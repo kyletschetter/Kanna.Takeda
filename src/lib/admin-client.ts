@@ -189,6 +189,31 @@ const OAUTH_ERRORS: Record<string, string> = {
   "oauth-allowlist": "That GitHub account is not on the admin allowlist.",
 };
 
+// Turns a raw API/GitHub error into something a human can act on. The technical
+// string is kept for the boot error's details drawer and short toasts.
+function friendlyError(raw: unknown): { msg: string; detail: string } {
+  const s = String(raw ?? "");
+  const detail = s.length > 300 ? s.slice(0, 300) + "…" : s;
+  if (/-> 401|bad credentials/i.test(s))
+    return {
+      msg: "GitHub turned the token away — GITHUB_TOKEN is missing or expired. Set a fresh fine-grained token (Contents read/write) in Cloudflare Pages, then redeploy so the new secret takes effect.",
+      detail: s,
+    };
+  if (/-> 403/i.test(s))
+    return { msg: "GitHub rejected the token's permissions — it needs Contents read/write on this repo.", detail: s };
+  if (/-> 404/i.test(s))
+    return { msg: "GitHub path not found — check the repo name and that the branch exists.", detail: s };
+  if (/-> 422/i.test(s))
+    return {
+      msg: "GitHub rejected the commit — usually a stale file sha. Switch environment and back, then try again.",
+      detail: s,
+    };
+  if (/^HTTP \d+$/i.test(s.trim()))
+    return { msg: `The admin API answered ${s.trim()} — a Functions error on our side.`, detail: s };
+  if (!s) return { msg: "Something went wrong.", detail: "" };
+  return { msg: s.split("\n")[0].slice(0, 180), detail: s };
+}
+
 function renderLogin(root: HTMLElement, session: Session) {
   const err = new URLSearchParams(location.search).get("err");
   const canPassword = session.passwordConfigured;
@@ -244,7 +269,12 @@ async function bootApp(root: HTMLElement) {
   try {
     await Promise.all([loadContent(), loadImages()]);
   } catch (e) {
-    root.innerHTML = `<p class="adm-boot-error">${esc(String(e))}</p>`;
+    const { msg, detail } = friendlyError(e);
+    root.innerHTML =
+      `<p class="adm-boot-error">${esc(msg)}</p>` +
+      (detail && detail !== msg
+        ? `<details class="adm-boot-detail"><summary>Technical details</summary><code>${esc(detail)}</code></details>`
+        : "");
     return;
   }
   renderShell(root);
@@ -274,9 +304,13 @@ function renderShell(root: HTMLElement) {
         <button type="button" data-env="dev" class="${state.env === "dev" ? "on" : ""}">Dev</button>
         <button type="button" data-env="prod" class="${state.env === "prod" ? "on" : ""}">Prod</button>
       </div>
+      <span class="kt-tip kt-tip-b" tabindex="0" data-tip="Dev is the working copy — saves commit to the dev branch and the preview rebuilds. Prod is the live site — saves commit to main and production rebuilds." aria-label="Dev is the working copy — saves commit to the dev branch and the preview rebuilds. Prod is the live site — saves commit to main and production rebuilds.">i</span>
       <div class="adm-top-right">
         ${siteUrl ? `<a class="adm-link" href="${esc(siteUrl)}" target="_blank" rel="noopener">View site ↗</a>` : ""}
-        ${state.env === "dev" ? `<button type="button" class="adm-btn adm-btn-seal" data-action="promote">Promote to production</button>` : ""}
+        ${state.env === "dev"
+          ? `<button type="button" class="adm-btn adm-btn-seal" data-action="promote">Promote to production</button>
+        <span class="kt-tip kt-tip-b" tabindex="0" data-tip="Copies site.json and any new inbox images from dev to main. Production rebuilds from there." aria-label="Copies site.json and any new inbox images from dev to main. Production rebuilds from there.">i</span>`
+          : ""}
         <span class="adm-user">${esc(s.user || "")}</span>
         <button type="button" class="adm-link" data-action="logout">Sign out</button>
       </div>
@@ -598,7 +632,7 @@ async function save() {
       setDirty(false);
       toast(`Saved to ${state.env === "dev" ? "dev" : "production"} — rebuilding now.`);
     } else {
-      toast(`Save failed: ${data.error || "unknown error"}`);
+      toast(`Save failed: ${friendlyError(data.error).msg}`);
     }
   } catch {
     toast("Save failed — network error.");
@@ -615,7 +649,7 @@ async function promote() {
     if (ok) {
       toast(`Promoted to production${data.images?.length ? ` (+${data.images.length} image${data.images.length > 1 ? "s" : ""})` : ""}. Production is rebuilding.`);
     } else {
-      toast(`Promote failed: ${data.error || "unknown error"}`);
+      toast(`Promote failed: ${friendlyError(data.error).msg}`);
     }
   } catch {
     toast("Promote failed — network error.");
@@ -691,7 +725,7 @@ document.addEventListener("change", async (e) => {
       state.images.inbox = [...state.images.inbox, data.path?.split("/").pop() || file.name];
       toast(`Uploaded to raw/inbox. After the build it will be at ${data.outputs?.[0] || "images/works/…"}.`);
     } else {
-      toast(`Upload failed: ${data.error || "unknown error"}`);
+      toast(`Upload failed: ${friendlyError(data.error).msg}`);
     }
   } catch {
     toast("Upload failed — network error.");

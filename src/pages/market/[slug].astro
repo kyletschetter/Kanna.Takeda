@@ -30,6 +30,8 @@ const L =
         size: "サイズ",
         buy: "ストアで買う",
         added: "バッグに追加しました",
+        addTip: "バッグに追加します。ストア接続前はメールで注文 — 支払いと発送はカんなが確認します。",
+        detailTip: "別の角度からの2枚目。次の写真撮影までプレースホルダーです。",
       }
     : {
         home: "Home",
@@ -44,6 +46,9 @@ const L =
         size: "Size",
         buy: "Buy in the store",
         added: "Added to your bag",
+        addTip:
+          "Adds this to your bag. Until the store is connected, checkout hands off to email — Kanna confirms payment and shipping.",
+        detailTip: "A second frame from another angle — a placeholder until the next photo session.",
       };
 
 // Buy button appears only once the backend has a product id; until then the bag
@@ -86,6 +91,7 @@ const buyHref =
           >
             <Placeholder />
           </div>
+          <span class="kt-tip kt-tip-start" tabindex="0" data-tip={L.detailTip} aria-label={L.detailTip}>i</span>
         </div>
         <div>
           <h1 class="h2">{pick(product.name, lang)}</h1>
@@ -108,6 +114,7 @@ const buyHref =
             <button class="btn btn-solid" type="button" id="add-btn" data-slug={product.slug} data-toast={L.added}>
               {L.add}
             </button>
+            <span class="kt-tip" tabindex="0" data-tip={L.addTip} aria-label={L.addTip}>i</span>
             <a class="btn btn-outline" href={url(lang, "/work")}>{L.studio}</a>
             {buyHref && <a class="btn btn-solid" href={buyHref}>{L.buy}</a>}
           </div>

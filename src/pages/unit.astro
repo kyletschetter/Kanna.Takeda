@@ -27,6 +27,7 @@ const L =
         unitLine: "Kanna と友人によるデザインユニット。ポスターとジンを出している。",
         unitLink: "ユニットのインスタ",
         press: "プレスキットを請求",
+        portraitTip: "プレースホルダーの肖像 — 次の写真撮影で実写に差し替えます。",
       }
     : {
         home: "Home",
@@ -47,6 +48,7 @@ const L =
         unitLine: "A design unit Kanna runs with friends. Posters and zines.",
         unitLink: "The unit on Instagram",
         press: "Request the press kit",
+        portraitTip: "A placeholder portrait — a real photo is coming with the next session.",
       };
 ---
 
@@ -63,6 +65,7 @@ const L =
         >
           <Placeholder />
         </div>
+        <span class="kt-tip kt-tip-start" tabindex="0" data-tip={L.portraitTip} aria-label={L.portraitTip}>i</span>
         <div>
           <h1 class="display" style="font-size:3rem">{L.head}</h1>
           {L.bio.map((p) => (

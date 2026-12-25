@@ -24,6 +24,8 @@ const L = isJa
       studioNotes: "スタジオノート",
       bag: "バッグ",
       home: "ホーム",
+      bagTip: "バッグに入れた作品たち。ストア接続前は、注文はメールで承ります。",
+      langTip: "このページをもう一方の言語で読みます。",
       footer: {
         studioHead: "スタジオ",
         shopHead: "ショップ",
@@ -59,6 +61,8 @@ const L = isJa
       studioNotes: "Studio notes",
       bag: "Bag",
       home: "Home",
+      bagTip: "Everything you've added so far. Orders go by email until the store is connected.",
+      langTip: "Read this page in the other language.",
       footer: {
         studioHead: "Studio",
         shopHead: "Shop",
@@ -137,9 +141,11 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
           <span aria-hidden="true">|</span>
           <a href={jaHref} aria-current={isJa ? "true" : undefined}>JP</a>
         </span>
+        <span class="kt-tip kt-tip-b kt-tip-end" tabindex="0" data-tip={L.langTip} aria-label={L.langTip}>i</span>
         <a class="bag-link micro" href={link("/bag")}>
           {L.bag} <span class="bag-count" id="bag-count">0</span>
         </a>
+        <span class="kt-tip kt-tip-b kt-tip-end" tabindex="0" data-tip={L.bagTip} aria-label={L.bagTip}>i</span>
       </div>
     </header>
 
@@ -204,28 +210,65 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
         const lede = document.querySelector("main .lede");
         if (lede && !reduce) lede.classList.add("rise-in");
         if (!reduce) {
-          const targets = document.querySelectorAll(
-            ".section, .work-card, .product-card, .note-card, .chapter-card"
-          );
-          const io = new IntersectionObserver(
-            (entries) => {
-              for (const e of entries) {
-                if (e.isIntersecting) {
-                  e.target.classList.add("in");
-                  io.unobserve(e.target);
-                }
-              }
-            },
-            { rootMargin: "0px 0px -6% 0px" }
-          );
+          // Scroll reveals + photo settles run on one rAF-throttled geometry
+          // check instead of IntersectionObserver: IO can miss elements during
+          // fast or programmatic scrolling and they stay hidden forever, while
+          // this re-checks every queued element on every scroll frame. Hidden
+          // states are added by script only, so JS-off keeps everything visible.
           const perParent = new Map();
-          for (const el of targets) {
+          const pending: Element[] = [];
+          for (const el of document.querySelectorAll(
+            ".section, .work-card, .product-card, .note-card, .chapter-card"
+          )) {
             const n = perParent.get(el.parentElement) || 0;
             perParent.set(el.parentElement, n + 1);
             el.style.setProperty("--rv-d", `${Math.min(n, 5) * 70}ms`);
             el.classList.add("reveal");
-            io.observe(el);
+            pending.push(el);
           }
+          // Photos that were not painted yet at boot settle in as they enter.
+          // Eager images already complete skip the class entirely (no double
+          // animation over the hero's boot rise).
+          for (const img of document.querySelectorAll("main img")) {
+            if (img.complete && img.naturalWidth > 0 && img.loading !== "lazy") continue;
+            img.classList.add("kt-img");
+            pending.push(img);
+          }
+          let ticking = false;
+          const check = () => {
+            ticking = false;
+            const edge = window.innerHeight * 0.94; // the old rootMargin of -6%
+            for (let i = pending.length - 1; i >= 0; i--) {
+              const el = pending[i];
+              const r = el.getBoundingClientRect();
+              if (r.top < edge && r.bottom > 0) {
+                el.classList.add("in");
+                pending.splice(i, 1);
+              }
+            }
+          };
+          const queue = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(check);
+            // rAF stalls in occluded or backgrounded windows (the compositor
+            // stops producing frames); a plain timer guarantees the check still
+            // runs. check() is idempotent and cheap, so a double run is harmless.
+            setTimeout(check, 150);
+          };
+          window.addEventListener("scroll", queue, { passive: true });
+          window.addEventListener("resize", queue, { passive: true });
+          window.addEventListener("load", queue);
+          check();
+          // Poll net: while anything is still pending, re-check periodically.
+          // Timers fire even in occluded/background windows where frames and
+          // scroll events starve, so nothing can hide forever. Self-clears when
+          // the last element reveals.
+          const poll = window.setInterval(() => {
+            check();
+            if (pending.length === 0) window.clearInterval(poll);
+          }, 400);
+          setTimeout(queue, 1500);
         }
         window.ktToast = (message, actionLabel, action) => {
           document.querySelectorAll(".kt-toast").forEach((t) => t.remove());
