@@ -9,6 +9,16 @@ panel at `/admin` edits it through the GitHub API, and the build irons raw photo
 into uniform site images. Commerce hands off to **Payhip** (free plan) once the store
 exists; until then checkout hands off by email.
 
+## Framework
+
+**Astro 7** (committed), Node ≥ 22.23.4. A content-first static site: 71 routes built
+at build time, no app server. The admin API is Cloudflare Pages Functions (`functions/`),
+not a backend of its own; content is `src/content/site.json` behind a typed loader;
+images run through the flat-iron prebuild (sharp). i18n is the explicit `/jp/*` wrapper
+pattern. React/Next was weighed and set aside — nothing here needs an app server or a
+client-data layer; the site is documents plus one admin API. Package `kanna-takeda`,
+MIT, versioned from here.
+
 ## Repo layout
 
 ```
@@ -29,10 +39,10 @@ reference/        research assets: 14 template screens, 8 sampled Instagram post
 
 ```
 npm run dev                       # dev server on :4321
-npm run build                     # prebuild flat-irons raw/, then Astro build (61 pages)
-node tools/admin-tests.mjs        # 49 isolated tests, no network
-node tools/admin-smoke.mjs        # live integration vs GitHub (needs GH_TOKEN)
-npx wrangler pages dev dist       # local host + admin functions on :8799
+npm run build                     # prebuild flat-irons raw/, then Astro build (71 pages)
+npm test                          # 55 isolated admin tests, no network
+npm run smoke                     # live integration vs GitHub (needs GH_TOKEN)
+npm run bench                     # wrangler pages dev dist on :8788 — host + admin functions
 ```
 
 ## Deploy
@@ -48,6 +58,7 @@ npx wrangler pages dev dist       # local host + admin functions on :8799
 |---|---|
 | [PLAN.md](PLAN.md) | The site's spec: voice, tokens, IA, page map, budget, open items |
 | [AGENTS.md](AGENTS.md) | Working agreements, current state, watch items |
+| [HANDOVER.md](HANDOVER.md) | Cold-start handoff: state, rules, open items |
 | [ADMIN.md](ADMIN.md) | The admin panel: auth, secrets, API surface, image flow |
 | [COMMERCE.md](COMMERCE.md) | Payhip free-road decision, shipping rules, checkout handoff |
 | [IMAGE.md](IMAGE.md) | The flat-iron pipeline: how photos become uniform site images |
