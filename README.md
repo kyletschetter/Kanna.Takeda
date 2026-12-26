@@ -23,13 +23,14 @@ MIT, versioned from here.
 
 ```
 src/pages/        EN routes; /jp/* are thin wrappers over the same components
-src/layouts/      Base.astro — chrome (utility bar, nav, footer), motion runtime
+src/layouts/      Base.astro — chrome (utility bar, nav, footer)
+src/scripts/      chrome.ts — the motion runtime (reveals, toast, view transitions)
 src/components/   Cards, marquee, breadcrumbs, accordion, placeholder, etc.
 src/content/      site.json (the content) + data.ts (typed loader, shipping, tiers)
-src/lib/          lang.ts (locale links, toggle targets), admin-client.ts
+src/lib/          lang.ts (locale links, toggle targets), admin/ — admin panel modules
 src/styles/       tokens.css (design tokens) + base.css (site) + admin.css
 functions/        Cloudflare Pages Functions — the /admin API (see ADMIN.md)
-tools/            flat-iron.mjs (image pipeline), tests, lighthouse parser
+tools/            flat-iron.mjs (image pipeline), studio/ (local image studio), tests, lighthouse parser
 public/           images, favicon, _headers (security headers)
 raw/              photo intake; prebuild flat-irons it into public/images/works
 reference/        research assets: 14 template screens, 8 sampled Instagram posts
@@ -62,6 +63,7 @@ npm run bench                     # wrangler pages dev dist on :8788 — host + 
 | [ADMIN.md](ADMIN.md) | The admin panel: auth, secrets, API surface, image flow |
 | [COMMERCE.md](COMMERCE.md) | Payhip free-road decision, shipping rules, checkout handoff |
 | [IMAGE.md](IMAGE.md) | The flat-iron pipeline: how photos become uniform site images |
+| [IMAGE-STUDIO.md](IMAGE-STUDIO.md) | The local image studio: three modes, endpoints, how to run |
 | [SECURITY.md](SECURITY.md) | Threat model, controls, accepted risks, production checklist |
 
 ## Working agreements

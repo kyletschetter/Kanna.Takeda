@@ -96,12 +96,13 @@ async function run(file) {
       }).png().toBuffer()
     );
     const outBase = path.join(OUT, `${slug}-${width}`);
+    const fittedMeta = await sharp(fitted).metadata();
     await canvas
       .composite([
         {
           input: fitted,
-          left: Math.round((width - (await sharp(fitted).metadata()).width) / 2),
-          top: Math.round((height - (await sharp(fitted).metadata()).height) / 2),
+          left: Math.round((width - fittedMeta.width) / 2),
+          top: Math.round((height - fittedMeta.height) / 2),
         },
       ])
       .jpeg({ quality: 88 })
