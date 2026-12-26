@@ -6,6 +6,18 @@
       "name": "Development server",
       "request": "launch",
       "type": "node-terminal"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "admin tests (tools/admin-tests.mjs)",
+      "program": "${workspaceFolder}/tools/admin-tests.mjs"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "admin smoke (live, needs GH_TOKEN)",
+      "program": "${workspaceFolder}/tools/admin-smoke.mjs"
     }
   ]
 }
