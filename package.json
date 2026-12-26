@@ -1,7 +1,22 @@
 {
-  "name": "faithful-galaxy",
+  "name": "kanna-takeda",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "description": "Kanna Takeda — personal website: portfolio, goods shop, and commissions in EN + JP. Static Astro site; the /admin API is Cloudflare Pages Functions; content lives in src/content/site.json.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kyletschetter/Kanna.Takeda.git"
+  },
+  "keywords": [
+    "astro",
+    "portfolio",
+    "goods-shop",
+    "cloudflare-pages",
+    "typescript",
+    "i18n",
+    "design"
+  ],
   "engines": {
     "node": ">=22.23.4"
   },
@@ -11,6 +26,9 @@
     "prebuild": "node tools/flat-iron.mjs --in raw --out public/images/works --field #FAF6EF --ratio 4:5 --widths 800,1600",
     "iron": "node tools/flat-iron.mjs",
     "preview": "astro preview",
+    "test": "node tools/admin-tests.mjs",
+    "smoke": "node tools/admin-smoke.mjs",
+    "bench": "npx wrangler pages dev dist --port 8788 --ip 127.0.0.1",
     "astro": "astro"
   },
   "dependencies": {
