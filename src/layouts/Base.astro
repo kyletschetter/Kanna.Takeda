@@ -6,12 +6,21 @@ import { url, toggleTargets } from "../lib/lang";
 
 const props = Astro.props;
 const isJa = props.lang === "ja";
-const title = props.title ?? (isJa ? "Kanna Takeda" : "Kanna Takeda");
+const title = props.title ?? "Kanna Takeda";
 const description =
   props.description ??
   (isJa
     ? "Kanna Takeda — 東京のグラフィックデザイナー、イラストレーター。"
     : "Kanna Takeda — graphic designer and illustrator, Tokyo.");
+
+// Marquee items are language pairs; both dictionaries share the one list.
+const MARQUEE = [
+  { en: "Commissions open for spring 2027", ja: "2027年春のコミッション受付中" },
+  { en: "Ships from Tokyo, worldwide", ja: "東京から発送・国際配送" },
+  { en: "Every order packed by hand", ja: "一つずつ手作業で梱包" },
+  { en: "Drawn, not generated", ja: "生成ではなく、手描き" },
+  { en: "Unit: umi_to_syrup", ja: "ユニット：umi_to_syrup" },
+];
 
 const L = isJa
   ? {
@@ -45,13 +54,7 @@ const L = isJa
         terms: "利用規約",
         credit: "© 2026 Kanna Takeda · ユニット：umi_to_syrup（うみとシロップ）· 東京",
       },
-      marquee: [
-        { en: "Commissions open for spring 2027", ja: "2027年春のコミッション受付中" },
-        { en: "Ships from Tokyo, worldwide", ja: "東京から発送・国際配送" },
-        { en: "Every order packed by hand", ja: "一つずつ手作業で梱包" },
-        { en: "Drawn, not generated", ja: "生成ではなく、手描き" },
-        { en: "Unit: umi_to_syrup", ja: "ユニット：umi_to_syrup" },
-      ],
+      marquee: MARQUEE,
     }
   : {
       work: "Work",
@@ -84,13 +87,7 @@ const L = isJa
         terms: "Terms",
         credit: "© 2026 Kanna Takeda · Unit: umi_to_syrup (umi to syrup) · Tokyo, Japan",
       },
-      marquee: [
-        { en: "Commissions open for spring 2027", ja: "2027年春のコミッション受付中" },
-        { en: "Ships from Tokyo, worldwide", ja: "東京から発送・国際配送" },
-        { en: "Every order packed by hand", ja: "一つずつ手作業で梱包" },
-        { en: "Drawn, not generated", ja: "生成ではなく、手描き" },
-        { en: "Unit: umi_to_syrup", ja: "ユニット：umi_to_syrup" },
-      ],
+      marquee: MARQUEE,
     };
 
 const prefix = isJa ? "/jp" : "";
@@ -181,7 +178,7 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
       <div class="container">
         <div class="footer-cols">
           <div>
-            <p class="micro" style="margin-bottom:8px" data-en="Studio" data-ja="スタジオ">{L.footer.studioHead}</p>
+            <p class="micro" data-en="Studio" data-ja="スタジオ">{L.footer.studioHead}</p>
             <ul>
               <li><a href={link("/unit")} data-href-en={url("en", "/unit")} data-href-ja={url("ja", "/unit")} data-en="Unit" data-ja="ユニット">{L.footer.unit}</a></li>
               <li><a href={link("/unit")} data-href-en={url("en", "/unit")} data-href-ja={url("ja", "/unit")} data-en="About" data-ja="概要">{L.footer.about}</a></li>
@@ -189,7 +186,7 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
             </ul>
           </div>
           <div>
-            <p class="micro" style="margin-bottom:8px" data-en="Shop" data-ja="ショップ">{L.footer.shopHead}</p>
+            <p class="micro" data-en="Shop" data-ja="ショップ">{L.footer.shopHead}</p>
             <ul>
               <li><a href={link("/market")} data-href-en={url("en", "/market")} data-href-ja={url("ja", "/market")} data-en="Market" data-ja="マーケット">{L.footer.market}</a></li>
               <li><a href={link("/market")} data-href-en={url("en", "/market")} data-href-ja={url("ja", "/market")} data-en="Shipping" data-ja="発送について">{L.footer.shipping}</a></li>
@@ -197,7 +194,7 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
             </ul>
           </div>
           <div>
-            <p class="micro" style="margin-bottom:8px" data-en="Help" data-ja="ヘルプ">{L.footer.helpHead}</p>
+            <p class="micro" data-en="Help" data-ja="ヘルプ">{L.footer.helpHead}</p>
             <ul>
               <li><a href={link("/commission")} data-href-en={url("en", "/commission")} data-href-ja={url("ja", "/commission")} data-en="Commission" data-ja="コミッション">{L.footer.commission}</a></li>
               <li><a href={link("/contact")} data-href-en={url("en", "/contact")} data-href-ja={url("ja", "/contact")} data-en="Contact" data-ja="お問い合わせ">{L.footer.contact}</a></li>
@@ -205,7 +202,7 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
             </ul>
           </div>
           <div>
-            <p class="micro" style="margin-bottom:8px" data-en="Legal" data-ja="リーガル">{L.footer.legalHead}</p>
+            <p class="micro" data-en="Legal" data-ja="リーガル">{L.footer.legalHead}</p>
             <ul>
               <li><a href={link("/privacy")} data-href-en={url("en", "/privacy")} data-href-ja={url("ja", "/privacy")} data-en="Privacy" data-ja="プライバシー">{L.footer.privacy}</a></li>
               <li><a href={link("/privacy")} data-href-en={url("en", "/privacy")} data-href-ja={url("ja", "/privacy")} data-en="Terms" data-ja="利用規約">{L.footer.terms}</a></li>
@@ -215,7 +212,7 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
         <div class="footer-bottom">
           <div>
             <p class="footer-wordmark">Kanna Takeda</p>
-            <p class="micro mute" style="margin-top:8px" data-en="© 2026 Kanna Takeda · Unit: umi_to_syrup (umi to syrup) · Tokyo, Japan" data-ja="© 2026 Kanna Takeda · ユニット：umi_to_syrup（うみとシロップ）· 東京">
+            <p class="micro mute footer-credit" data-en="© 2026 Kanna Takeda · Unit: umi_to_syrup (umi to syrup) · Tokyo, Japan" data-ja="© 2026 Kanna Takeda · ユニット：umi_to_syrup（うみとシロップ）· 東京">
               {L.footer.credit}
             </p>
           </div>
@@ -225,132 +222,8 @@ const { en: enHref, ja: jaHref } = toggleTargets(Astro.url.pathname, base);
     </footer>
 
     <script>
-      // Motion layer: orchestrated boot, scroll reveals, toast, badge pulse.
-      // JS-off keeps everything visible: hidden states are added by script.
-      (function () {
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const heading = document.querySelector("main .display");
-        if (heading && !reduce) heading.classList.add("wipe-in");
-        const lede = document.querySelector("main .lede");
-        if (lede && !reduce) lede.classList.add("rise-in");
-        if (!reduce) {
-          // Scroll reveals + photo settles run on one rAF-throttled geometry
-          // check instead of IntersectionObserver: IO can miss elements during
-          // fast or programmatic scrolling and they stay hidden forever, while
-          // this re-checks every queued element on every scroll frame. Hidden
-          // states are added by script only, so JS-off keeps everything visible.
-          const perParent = new Map();
-          const pending: Element[] = [];
-          for (const el of document.querySelectorAll(
-            ".section, .work-card, .product-card, .note-card, .chapter-card"
-          )) {
-            const n = perParent.get(el.parentElement) || 0;
-            perParent.set(el.parentElement, n + 1);
-            el.style.setProperty("--rv-d", `${Math.min(n, 5) * 70}ms`);
-            el.classList.add("reveal");
-            pending.push(el);
-          }
-          // Photos that were not painted yet at boot settle in as they enter.
-          // Eager images already complete skip the class entirely (no double
-          // animation over the hero's boot rise).
-          for (const img of document.querySelectorAll("main img")) {
-            if (img.complete && img.naturalWidth > 0 && img.loading !== "lazy") continue;
-            img.classList.add("kt-img");
-            pending.push(img);
-          }
-          let ticking = false;
-          const check = () => {
-            ticking = false;
-            const edge = window.innerHeight * 0.94; // the old rootMargin of -6%
-            for (let i = pending.length - 1; i >= 0; i--) {
-              const el = pending[i];
-              const r = el.getBoundingClientRect();
-              if (r.top < edge && r.bottom > 0) {
-                el.classList.add("in");
-                pending.splice(i, 1);
-              }
-            }
-          };
-          const queue = () => {
-            if (ticking) return;
-            ticking = true;
-            requestAnimationFrame(check);
-            // rAF stalls in occluded or backgrounded windows (the compositor
-            // stops producing frames); a plain timer guarantees the check still
-            // runs. check() is idempotent and cheap, so a double run is harmless.
-            setTimeout(check, 150);
-          };
-          window.addEventListener("scroll", queue, { passive: true });
-          window.addEventListener("resize", queue, { passive: true });
-          window.addEventListener("load", queue);
-          check();
-          // Poll net: while anything is still pending, re-check periodically.
-          // Timers fire even in occluded/background windows where frames and
-          // scroll events starve, so nothing can hide forever. Self-clears when
-          // the last element reveals.
-          const poll = window.setInterval(() => {
-            check();
-            if (pending.length === 0) window.clearInterval(poll);
-          }, 400);
-          setTimeout(queue, 1500);
-        }
-        window.ktToast = (message, actionLabel, action) => {
-          document.querySelectorAll(".kt-toast").forEach((t) => t.remove());
-          const el = document.createElement("div");
-          el.className = "kt-toast";
-          el.setAttribute("role", "status");
-          el.appendChild(document.createTextNode(message));
-          if (actionLabel && action) {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.textContent = actionLabel;
-            b.addEventListener("click", () => {
-              action();
-              el.remove();
-            });
-            el.appendChild(b);
-          }
-          document.body.appendChild(el);
-          setTimeout(() => el.remove(), 4200);
-        };
-        // Page-swap motion: internal same-origin links cross-fade through the
-        // View Transitions API when the browser has it. Reduced motion,
-        // modifier clicks, external links and same-page anchors fall through
-        // to a plain navigation.
-        if (typeof document.startViewTransition === "function" && !reduce) {
-          document.addEventListener("click", (e) => {
-            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-            const a = e.target.closest("a");
-            if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
-            const href = a.getAttribute("href");
-            if (!href || href.startsWith("#") || href.startsWith("mailto:")) return;
-            let u;
-            try {
-              u = new URL(href, location.href);
-            } catch {
-              return;
-            }
-            if (u.origin !== location.origin) return;
-            if (u.pathname === location.pathname && u.search === location.search) return;
-            e.preventDefault();
-            document.startViewTransition(() => {
-              location.href = u.href;
-            });
-          });
-        }
-        const count = document.getElementById("bag-count");
-        if (count && !reduce) {
-          let prev = count.textContent;
-          new MutationObserver(() => {
-            if (count.textContent !== prev) {
-              prev = count.textContent;
-              count.classList.remove("pulse");
-              void count.offsetWidth;
-              count.classList.add("pulse");
-            }
-          }).observe(count, { childList: true, characterData: true, subtree: true });
-        }
-      })();
+      import { initChrome } from "../scripts/chrome";
+      initChrome();
     </script>
     {/* The 404 page is one static file built with EN chrome. On a /jp/ path
         this flips the data-en/data-ja pairs, the hrefs and the tooltips to

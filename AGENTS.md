@@ -67,9 +67,11 @@ standing checks; `.vscode/` tasks point at the same scripts.
   ¥8,000 threshold; checkout is a mailto handoff while `storeUrl` is empty; buy buttons
   appear per-product once `commerceId` exists.
 - **Admin panel:** `/admin` (ADMIN.md) — password (Kanna) + GitHub OAuth (Kyle),
-  dev/prod branch toggle, promote, image upload into `raw/inbox/`.
+  dev/prod branch toggle, promote, image upload into `raw/inbox/`. Client lives in
+  `src/lib/admin/`, one module per concern; `admin-client.ts` is the entry.
 - **Image pipeline:** `tools/flat-iron.mjs` runs in `prebuild` over `raw/` →
-  `public/images/works/` (IMAGE.md).
+  `public/images/works/` (IMAGE.md). The local studio (`tools/studio/`,
+  IMAGE-STUDIO.md) covers one-off shots and ComfyUI experiments.
 - **Security:** guards, rate limits, validation, magic bytes, headers (SECURITY.md);
   55-test isolated suite in `tools/admin-tests.mjs`; CI + CodeQL + Dependabot.
 - **Motion:** seal press, paper lift, clip-wipe reveals, ink underlines, view-transition

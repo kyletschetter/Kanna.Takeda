@@ -1,4 +1,4 @@
-// Isolated test suite for the admin panel's server side (Pages Functions) and
+﻿// Isolated test suite for the admin panel's server side (Pages Functions) and
 // the language toggle. No network, no GitHub, no wrangler: GitHub is never
 // reached because every failing-path test stops before a commit, and the KV
 // rate limiter is exercised with a fake binding. Real WebCrypto, real
@@ -26,7 +26,7 @@ import { onRequestPost as loginPost } from "../functions/api/admin/login.js";
 import { onRequestPut as contentPut } from "../functions/api/admin/content.js";
 import { onRequestPost as imagePost } from "../functions/api/admin/image.js";
 import { toggleTargets } from "../src/lib/lang.ts";
-import { arrayMove } from "../src/lib/admin-client.ts";
+import { arrayMove } from "../src/lib/admin/reorder.ts";
 import { readFile } from "node:fs/promises";
 
 const SECRET = "test-secret-not-production";
@@ -41,7 +41,7 @@ async function t(name, fn) {
     console.log(`PASS  ${name}`);
   } catch (e) {
     fail++;
-    console.log(`FAIL  ${name}  — ${e.message}`);
+    console.log(`FAIL  ${name}  â€” ${e.message}`);
   }
 }
 function assert(cond, msg) {

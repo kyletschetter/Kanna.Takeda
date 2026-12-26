@@ -22,7 +22,12 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/launch.json
+!.vscode/tasks.json
 lh-*.json
 lh-stderr.txt
 .dev.vars
 .wrangler/
+
+# generated artifacts (regenerable, never committed)
+.tmp-flatiron/
+tools/studio/out/
