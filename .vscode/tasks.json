@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "dev: server (:4321)",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "build: flat-iron + astro",
+      "type": "npm",
+      "script": "build"
+    },
+    {
+      "label": "preview: dist (:4321)",
+      "type": "npm",
+      "script": "preview",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "images: flat-iron",
+      "type": "npm",
+      "script": "iron"
+    },
+    {
+      "label": "test: admin suite",
+      "type": "npm",
+      "script": "test",
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "test: admin smoke (live)",
+      "type": "npm",
+      "script": "smoke"
+    },
+    {
+      "label": "bench: wrangler (:8788)",
+      "type": "npm",
+      "script": "bench",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
