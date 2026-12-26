@@ -16,6 +16,13 @@ spec; this file is the working agreement and the current state.
   (subpath base; `src/lib/lang.ts` prefixes all internal links with `BASE_URL`, so the
   same code serves any host).
 
+## Framework (committed)
+
+Astro 7 on Node ≥ 22.23.4 — the committed framework, not an accident of the start.
+Rationale and stack notes live in README §Framework (single source of truth). Package
+identity: `kanna-takeda` v1.0.0, MIT. `npm test` (55) and `npm run bench` are the
+standing checks; `.vscode/` tasks point at the same scripts.
+
 ## Conventions
 
 - US English in all code, comments, and site copy. JA strings human-reviewed.
@@ -48,9 +55,9 @@ spec; this file is the working agreement and the current state.
   push to prod, repeat. No side-effect clicks, no secret changes on prod outside
   the ship moment.
 
-## What exists now (2026-12-24)
+## What exists now (2026-12-26)
 
-- **Pages:** 61 static routes — home, work index/series/details, market, product pages,
+- **Pages:** 71 static routes — home, work index/series/details, market, product pages,
   bag (client-side cart in localStorage), commission guide + FormSubmit form, unit,
   notes, contact, privacy, 404, styleguide — all in EN and JP.
 - **Content:** `src/content/site.json` is the single source of truth; `data.ts` is a
@@ -64,7 +71,7 @@ spec; this file is the working agreement and the current state.
 - **Image pipeline:** `tools/flat-iron.mjs` runs in `prebuild` over `raw/` →
   `public/images/works/` (IMAGE.md).
 - **Security:** guards, rate limits, validation, magic bytes, headers (SECURITY.md);
-  49-test isolated suite in `tools/admin-tests.mjs`; CI + CodeQL + Dependabot.
+  55-test isolated suite in `tools/admin-tests.mjs`; CI + CodeQL + Dependabot.
 - **Motion:** seal press, paper lift, clip-wipe reveals, ink underlines, view-transition
   page swaps, staggered reveals; reduced motion turns everything off.
 

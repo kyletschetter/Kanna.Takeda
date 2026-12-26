@@ -24,10 +24,14 @@ Chrome and wrangler; Kyle does the human-only clicks (logins, reviews, visual ca
 
 ## Current state (2026-12-26)
 
-- `main` = `dev` = `51f814d`. Recent merges: **#20** JP English-leak audit and fixes,
-  **#19** admin panel visual overhaul, **#18** dev-push-trap watch item,
-  **#17** dependency overrides (audit 9 → 0 via package.json overrides pinning
-  domutils/css-what/css-select; svgo never runs).
+- `main` carries the repo; after every server-side merge, refresh `dev` (`git fetch`
+  then `git push origin origin/main:dev --force-with-lease`). Recent merges: the
+  framework + tooling pass, **#21** HANDOVER.md, **#20** JP English-leak audit,
+  **#19** admin visual overhaul, **#18** dev-push-trap, **#17** dependency overrides
+  (audit 9 → 0 via package.json overrides pinning domutils/css-what/css-select).
+- **Framework (committed):** Astro 7 on Node ≥ 22.23.4 — static content site, admin API
+  as Cloudflare Pages Functions, flat-iron prebuild, `/jp/*` wrapper i18n. Rationale:
+  README §Framework. Package `kanna-takeda` v1.0.0, MIT.
 - **JP side is clean**: chrome and the static 404 carry `data-en`/`data-ja` pairs plus
   hrefs and tooltips; an end-of-body inline script flips them when the path is under
   `/jp/`. Marquee items are language pairs. Placeholder captions lead with the page
