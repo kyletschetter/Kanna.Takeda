@@ -32,7 +32,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@fontsource-variable/public-sans": "^5.3.1",
+    "@fontsource-variable/public-sans": "^6.0.1",
     "@fontsource/anton": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/noto-sans-jp": "^5.3.2",
