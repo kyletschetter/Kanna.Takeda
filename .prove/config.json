@@ -1,0 +1,8 @@
+{
+  "tests": [
+    "npm run build",
+    "npm test"
+  ],
+  "version": "",
+  "installed": ""
+}

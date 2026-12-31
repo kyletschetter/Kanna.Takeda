@@ -105,3 +105,8 @@ standing checks; `.vscode/` tasks point at the same scripts.
   in the push output against `git rev-parse origin/main`.
 - **Cancelled Actions runs** — `concurrency: cancel-in-progress` on push: a newer push
   landing mid-run cancels the older one. By design.
+
+## Plan, prove, push
+- New work starts with the `plan-first` skill, and every change follows `prove-it` (both in `~/.agents/skills`).
+- Done means `prove.mjs gate` printed PASS. Until then pushing is locked. The tests it runs are in `.prove/config.json`.
+- A fresh clone has no lock yet: run `node ~/.agents/skills/prove-it/scripts/prove.mjs init` in it once.
